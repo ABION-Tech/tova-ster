@@ -18,7 +18,8 @@ export default function HomepageAdmin() {
   const [products, setProducts] = useState<Product[]>([]);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [dirty, setDirty] = useState(false);\n  const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const [dirty, setDirty] = useState(false);
+  const [uploading, setUploading] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     adminJson<{ settings: { site: Site } }>("/admin/settings").then((d) => setSite(d.settings.site)).catch((e) => setMsg(e.message));
@@ -39,7 +40,24 @@ export default function HomepageAdmin() {
     setSlides([...slides, { id: `s${Date.now().toString(36)}`, on: false, productSlug: p?.slug ?? "", kicker: "", title: "New slide", text: "", ctaLabel: p ? `Shop ${p.name}` : "Shop now", ctaHref: p ? `/products/${p.slug}` : "/shop", media: null, tone: "light", bg: "#F2EEEA" }]);
   }
 
-  async function uploadHeroImage(index: number, file: File) {\n    if (!file) return;\n    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) { setMsg("Please choose a JPG, PNG, WebP or GIF image."); return; }\n    if (file.size > 5 * 1024 * 1024) { setMsg("That image is over 5 MB. Please choose a smaller file."); return; }\n    const key = slides[index]?.id; if (!key) return;\n    setUploading((v) => ({ ...v, [key]: true })); setMsg(null);\n    try {\n      const form = new FormData(); form.append("file", file);\n      const res = await adminFetch("/admin/media", { method: "POST", body: form });\n      const body = await res.json().catch(() => ({}));\n      if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status})`);\n      edit(index, { media: { src: body.media.url, kind: "image" } });\n      setMsg("Image uploaded. Select Save changes to publish it on the homepage.");\n    } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }\n    finally { setUploading((v) => ({ ...v, [key]: false })); }\n  }\n\n  async function save() {
+  async function uploadHeroImage(index: number, file: File) {
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) { setMsg("Please choose a JPG, PNG, WebP or GIF image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setMsg("That image is over 5 MB. Please choose a smaller file."); return; }
+    const key = slides[index]?.id; if (!key) return;
+    setUploading((v) => ({ ...v, [key]: true })); setMsg(null);
+    try {
+      const form = new FormData(); form.append("file", file);
+      const res = await adminFetch("/admin/media", { method: "POST", body: form });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status})`);
+      edit(index, { media: { src: body.media.url, kind: "image" } });
+      setMsg("Image uploaded. Select Save changes to publish it on the homepage.");
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }
+    finally { setUploading((v) => ({ ...v, [key]: false })); }
+  }
+
+  async function save() {
     setBusy(true); setMsg(null);
     try {
       const d = await adminJson<{ settings: { site: Site } }>("/admin/settings/site", { method: "PUT", body: JSON.stringify({ value: site }) });
@@ -97,7 +115,8 @@ export default function HomepageAdmin() {
           <div style={row}>
             <label style={lab}>Button text<input style={inp} value={s.ctaLabel} maxLength={40} onChange={(e) => edit(i, { ctaLabel: e.target.value })} /></label>
             <label style={lab}>Button goes to<input style={inp} value={s.ctaHref} onChange={(e) => edit(i, { ctaHref: e.target.value })} /></label>
-            <label style={lab}>Upload banner image<input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading[s.id]} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadHeroImage(i, f); e.currentTarget.value = ""; }} />{uploading[s.id] ? "Uploading…" : "JPG, PNG, WebP or GIF · up to 5 MB"}</label>\n            <label style={lab}>Or use an existing image/video URL<input style={inp} value={s.media?.src ?? ""} placeholder="https://… or /brand/…" onChange={(e) => { const v = e.target.value.trim(); edit(i, { media: v ? { src: v, kind: /\\.(mp4|webm|mov)(\\?|$)/i.test(v) ? "video" : "image" } : null }); }} /></label>
+            <label style={lab}>Upload banner image<input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading[s.id]} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadHeroImage(i, f); e.currentTarget.value = ""; }} />{uploading[s.id] ? "Uploading…" : "JPG, PNG, WebP or GIF · up to 5 MB"}</label>
+            <label style={lab}>Or use an existing image/video URL<input style={inp} value={s.media?.src ?? ""} placeholder="https://… or /brand/…" onChange={(e) => { const v = e.target.value.trim(); edit(i, { media: v ? { src: v, kind: /\\.(mp4|webm|mov)(\\?|$)/i.test(v) ? "video" : "image" } : null }); }} /></label>
             <label style={lab}>Picture is<select style={inp} value={s.tone} onChange={(e) => edit(i, { tone: e.target.value as "light" | "dark" })}><option value="light">Light (dark words)</option><option value="dark">Dark (white words)</option></select></label>
             <label style={lab}>Colour behind words on phones<input style={{ ...inp, padding: 2, height: 38 }} type="color" value={s.bg} onChange={(e) => edit(i, { bg: e.target.value.toUpperCase() })} /></label>
           </div>
