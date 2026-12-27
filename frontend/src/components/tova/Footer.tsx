@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useShop } from "./ShopProvider";
 import { NEEDS, shopHref } from "../../lib/tova/shop";
 import { PayMarks } from "./PayMarks";
 
 export function Footer() {
+  const pathname = usePathname();
   const { store } = useShop();
-  if (!store) return null;
+  // The landing, catalogue and product-detail footers are still being designed.
+  if (!store || pathname === "/" || pathname === "/shop" || pathname === "/products" || pathname.startsWith("/products/")) return null;
   const pay = store.features.payments;
   const b = store.business;
   const insta = store.site.insta;
@@ -15,10 +18,9 @@ export function Footer() {
     <footer className="site"><div className="wrap">
       <div className="fcols">
         <div style={{ display: "grid", gap: 14, alignContent: "start" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <Link className="logo" href="/" style={{ color: "#fff" }}><img src="/brand/monogram.png" alt="" /><b style={{ color: "#fff" }}>TOVA-STER</b></Link>
           <p style={{ fontSize: 14, maxWidth: "30em" }}>Wellness for your whole self. Vitamins, minerals and gummies for adults, children and training, delivered across the UK.</p>
-          <p style={{ fontSize: 14 }}><a href={`mailto:${b.email}`} style={{ color: "inherit" }}>{b.email}</a><br />{b.web}</p>
+          <p style={{ fontSize: 14 }}><a href={\`mailto:\${b.email}\`} style={{ color: "inherit" }}>{b.email}</a><br />{b.web}</p>
           {insta.on && insta.handle && <Link href="/instagram" style={{ color: "#fff", fontWeight: 600, fontSize: 14 }}>Instagram @{insta.handle}</Link>}
           <PayMarks payments={pay} />
         </div>
