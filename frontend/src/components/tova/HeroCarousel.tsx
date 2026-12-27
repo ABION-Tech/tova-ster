@@ -89,9 +89,14 @@ export function HeroCarousel() {
           return (
             <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF") }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
-              <div className="hero-media">
-                {s.media ? <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
-                  : p ? <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /> : null}
+              <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
+                {p?.images[0]?.url ? (
+                  <div className="hero-product-cutout">
+                    <ProductArt slug={p.slug} name={p.name} image={p.images[0].url} alt={p.name} />
+                  </div>
+                ) : s.media ? (
+                  <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
+                ) : p ? <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /> : null}
               </div>
               <div className="hero-copy">
                 {s.kicker && <span className="kicker">{s.kicker}</span>}
