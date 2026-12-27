@@ -126,9 +126,9 @@ export function InstagramStrip() {
   const posts = feed.posts.slice(0, count);
   return (
     <section className="sec"><div className="wrap">
-      <div className="sec-head">
-        <div><h2>Follow @{feed.handle}</h2><p>New products, how-tos and offers, first on Instagram.</p></div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}><Link className="btn ghost sm" href="/instagram">See all posts</Link><a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow</a></div>
+      <div className="sec-head home-instagram-heading">
+        <div><h2>Follow us on Instagram</h2><p>@{feed.handle} · Tag us in your stack to get featured.</p></div>
+        <div className="ig-actions"><Link className="btn ghost sm" href="/instagram">See all posts</Link><a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow on Instagram</a></div>
       </div>
       <div className="iggal strip" style={{ ["--n" as string]: Math.min(count, 6) }}>
         {posts.map((p, k) => <Tile key={p.id} p={p} onOpen={() => setAt(k)} />)}
