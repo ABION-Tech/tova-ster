@@ -173,15 +173,6 @@ export function Home() {
         </section>
       )}
 
-      {recentProducts.length > 0 && (
-        <section className="home-section home-recent">
-          <div className="wrap">
-            <div className="home-section-heading"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
-            <div className="grid fill5">{recentProducts.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-          </div>
-        </section>
-      )}
-
       {f.bundles.on && store.bundles.length > 0 && (
         <section className="home-section home-combos">
           <div className="wrap">
@@ -195,7 +186,7 @@ export function Home() {
         <section className="home-section home-rewards">
           <div className="wrap">
             <div className="rewards-banner">
-              <span className="rewards-gift" aria-hidden="true">♧</span>
+              <span className="rewards-gift" aria-hidden="true">🎁</span>
               <div className="rewards-copy">
                 <span className="eyebrow">Tova-Ster rewards</span>
                 <h2>{f.rewards.earn} points for every £1 you spend</h2>
@@ -237,6 +228,15 @@ export function Home() {
       )}
 
       <InstagramStrip />
+
+      {recentProducts.length > 0 && (
+        <section className="home-section home-recent">
+          <div className="wrap">
+            <div className="home-section-heading"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
+            <div className="grid fill5">{recentProducts.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          </div>
+        </section>
+      )}
 
       {f.freebie?.on ? (
         <section className="home-section"><div className="wrap"><FreebieOffer where="home" /></div></section>
