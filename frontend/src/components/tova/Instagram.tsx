@@ -130,7 +130,7 @@ export function InstagramStrip() {
     <section className="sec"><div className="wrap">
       <div className="sec-head home-instagram-heading">
         <div><h2>Follow us on Instagram</h2><p>{feed?.handle ? `@${feed.handle} · Tag us in your stack to get featured.` : "@tovaster1 · Wellness tips, new arrivals and customer stories."}</p></div>
-        <div className="ig-actions"><Link className="btn ghost sm" href="/instagram">See all posts</Link><a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow on Instagram</a></div>
+        <div className="ig-actions"><Link className="btn ghost sm" href="/instagram">See all posts</Link><a className="btn sm" href={instagramUrl} target="_blank" rel="noopener">Follow on Instagram</a></div>
       </div>
       {posts.length ? (
         <div className="iggal strip" style={{ ["--n" as string]: Math.min(count, 6) }}>
