@@ -26,21 +26,21 @@ function DealCard({ p }: { p: Product }) {
 
   return (
     <article className="deal-card">
-      <Link className="deal-image" href={\`/products/\${p.slug}\`} aria-label={\`View \${p.name}\`}>
+      <Link className="deal-image" href={`/products/${p.slug}`} aria-label={`View ${p.name}`}>
         <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt={p.images[0]?.alt ?? undefined} />
       </Link>
       <div className="deal-meta">
         <span>{p.badge === "New" ? "NEW IN" : discount ? "SPECIAL OFFER" : "TOVA-STER PICK"}</span>
         {discount !== null && <b>{discount}% OFF</b>}
       </div>
-      <h3><Link href={\`/products/\${p.slug}\`}>{p.name}</Link></h3>
+      <h3><Link href={`/products/${p.slug}`}>{p.name}</Link></h3>
       {p.short_description && <p className="deal-description">{p.short_description}</p>}
       <div className="deal-price">
         <strong className="num">{gbp(p.price)}</strong>
         {p.wasPrice && p.wasPrice > p.price && <del className="num">{gbp(p.wasPrice)}</del>}
       </div>
       <div className="deal-controls">
-        <div className="deal-qty" aria-label={\`Quantity for \${p.name}\`}>
+        <div className="deal-qty" aria-label={`Quantity for ${p.name}`}>
           <button type="button" aria-label="Reduce quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
           <span className="num" aria-live="polite">{quantity}</span>
           <button type="button" aria-label="Increase quantity" disabled={quantity >= max || stock === "out"} onClick={() => setQuantity((q) => Math.min(max, q + 1))}>+</button>
@@ -93,9 +93,9 @@ export function Home() {
         <div className="hero-bleed"><HeroCarousel /></div>
         <div className="wrap">
           <div className="trust">
-            <div><Icon.truck /><span><b>{f.freeDelivery.on ? \`Superfast delivery over \${gbpShort(f.freeDelivery.threshold)}\` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
-            <div><Icon.repeat /><span><b>{f.subscribe.on ? \`Flexible subscriptions: save \${f.subscribe.discount}%\` : "Everyday convenience"}</b>{f.subscribe.on ? "Skip, pause or cancel any time" : "Simple products, easy reorders"}</span></div>
-            <div><Icon.star /><span><b>{f.rewards.on ? \`Earn \${f.rewards.earn} points per £1\` : "Clear, considered formulas"}</b>{f.rewards.on ? \`\${f.rewards.signup} points when you join\` : "Straightforward everyday wellness"}</span></div>
+            <div><Icon.truck /><span><b>{f.freeDelivery.on ? `Superfast delivery over ${gbpShort(f.freeDelivery.threshold)}` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
+            <div><Icon.repeat /><span><b>{f.subscribe.on ? `Flexible subscriptions: save ${f.subscribe.discount}%` : "Everyday convenience"}</b>{f.subscribe.on ? "Skip, pause or cancel any time" : "Simple products, easy reorders"}</span></div>
+            <div><Icon.star /><span><b>{f.rewards.on ? `Earn ${f.rewards.earn} points per £1` : "Clear, considered formulas"}</b>{f.rewards.on ? `${f.rewards.signup} points when you join` : "Straightforward everyday wellness"}</span></div>
             <div><Icon.lock /><span><b>Secure checkout</b>Card, Apple Pay, Google Pay{f.payments.paypal ? " and PayPal" : ""}</span></div>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function Home() {
             <div className="quiz-copy">
               <span className="eyebrow">Your saved recommendations</span>
               <h2>Your quiz set is ready</h2>
-              <p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? \`, still with \${f.quiz.discount}% off the set\` : ""}.</p>
+              <p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? `, still with ${f.quiz.discount}% off the set` : ""}.</p>
               <Link className="btn sm" href="/quiz?result=1">See my set</Link>
             </div>
             <div className="quiz-visual" aria-label="Products in your saved set">
@@ -163,7 +163,7 @@ export function Home() {
             <div className="quiz-copy">
               <span className="eyebrow">A little help choosing</span>
               <h2>Still unsure of what you need?</h2>
-              <p>Answer a few quick questions and we'll suggest up to {f.quiz.max} products, explain why we recommend them, and let you have the set{f.quiz.discount ? \` for \${f.quiz.discount}% off\` : ""}.</p>
+              <p>Answer a few quick questions and we'll suggest up to {f.quiz.max} products, explain why we recommend them, and let you have the set{f.quiz.discount ? ` for ${f.quiz.discount}% off` : ""}.</p>
               <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
             </div>
             <div className="quiz-visual" aria-hidden="true">
@@ -208,7 +208,7 @@ export function Home() {
             <div className="subscribe-callout">
               <div><span className="eyebrow">A routine that works around you</span><h2>Subscribe &amp; save {f.subscribe.discount}%</h2>
                 <p>Choose how often your products arrive. Skip, pause or cancel whenever you need to.</p>
-                <p className="subscribe-frequency">Delivery options: {f.subscribe.freqs.map((m) => m === 1 ? "every month" : \`every \${m} months\`).join(", ")}.</p>
+                <p className="subscribe-frequency">Delivery options: {f.subscribe.freqs.map((m) => m === 1 ? "every month" : `every ${m} months`).join(", ")}.</p>
               </div>
               <Link className="btn sm" href="/shop">Choose your products</Link>
             </div>
@@ -242,7 +242,7 @@ export function Home() {
         <section className="home-section"><div className="wrap"><FreebieOffer where="home" /></div></section>
       ) : (
         <section className="home-section"><div className="wrap"><div className="news">
-          <div><h2>{f.welcome.on ? \`\${f.welcome.pct}% off your first order\` : "News, offers and new products"}</h2><p style={{ color: "var(--ink-2)", marginTop: 8 }}>One email a fortnight: new products, offers, and practical guides to everyday wellness.</p></div>
+          <div><h2>{f.welcome.on ? `${f.welcome.pct}% off your first order` : "News, offers and new products"}</h2><p style={{ color: "var(--ink-2)", marginTop: 8 }}>One email a fortnight: new products, offers, and practical guides to everyday wellness.</p></div>
           {news.ok ? (
             <div className="notice good">Thanks, you're signed up.{f.welcome.on ? <> Use code <b>{f.welcome.code}</b> on your first order.</> : null}</div>
           ) : (
