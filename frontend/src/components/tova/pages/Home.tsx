@@ -113,7 +113,12 @@ export function Home() {
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className="category-image">
-                    {media ? <MediaView media={media} /> : product ? <ProductArt slug={product.slug} name={product.name} image={product.images[0]?.url} alt="" /> : null}
+                    {category.label === "Beauty" ? (
+                      <svg className="beauty-category-icon" viewBox="0 0 120 120" role="img" aria-label="Flowing feminine hairstyle">
+                        <path d="M77 19c-8-7-22-7-32 0-11 8-16 22-14 37 1 9 5 15 8 21-1 12-8 19-15 25 13 1 25-4 32-13 8 5 19 6 29 1-7-7-9-15-7-24 5-7 9-16 9-26 0-9-3-16-10-21Z" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"/>
+                        <path d="M39 34c8-13 25-19 39-9M33 49c-1 18 8 27 7 39M87 42c5 17-1 29-8 39M47 18c-1 9 4 14 11 17M26 89c7-2 12-7 15-14M76 91c7 1 13-1 18-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round"/>
+                      </svg>
+                    ) : media ? <MediaView media={media} /> : product ? <ProductArt slug={product.slug} name={product.name} image={product.images[0]?.url} alt="" /> : null}
                   </span>
                   <b>{category.label}</b>
                 </Link>
