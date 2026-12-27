@@ -106,7 +106,7 @@ export function Home() {
           <div className="home-section-heading"><h2>Shop by category</h2></div>
           <div className="category-grid">
             {categories.map((category) => {
-              const product = category.need ? bySlug.get(category.need.hero) : live[0];
+              const product = (category.need ? bySlug.get(category.need.hero) : undefined) ?? live[0];
               const media = category.need ? site.needs[category.need.id] : undefined;
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
@@ -150,7 +150,7 @@ export function Home() {
               <p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? `, still with ${f.quiz.discount}% off the set` : ""}.</p>
               <Link className="btn sm" href="/quiz?result=1">See my set</Link>
             </div>
-            <div className="quiz-visual" aria-label="Products in your saved set">
+            <div className="quiz-visual" role="group" aria-label="Products in your saved set">
               {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
             </div>
           </div>
