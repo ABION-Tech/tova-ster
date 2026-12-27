@@ -125,37 +125,19 @@ export function Home() {
         </div>
       </section>
 
-      {quizSet.length > 0 && (
-        <section className="home-section home-quiz">
-          <div className="wrap home-quiz-inner">
-            <div className="quiz-copy">
-              <span className="eyebrow">Your saved recommendations</span>
-              <h2>Your quiz set is ready</h2>
-              <p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? `, still with ${f.quiz.discount}% off the set` : ""}.</p>
-              <Link className="btn sm" href="/quiz?result=1">See my set</Link>
-            </div>
-            <div className="quiz-visual" role="group" aria-label="Products in your saved set">
-              {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
-            </div>
+      <section className="home-section home-quiz">
+        <div className="wrap home-quiz-inner">
+          <div className="quiz-copy">
+            <span className="eyebrow">A little help choosing</span>
+            <h2>Still unsure of what you need?</h2>
+            <p>Answer a few quick questions and we'll suggest products suited to your goals, explain why we recommend them, and help you find the right combination.</p>
+            <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
-        </section>
-      )}
-
-      {f.quiz.on && !quizSet.length && (
-        <section className="home-section home-quiz">
-          <div className="wrap home-quiz-inner">
-            <div className="quiz-copy">
-              <span className="eyebrow">A little help choosing</span>
-              <h2>Still unsure of what you need?</h2>
-              <p>Answer a few quick questions and we'll suggest up to {f.quiz.max} products, explain why we recommend them, and let you have the set{f.quiz.discount ? ` for ${f.quiz.discount}% off` : ""}.</p>
-              <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
-            </div>
-            <div className="quiz-visual" aria-hidden="true">
-              {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
-            </div>
+          <div className="quiz-visual" aria-hidden="true">
+            {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
           </div>
-        </section>
-      )}
+        </div>
+      </section>
 
       {f.bundles.on && store.bundles.length > 0 && (
         <section className="home-section home-combos">
@@ -188,33 +170,7 @@ export function Home() {
 
       <InstagramStrip />
 
-      {recentProducts.length > 0 && (
-        <section className="home-section home-recent">
-          <div className="wrap">
-            <div className="home-section-heading"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
-            <div className="grid fill5">{recentProducts.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-          </div>
-        </section>
-      )}
 
-      {f.freebie?.on ? (
-        <section className="home-section"><div className="wrap"><FreebieOffer where="home" /></div></section>
-      ) : (
-        <section className="home-section"><div className="wrap"><div className="news">
-          <div><h2>{f.welcome.on ? `${f.welcome.pct}% off your first order` : "News, offers and new products"}</h2><p style={{ color: "var(--ink-2)", marginTop: 8 }}>One email a fortnight: new products, offers, and practical guides to everyday wellness.</p></div>
-          {news.ok ? (
-            <div className="notice good">Thanks, you're signed up.{f.welcome.on ? <> Use code <b>{f.welcome.code}</b> on your first order.</> : null}</div>
-          ) : (
-            <form onSubmit={signup}>
-              <label className="sr" htmlFor="nemail">Email address</label>
-              <input id="nemail" type="email" required placeholder="Your email address" value={news.email} onChange={(e) => setNews({ email: e.target.value })} />
-              <button className="btn" type="submit">Sign up</button>
-              <label className="consent"><input type="checkbox" required /> I'm 18 or over and happy to receive marketing emails. Unsubscribe any time.</label>
-              {news.err && <p className="formerr">{news.err}</p>}
-            </form>
-          )}
-        </div></div></section>
-      )}
     </main>
   );
 }
