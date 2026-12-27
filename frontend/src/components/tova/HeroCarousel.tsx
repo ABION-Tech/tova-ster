@@ -63,7 +63,7 @@ export function HeroCarousel() {
 
   if (!store || !n) return null;
   const f = store.features;
-  const dur = Math.max(3, store.site.hero.intervalSec || 3.9);
+  const dur = Math.max(3, store.site?.hero?.intervalSec || 3.9);
   const tone = slides[Math.min(i, n - 1)].tone === "dark" ? "dark" : "light";
 
   return (
