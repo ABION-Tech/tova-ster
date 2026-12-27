@@ -55,21 +55,15 @@ function DealCard({ p }: { p: Product }) {
 
 export function Home() {
   const { store, live, bySlug, recent, quiz, track } = useShop();
-  const [tab, setTab] = useState<"best" | "new" | "gummies">("best");
   const [news, setNews] = useState<{ email: string; ok?: boolean; err?: string }>({ email: "" });
   if (!store) return <Loading />;
   const f = store.features, site = store.site, d = store.delivery;
 
-  const best = [...live.filter((p) => p.badge === "Best seller"), ...live.filter((p) => p.badge !== "Best seller")].slice(0, 5);
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
-  const tabList = tab === "best" ? (saleProducts.length ? saleProducts.slice(0, 5) : best)
-    : tab === "new" ? [...live].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 5)
-    : [...new Set([...live.filter((p) => p.format === "Gummies"), ...live.filter((p) => p.audiences.includes("kids"))])].slice(0, 5);
+  const dealProducts = (saleProducts.length ? saleProducts : live).slice(0, 4);
   const recentProducts = recent.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden).slice(0, 5);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
-  const hasSale = saleProducts.length > 0;
-  const dealsHeading = tab === "new" ? "New in" : tab === "gummies" ? "Gummies" : hasSale ? "Today's deals" : "Popular products";
   const categories = [
     { label: "Training", need: NEEDS.find((n) => n.id === "training"), href: shopHref({ need: "training" }) },
     { label: "Immunity", need: NEEDS.find((n) => n.id === "immunity"), href: shopHref({ need: "immunity" }) },
@@ -94,11 +88,10 @@ export function Home() {
       <section className="hero">
         <div className="hero-bleed"><HeroCarousel /></div>
         <div className="wrap">
-          <div className="trust">
-            <div><Icon.truck /><span><b>{f.freeDelivery.on ? `Free UK delivery over ${gbpShort(f.freeDelivery.threshold)}` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
-            <div><Icon.repeat /><span><b>{f.subscribe.on ? `Flexible subscriptions: save ${f.subscribe.discount}%` : "Everyday convenience"}</b>{f.subscribe.on ? "Skip, pause or cancel any time" : "Simple products, easy reorders"}</span></div>
-            <div><Icon.star /><span><b>{f.rewards.on ? `Earn ${f.rewards.earn} points per £1` : "Clear, considered formulas"}</b>{f.rewards.on ? `${f.rewards.signup} points when you join` : "Straightforward everyday wellness"}</span></div>
-            <div><Icon.lock /><span><b>Secure checkout</b>{[f.payments.card && "Card", f.payments.applePay && "Apple Pay", f.payments.googlePay && "Google Pay", f.payments.paypal && "PayPal"].filter(Boolean).join(", ")}</span></div>
+          <div className="trust trust-three">
+            <div><Icon.truck /><span><b>Superfast delivery</b>Order by {hourLabel(d.cutoffHour)}, receive in 24H</span></div>
+            <div><Icon.repeat /><span><b>Peak convenience</b>Skip, cancel, reorder anytime</span></div>
+            <div><Icon.star /><span><b>Earn rewards</b>{f.rewards.on ? f.rewards.signup + " points when you join and " + f.rewards.earn + " points for every £1 spent" : "Rewards when you shop"}</span></div>
           </div>
         </div>
       </section>
@@ -132,19 +125,14 @@ export function Home() {
         <div className="wrap">
           <div className="deals-heading">
             <div>
-              <span className="deal-kicker">✦</span>
-              <div><h2>{dealsHeading}</h2>
+              <span className="deal-kicker" aria-hidden="true">✦</span>
+              <div><h2>Today's deals</h2>
                 {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
               </div>
             </div>
-            <Link href="/shop" className="text-link">Shop all products</Link>
+            <div className="deal-countdown" aria-label="Current offers">Limited-time offers</div>
           </div>
-          <div className="tabs deal-tabs" role="group" aria-label="Product lists">
-            {([[ "best", "Best sellers" ], [ "new", "New in" ], [ "gummies", "Gummies" ]] as const).map(([key, label]) => (
-              <button key={key} className="chip" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>
-            ))}
-          </div>
-          <div className="deal-grid">{tabList.slice(0, 4).map((p) => <DealCard key={p.id} p={p} />)}</div>
+          <div className="deal-grid">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
         </div>
       </section>
 
