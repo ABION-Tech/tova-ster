@@ -6,6 +6,7 @@ import { useShop } from "./ShopProvider";
 import { Icon } from "./Icons";
 import { igApi } from "../../lib/tova/api";
 import { memory } from "../../lib/tova/memory";
+import { ProductArt } from "./ProductArt";
 import type { IgFeed, IgPost } from "../../lib/tova/types";
 
 const KindIcon = ({ type }: { type: IgPost["type"] }) =>
@@ -99,7 +100,7 @@ export function InstagramPage({ initial }: { initial: IgFeed | null }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="av"><span><img src="/brand/monogram.png" alt="" /></span></div>
         <div>
-          <h1>@{feed.handle} <a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow on Instagram</a></h1>
+          <h1>@{feed.handle} <a className="btn sm" href={instagramUrl} target="_blank" rel="noopener">Follow on Instagram</a></h1>
           <div className="stats"><span><b>{feed.posts.length}</b> posts{feed.posts.length >= 300 ? "+" : ""}</span></div>
           <p>Tova-Ster: wellness for your whole self. New products, how-tos and offers, first on Instagram{store ? `. Shop everything you see at ${store.business.web}` : ""}.</p>
         </div>
@@ -118,22 +119,33 @@ export function InstagramPage({ initial }: { initial: IgFeed | null }) {
 
 /** Homepage strip: the latest posts, opening in the same viewer, with a link to the full gallery. */
 export function InstagramStrip() {
-  const { store } = useShop();
+  const { live } = useShop();
   const feed = useIgFeed(null, 24);
   const [at, setAt] = useState<number | null>(null);
-  const count = Math.max(3, Math.min(12, store?.site.insta.homeCount ?? 6));
-  if (!store?.site.insta.on || !feed || !feed.posts.length) return null;
-  const posts = feed.posts.slice(0, count);
+  const count = 6;
+  const posts = feed?.posts.slice(0, count) ?? [];
+  const instagramUrl = feed?.url ?? "https://www.instagram.com/tovaster1/";
+  const sampleProducts = live.slice(0, count);
   return (
     <section className="sec"><div className="wrap">
       <div className="sec-head home-instagram-heading">
-        <div><h2>Follow us on Instagram</h2><p>@{feed.handle} · Tag us in your stack to get featured.</p></div>
+        <div><h2>Follow us on Instagram</h2><p>{feed?.handle ? `@${feed.handle} · Tag us in your stack to get featured.` : "@tovaster1 · Wellness tips, new arrivals and customer stories."}</p></div>
         <div className="ig-actions"><Link className="btn ghost sm" href="/instagram">See all posts</Link><a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow on Instagram</a></div>
       </div>
-      <div className="iggal strip" style={{ ["--n" as string]: Math.min(count, 6) }}>
-        {posts.map((p, k) => <Tile key={p.id} p={p} onOpen={() => setAt(k)} />)}
-      </div>
-      {at !== null && <Lightbox feed={{ ...feed, posts }} at={at} setAt={setAt} />}
+      {posts.length ? (
+        <div className="iggal strip" style={{ ["--n" as string]: Math.min(count, 6) }}>
+          {posts.map((p, k) => <Tile key={p.id} p={p} onOpen={() => setAt(k)} />)}
+        </div>
+      ) : sampleProducts.length ? (
+        <div className="iggal strip ig-sample" style={{ ["--n" as string]: Math.min(count, 6) }}>
+          {sampleProducts.map((p) => <Link className="igt" key={p.id} href={`/products/${p.slug}`} aria-label={`View ${p.name}`}>
+            <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt={p.name} />
+          </Link>)}
+        </div>
+      ) : (
+        <div className="empty ig-empty"><b>Find us on Instagram</b><p>Follow Tova-Ster for wellness tips, new arrivals and product updates.</p></div>
+      )}
+      {at !== null && feed && posts.length > 0 && <Lightbox feed={{ ...feed, posts }} at={at} setAt={setAt} />}
     </div></section>
   );
 }
