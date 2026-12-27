@@ -1211,3 +1211,8 @@ footer.site { margin-top: 112px; }
   .tova-home-refresh .iggal.strip { gap: 4px; }
   .tova-home-refresh .iggal.strip .igt { border-radius: 4px; }
 }
+
+/* Figma home page section spacing: keep the shared Instagram strip in the same rhythm. */
+.tova-home-refresh .sec { padding-top: 64px; }
+@media (max-width: 860px) { .tova-home-refresh .sec { padding-top: 48px; } }
+@media (max-width: 520px) { .tova-home-refresh .sec { padding-top: 44px; } }
