@@ -1393,3 +1393,44 @@ footer.site { margin-top: 112px; }
  .tova-home-refresh .hero-product-cutout svg { max-height:190px!important; max-width:135%!important; }
  .tova-home-refresh .hero-slide .hero-copy { max-width:none!important; padding:18px 0 58px 16px!important; }
 }
+
+
+/* Mobile reference pass: horizontal product rails, real transparent packshot rendering. */
+.tova-home-refresh .deal-grid,
+.tova-home-refresh .combo-grid {
+  display:flex !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  gap:12px;
+  padding:2px 2px 12px;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+.tova-home-refresh .deal-grid::-webkit-scrollbar,
+.tova-home-refresh .combo-grid::-webkit-scrollbar { display:none; }
+.tova-home-refresh .deal-grid > .deal-card { flex:0 0 min(220px, 72vw); scroll-snap-align:start; }
+.tova-home-refresh .combo-grid > .bundle { flex:0 0 min(220px, 72vw); scroll-snap-align:start; }
+.tova-home-refresh .deal-image { background:transparent !important; }
+.tova-home-refresh .deal-image img { background:transparent !important; mix-blend-mode:normal !important; }
+.tova-home-refresh .hero-product-cutout img { mix-blend-mode:normal !important; background:transparent !important; }
+.tova-home-refresh .hero-slide .hero-media { background:transparent !important; }
+.tova-home-refresh .category-image.category-art { background:#F4F4F2; }
+.tova-home-refresh .home-instagram-heading { margin-bottom:14px; }
+.tova-home-refresh .home-rewards { padding-bottom:12px; }
+.tova-home-refresh .home-quiz .quiz-visual { background:transparent; }
+@media(max-width:520px) {
+  .tova-home-refresh .hero-slide { grid-template-columns:minmax(0,1fr) 40% !important; }
+  .tova-home-refresh .hero-slide .hero-product-cutout img { max-height:190px !important; }
+  .tova-home-refresh .deal-grid > .deal-card,
+  .tova-home-refresh .combo-grid > .bundle { flex-basis:43vw; }
+  .tova-home-refresh .deal-controls { flex-direction:row; align-items:center; }
+  .tova-home-refresh .deal-controls .btn { width:auto; }
+  .tova-home-refresh .deal-qty { flex:0 0 auto; }
+  .tova-home-refresh .home-quiz { padding-top:42px; }
+  .tova-home-refresh .home-quiz-inner { grid-template-columns:1fr 1fr; gap:8px; }
+  .tova-home-refresh .quiz-visual { min-height:130px; }
+  .tova-home-refresh .quiz-visual > div { height:112px; }
+  .tova-home-refresh .quiz-visual > div:nth-child(2) { height:132px; }
+  .tova-home-refresh .rewards-banner { min-height:230px; }
+}
