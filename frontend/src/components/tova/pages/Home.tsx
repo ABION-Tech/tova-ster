@@ -3,16 +3,13 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useShop } from "../ShopProvider";
-import { ProductCard } from "../ProductCard";
 import { BundleCard } from "../BundleCard";
 import { HeroCarousel } from "../HeroCarousel";
 import { InstagramStrip } from "../Instagram";
-import { FreebieOffer } from "../Freebie";
 import { Icon } from "../Icons";
 import { MediaView, ProductArt } from "../ProductArt";
 import { Loading } from "../Loading";
-import { NEEDS, gbp, gbpShort, hourLabel, shopHref, stockState, multibuyTitle } from "../../../lib/tova/shop";
-import { newsletterApi } from "../../../lib/tova/api";
+import { NEEDS, gbp, hourLabel, shopHref, stockState, multibuyTitle } from "../../../lib/tova/shop";
 import type { Product } from "../../../lib/tova/types";
 
 function DealCard({ p }: { p: Product }) {
@@ -54,14 +51,12 @@ function DealCard({ p }: { p: Product }) {
 }
 
 export function Home() {
-  const { store, live, bySlug, recent, quiz, track } = useShop();
-  const [news, setNews] = useState<{ email: string; ok?: boolean; err?: string }>({ email: "" });
+  const { store, live, bySlug, quiz } = useShop();
   if (!store) return <Loading />;
   const f = store.features, site = store.site, d = store.delivery;
 
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
   const dealProducts = (saleProducts.length ? saleProducts : live).slice(0, 4);
-  const recentProducts = recent.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden).slice(0, 5);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
   const categories = [
@@ -71,17 +66,6 @@ export function Home() {
     { label: "Wellness", need: undefined, href: "/shop" },
     { label: "Beauty", need: NEEDS.find((n) => n.id === "beauty"), href: shopHref({ need: "beauty" }) },
   ];
-
-  async function signup(e: FormEvent) {
-    e.preventDefault();
-    try {
-      await newsletterApi.signup(news.email);
-      setNews({ email: "", ok: true });
-      track("newsletter", "Signed up to emails");
-    } catch (err) {
-      setNews({ ...news, err: err instanceof Error ? err.message : "Please try again." });
-    }
-  }
 
   return (
     <main className="tova-home-refresh">
@@ -192,31 +176,6 @@ export function Home() {
                 </ul>
                 <Link className="btn sm" href="/account">Claim your rewards</Link>
               </div>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {f.subscribe.on && (
-        <section className="home-section home-subscribe">
-          <div className="wrap">
-            <div className="subscribe-callout">
-              <div><span className="eyebrow">A routine that works around you</span><h2>Subscribe &amp; save {f.subscribe.discount}%</h2>
-                <p>Choose how often your products arrive. Skip, pause or cancel whenever you need to.</p>
-                <p className="subscribe-frequency">Delivery options: {f.subscribe.freqs.map((m) => m === 1 ? "every month" : `every ${m} months`).join(", ")}.</p>
-              </div>
-              <Link className="btn sm" href="/shop">Choose your products</Link>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {site.banner.on && site.banner.media && (
-        <section className="home-section">
-          <div className="wrap">
-            <div className="storyband">
-              <MediaView media={site.banner.media} className="storymedia" />
-              <div className="storycopy"><h2>{site.banner.title}</h2><p>{site.banner.text}</p><div><Link className="btn light" href="/shop">Shop the range</Link></div></div>
             </div>
           </div>
         </section>
