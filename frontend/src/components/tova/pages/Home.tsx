@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useShop } from "../ShopProvider";
-import { ProductCard } from "../ProductCard";
 import { BundleCard } from "../BundleCard";
 import { HeroCarousel } from "../HeroCarousel";
 import { InstagramStrip } from "../Instagram";
@@ -59,7 +58,6 @@ export function Home() {
 
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
   const dealProducts = (saleProducts.length ? saleProducts : live).slice(0, 4);
-  const recentProducts = recent.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden).slice(0, 5);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
 
