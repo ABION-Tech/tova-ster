@@ -1036,3 +1036,178 @@ footer.site { margin-top: 112px; }
   .sec { padding-top: 60px; }
   .trust div { padding: 14px; }
 }
+
+
+/* ── Tova-Ster homepage refresh from Figma (27 Dec 2026) ─────────────── */
+.tova-home-refresh { overflow: clip; }
+.tova-home-refresh .hero { padding: 0; }
+.tova-home-refresh .hero-bleed { max-width: 1165px; margin: 48px auto 0; padding: 0; }
+.tova-home-refresh .hero-bleed .hero-car { overflow: hidden; border-radius: 16px; background: #0C59B6; color: #fff; }
+.tova-home-refresh .hero-slide { min-height: 321px; background: #0C59B6 !important; color: #fff; }
+.tova-home-refresh .hero-slide .hero-media { left: auto; right: 3%; width: 40%; inset-block: 0; display: grid; place-items: center; background: transparent; }
+.tova-home-refresh .hero-slide .hero-media::after { display: none; }
+.tova-home-refresh .hero-slide .hero-media img,
+.tova-home-refresh .hero-slide .hero-media video,
+.tova-home-refresh .hero-slide .hero-media svg { object-fit: contain; object-position: center; padding: 20px; transform: none; }
+.tova-home-refresh .hero-slide .hero-copy { max-width: 62%; padding: 42px 54px 68px; gap: 13px; color: #fff !important; }
+.tova-home-refresh .hero-slide .hero-copy .kicker { color: #F7D16D !important; }
+.tova-home-refresh .hero-slide .hero-title { color: #fff; font-family: var(--ui); font-size: clamp(34px, 3.6vw, 48px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; }
+.tova-home-refresh .hero-slide .hero-copy p,
+.tova-home-refresh .hero-slide .hero-price,
+.tova-home-refresh .hero-slide .hero-price b { color: #fff !important; }
+.tova-home-refresh .hero-slide .hero-actions .btn { background: #fff; color: #0C59B6; border-color: #fff; }
+.tova-home-refresh .hero-slide .hero-actions .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.65); }
+.tova-home-refresh .hero-slide .who a { background: rgba(255,255,255,.12); color: #fff; border-color: rgba(255,255,255,.4); }
+.tova-home-refresh .hero-ctrl { left: 54px; right: auto; bottom: 18px; max-width: 45%; }
+.tova-home-refresh .hero-ctrl .hero-bar::before { background: rgba(255,255,255,.35); }
+.tova-home-refresh .hero-ctrl .hero-bar i { background: #fff; }
+.tova-home-refresh .hero-count { color: #fff; }
+.tova-home-refresh .hero-arrows button { color: #fff; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.4); }
+
+.tova-home-refresh .trust { margin-top: 24px; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tova-home-refresh .trust > div { background: transparent; border-radius: 0; padding: 14px 12px; gap: 12px; align-items: center; border-right: 1px solid var(--line); }
+.tova-home-refresh .trust > div:last-child { border-right: 0; }
+.tova-home-refresh .trust svg { color: #0C59B6; width: 24px; height: 24px; }
+.tova-home-refresh .trust b { font-size: 13px; }
+.tova-home-refresh .trust span { color: var(--ink-2); font-size: 12px; line-height: 1.45; }
+
+.tova-home-refresh .home-section { padding: 64px 0 0; }
+.tova-home-refresh .home-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 24px; flex-wrap: wrap; }
+.tova-home-refresh .home-section-heading h2,
+.tova-home-refresh .deals-heading h2 { font-family: var(--ui); font-size: 22px; font-weight: 700; line-height: 1.2; text-transform: uppercase; letter-spacing: -.015em; }
+.tova-home-refresh .home-section-heading p,
+.tova-home-refresh .deals-heading p { margin-top: 6px; color: var(--ink-2); font-size: 14px; }
+.tova-home-refresh .home-categories { padding-top: 68px; }
+.tova-home-refresh .category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; max-width: 900px; }
+.tova-home-refresh .category-tile { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+.tova-home-refresh .category-image { width: clamp(82px, 9vw, 116px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #F4F5F4; display: grid; place-items: center; }
+.tova-home-refresh .category-image img,
+.tova-home-refresh .category-image video,
+.tova-home-refresh .category-image svg { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+.tova-home-refresh .category-tile b { font-size: 13px; font-weight: 600; text-align: center; }
+.tova-home-refresh .category-tile:hover .category-image { box-shadow: 0 0 0 2px #0C59B6; }
+
+.tova-home-refresh .home-deals { padding-top: 72px; }
+.tova-home-refresh .deals-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 18px; }
+.tova-home-refresh .deals-heading > div { display: flex; align-items: center; gap: 12px; }
+.tova-home-refresh .deal-kicker { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #FFF0D7; color: #D56A00; font-size: 22px; }
+.tova-home-refresh .text-link { font-size: 13px; font-weight: 600; text-decoration: none; }
+.tova-home-refresh .text-link:hover { text-decoration: underline; }
+.tova-home-refresh .deal-tabs { margin-bottom: 18px; }
+.tova-home-refresh .deal-tabs .chip[aria-pressed="true"] { background: #0C59B6; border-color: #0C59B6; color: #fff; }
+.tova-home-refresh .deal-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.tova-home-refresh .deal-card { min-width: 0; border: 1px solid #E8E8E8; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 9px; background: #fff; }
+.tova-home-refresh .deal-image { display: grid; place-items: center; aspect-ratio: 1.18; border-radius: 10px; overflow: hidden; background: #F7F7F5; }
+.tova-home-refresh .deal-image img,
+.tova-home-refresh .deal-image svg { width: 100%; height: 100%; object-fit: contain; padding: 12px; }
+.tova-home-refresh .deal-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: #238A4B; font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+.tova-home-refresh .deal-meta b { color: #D83B35; }
+.tova-home-refresh .deal-card h3 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.tova-home-refresh .deal-card h3 a { text-decoration: none; }
+.tova-home-refresh .deal-card h3 a:hover { text-decoration: underline; }
+.tova-home-refresh .deal-description { color: var(--ink-2); font-size: 11px; line-height: 1.4; min-height: 30px; }
+.tova-home-refresh .deal-price { display: flex; align-items: baseline; gap: 8px; }
+.tova-home-refresh .deal-price strong { color: #238A4B; font-size: 15px; }
+.tova-home-refresh .deal-price del { color: #D83B35; font-size: 12px; }
+.tova-home-refresh .deal-controls { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.tova-home-refresh .deal-qty { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 6px; min-height: 32px; }
+.tova-home-refresh .deal-qty button { border: 0; background: transparent; cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 3px; }
+.tova-home-refresh .deal-qty button:disabled { opacity: .35; cursor: not-allowed; }
+.tova-home-refresh .deal-qty span { min-width: 12px; text-align: center; font-size: 12px; }
+.tova-home-refresh .deal-controls .btn { min-height: 34px; padding-inline: 12px; font-size: 11px; flex: 1; }
+
+.tova-home-refresh .home-quiz { padding-top: 76px; }
+.tova-home-refresh .home-quiz-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; min-height: 280px; }
+.tova-home-refresh .quiz-copy { max-width: 490px; }
+.tova-home-refresh .eyebrow { display: block; margin-bottom: 10px; color: #0C59B6; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.tova-home-refresh .quiz-copy h2 { max-width: 420px; font-size: clamp(28px, 3vw, 38px); line-height: 1.08; letter-spacing: -.03em; }
+.tova-home-refresh .quiz-copy p { max-width: 430px; margin: 14px 0 18px; color: var(--ink-2); font-size: 14px; line-height: 1.6; }
+.tova-home-refresh .quiz-copy .btn { background: #424242; color: #fff; }
+.tova-home-refresh .quiz-visual { min-height: 220px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 8px; position: relative; }
+.tova-home-refresh .quiz-visual::before { content: ""; position: absolute; inset: 12% 4% 0; background: radial-gradient(circle, rgba(12,89,182,.08) 1px, transparent 1.5px); background-size: 12px 12px; z-index: 0; }
+.tova-home-refresh .quiz-visual > div { position: relative; z-index: 1; height: 190px; display: grid; place-items: center; }
+.tova-home-refresh .quiz-visual > div:nth-child(2) { height: 220px; }
+.tova-home-refresh .quiz-visual img { width: 100%; height: 100%; object-fit: contain; }
+
+.tova-home-refresh .home-recent { padding-top: 56px; }
+.tova-home-refresh .home-combos { padding-top: 72px; }
+.tova-home-refresh .combo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.tova-home-refresh .combo-grid .bundle { border: 1px solid #E5E5E5; background: #fff; border-radius: 18px; padding: 16px; gap: 14px; }
+.tova-home-refresh .combo-grid .bundle .pics { gap: 6px; }
+.tova-home-refresh .combo-grid .bundle .pics div { background: #F7F7F5; border-radius: 10px; }
+.tova-home-refresh .combo-grid .bundle h3 { font-family: var(--ui); font-size: 16px; font-weight: 700; }
+.tova-home-refresh .combo-grid .bundle p { font-size: 12px; }
+.tova-home-refresh .combo-grid .bundle .foot { align-items: center; }
+.tova-home-refresh .combo-grid .bundle .btn { min-height: 34px; font-size: 11px; padding-inline: 14px; }
+
+.tova-home-refresh .home-rewards { padding-top: 72px; }
+.tova-home-refresh .rewards-banner { position: relative; overflow: hidden; min-height: 360px; border-radius: 16px; padding: 54px 32px; display: grid; place-items: center; background: #05796B; color: #fff; text-align: center; }
+.tova-home-refresh .rewards-copy { position: relative; z-index: 1; max-width: 720px; }
+.tova-home-refresh .rewards-copy .eyebrow { color: #BDE8DF; }
+.tova-home-refresh .rewards-copy h2 { font-size: clamp(28px, 4vw, 42px); line-height: 1.12; letter-spacing: -.03em; }
+.tova-home-refresh .rewards-copy ul { display: grid; gap: 8px; margin: 20px 0 24px; padding: 0; list-style: none; color: rgba(255,255,255,.92); font-size: 14px; }
+.tova-home-refresh .rewards-copy .btn { background: #424242; color: #fff; min-width: 150px; }
+.tova-home-refresh .rewards-gift { position: absolute; right: 6%; bottom: -20%; font-size: clamp(120px, 18vw, 220px); color: rgba(255,255,255,.22); transform: rotate(-28deg); pointer-events: none; }
+
+.tova-home-refresh .home-subscribe { padding-top: 48px; }
+.tova-home-refresh .subscribe-callout { background: #F3F2EF; border-radius: 16px; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.tova-home-refresh .subscribe-callout h2 { font-family: var(--ui); font-size: 26px; font-weight: 700; }
+.tova-home-refresh .subscribe-callout p { margin-top: 8px; max-width: 600px; color: var(--ink-2); }
+.tova-home-refresh .subscribe-callout .subscribe-frequency { font-size: 13px; }
+.tova-home-refresh .subscribe-callout .btn { flex: none; }
+
+.tova-home-refresh .news { border-radius: 16px; }
+.tova-home-refresh .home-instagram-heading h2 { font-family: var(--ui); font-size: 22px; font-weight: 700; text-transform: uppercase; }
+.tova-home-refresh .home-instagram-heading p { color: var(--ink-2); font-size: 13px; }
+.tova-home-refresh .ig-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.tova-home-refresh .iggal.strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tova-home-refresh .iggal.strip .igt { border-radius: 10px; aspect-ratio: 1; }
+.tova-home-refresh .iggal.strip .igt .ov { display: grid; }
+
+@media (max-width: 860px) {
+  .tova-home-refresh .hero-bleed { margin: 28px 20px 0; }
+  .tova-home-refresh .hero-slide { min-height: 0; display: flex; flex-direction: column; }
+  .tova-home-refresh .hero-slide .hero-media { position: relative; inset: auto; width: 100%; height: 210px; order: -1; }
+  .tova-home-refresh .hero-slide .hero-copy { max-width: none; padding: 22px 24px 76px; }
+  .tova-home-refresh .hero-ctrl { left: 24px; right: 24px; max-width: none; bottom: 18px; }
+  .tova-home-refresh .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+  .tova-home-refresh .trust > div { border-right: 0; border-bottom: 1px solid var(--line); }
+  .tova-home-refresh .category-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .tova-home-refresh .category-image { width: clamp(58px, 12vw, 88px); }
+  .tova-home-refresh .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tova-home-refresh .home-quiz-inner { grid-template-columns: 1fr; gap: 24px; }
+  .tova-home-refresh .quiz-visual { min-height: 170px; }
+  .tova-home-refresh .quiz-visual > div { height: 150px; }
+  .tova-home-refresh .quiz-visual > div:nth-child(2) { height: 170px; }
+  .tova-home-refresh .combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tova-home-refresh .rewards-banner { min-height: 320px; }
+  .tova-home-refresh .subscribe-callout { align-items: flex-start; flex-direction: column; padding: 26px; }
+}
+@media (max-width: 520px) {
+  .tova-home-refresh .hero-bleed { margin: 18px 12px 0; }
+  .tova-home-refresh .hero-slide .hero-media { height: 165px; }
+  .tova-home-refresh .hero-slide .hero-copy { padding: 18px 18px 72px; gap: 10px; }
+  .tova-home-refresh .hero-slide .hero-title { font-size: 32px; }
+  .tova-home-refresh .trust { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+  .tova-home-refresh .trust > div { padding: 12px 6px; }
+  .tova-home-refresh .home-section { padding-top: 48px; }
+  .tova-home-refresh .home-categories { padding-top: 48px; }
+  .tova-home-refresh .category-grid { gap: 14px 6px; }
+  .tova-home-refresh .category-image { width: 64px; }
+  .tova-home-refresh .category-tile b { font-size: 11px; }
+  .tova-home-refresh .deals-heading { align-items: flex-start; }
+  .tova-home-refresh .deal-grid { gap: 10px; }
+  .tova-home-refresh .deal-card { padding: 9px; gap: 7px; }
+  .tova-home-refresh .deal-image { aspect-ratio: 1; }
+  .tova-home-refresh .deal-controls { flex-direction: column; align-items: stretch; }
+  .tova-home-refresh .deal-qty { justify-content: space-between; }
+  .tova-home-refresh .deal-controls .btn { width: 100%; }
+  .tova-home-refresh .home-quiz { padding-top: 48px; }
+  .tova-home-refresh .combo-grid { gap: 10px; }
+  .tova-home-refresh .combo-grid .bundle { padding: 12px; }
+  .tova-home-refresh .combo-grid .bundle .foot { align-items: flex-start; }
+  .tova-home-refresh .rewards-banner { padding: 38px 18px; min-height: 300px; }
+  .tova-home-refresh .rewards-copy h2 { font-size: 28px; }
+  .tova-home-refresh .iggal.strip { gap: 4px; }
+  .tova-home-refresh .iggal.strip .igt { border-radius: 4px; }
+}
