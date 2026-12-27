@@ -194,7 +194,7 @@ export function Home() {
                 <h2>{f.rewards.earn} points for every £1 you spend</h2>
                 <ul>
                   <li>{f.rewards.signup} points when you create an account</li>
-                  <li>Spend from {f.rewards.minRedeem} points at checkout</li>
+                  <li>{f.rewards.minRedeem} points = {gbp(f.rewards.pointValue)} off at checkout</li>
                   <li>{f.subscribe.on ? "Earn points on recurring orders too" : "Earn points every time you shop"}</li>
                 </ul>
                 <Link className="btn sm" href="/account">Claim your rewards</Link>
