@@ -100,7 +100,7 @@ export function InstagramPage({ initial }: { initial: IgFeed | null }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <div className="av"><span><img src="/brand/monogram.png" alt="" /></span></div>
         <div>
-          <h1>@{feed.handle} <a className="btn sm" href={feed.url} target="_blank" rel="noopener">Follow on Instagram</a></h1>
+          <h1>@{feed.handle} <a className="btn sm" href={instagramUrl} target="_blank" rel="noopener">Follow on Instagram</a></h1>
           <div className="stats"><span><b>{feed.posts.length}</b> posts{feed.posts.length >= 300 ? "+" : ""}</span></div>
           <p>Tova-Ster: wellness for your whole self. New products, how-tos and offers, first on Instagram{store ? `. Shop everything you see at ${store.business.web}` : ""}.</p>
         </div>
