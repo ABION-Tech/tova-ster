@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
 import { useShop } from "../ShopProvider";
 import { ProductCard } from "../ProductCard";
 import { BundleCard } from "../BundleCard";
@@ -12,7 +11,6 @@ import { Icon } from "../Icons";
 import { MediaView, ProductArt } from "../ProductArt";
 import { Loading } from "../Loading";
 import { NEEDS, gbp, gbpShort, hourLabel, shopHref, stockState, multibuyTitle } from "../../../lib/tova/shop";
-import { newsletterApi } from "../../../lib/tova/api";
 import type { Product } from "../../../lib/tova/types";
 
 function DealCard({ p }: { p: Product }) {
@@ -54,8 +52,7 @@ function DealCard({ p }: { p: Product }) {
 }
 
 export function Home() {
-  const { store, live, bySlug, recent, quiz, track } = useShop();
-  const [news, setNews] = useState<{ email: string; ok?: boolean; err?: string }>({ email: "" });
+  const { store, live, bySlug, quiz } = useShop();
   if (!store) return <Loading />;
   const f = store.features, d = store.delivery;
 
@@ -65,11 +62,6 @@ export function Home() {
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
 
-  async function signup(e: FormEvent) {
-    e.preventDefault();
-    try { await newsletterApi.signup(news.email); setNews({ email: "", ok: true }); track("newsletter", "Signed up to emails"); }
-    catch (err) { setNews({ ...news, err: err instanceof Error ? err.message : "Please try again." }); }
-  }
   const categories = [
     { label: "Training", need: NEEDS.find((n) => n.id === "training"), href: shopHref({ need: "training" }) },
     { label: "Immunity", need: NEEDS.find((n) => n.id === "immunity"), href: shopHref({ need: "immunity" }) },
