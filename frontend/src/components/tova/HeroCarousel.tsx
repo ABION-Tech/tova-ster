@@ -92,7 +92,7 @@ export function HeroCarousel() {
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {p?.images[0]?.url ? (
                   <div className="hero-product-cutout">
-                    <ProductArt slug={p.slug} name={p.name} image={p.images[0].url} alt={p.name} />
+                    <img src="/images/hero-product.webp" alt={p.name} />
                   </div>
                 ) : p ? (
                   <div className="hero-product-cutout hero-product-cutout--fallback">
