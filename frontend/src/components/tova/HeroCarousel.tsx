@@ -19,7 +19,7 @@ import { WHO, gbp, shopHref, subPrice } from "../../lib/tova/shop";
  */
 export function HeroCarousel() {
   const { store, bySlug } = useShop();
-  const slides = (store?.site.hero.slides ?? []).filter((s) => s.on);
+  const slides = (store?.site?.hero?.slides ?? []).filter((s) => s.on);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -30,7 +30,7 @@ export function HeroCarousel() {
   const root = useRef<HTMLDivElement>(null);
   const n = slides.length;
 
-  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches || store?.site.hero.autoplay === false); }, [store?.site.hero.autoplay]);
+  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches || store?.site?.hero?.autoplay === false); }, [store?.site?.hero?.autoplay]);
   const go = useCallback((k: number) => { setLead(0); setI(((k % n) + n) % n); }, [n]);
 
   // Start the countdown only when this slide's picture has loaded (or failed, or after 6 s at most),
@@ -48,7 +48,7 @@ export function HeroCarousel() {
       if (t?.responseEnd) ahead = Math.max(0, (performance.now() - t.responseEnd) / 1000);
     }
     first.current = false;
-    setLead(Math.min(ahead, Math.max(0, (store?.site.hero.intervalSec || 3.9) - 1)));
+    setLead(Math.min(ahead, Math.max(0, (store?.site?.hero?.intervalSec || 3.9) - 1)));
     const cap = setTimeout(go2, 6000);
     if (!media) go2();
     else if (media instanceof HTMLImageElement) {
