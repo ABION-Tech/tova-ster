@@ -61,13 +61,15 @@ export function Home() {
   const f = store.features, site = store.site, d = store.delivery;
 
   const best = [...live.filter((p) => p.badge === "Best seller"), ...live.filter((p) => p.badge !== "Best seller")].slice(0, 5);
-  const tabList = tab === "best" ? best
+  const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
+  const tabList = tab === "best" ? (saleProducts.length ? saleProducts.slice(0, 5) : best)
     : tab === "new" ? [...live].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 5)
     : [...new Set([...live.filter((p) => p.format === "Gummies"), ...live.filter((p) => p.audiences.includes("kids"))])].slice(0, 5);
   const recentProducts = recent.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden).slice(0, 5);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
-  const hasSale = live.some((p) => p.wasPrice !== null && p.wasPrice > p.price);
+  const hasSale = saleProducts.length > 0;
+  const dealsHeading = tab === "new" ? "New in" : tab === "gummies" ? "Gummies" : hasSale ? "Today's deals" : "Popular products";
   const categories = [
     { label: "Training", need: NEEDS.find((n) => n.id === "training"), href: shopHref({ need: "training" }) },
     { label: "Immunity", need: NEEDS.find((n) => n.id === "immunity"), href: shopHref({ need: "immunity" }) },
@@ -93,10 +95,10 @@ export function Home() {
         <div className="hero-bleed"><HeroCarousel /></div>
         <div className="wrap">
           <div className="trust">
-            <div><Icon.truck /><span><b>{f.freeDelivery.on ? `Superfast delivery over ${gbpShort(f.freeDelivery.threshold)}` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
+            <div><Icon.truck /><span><b>{f.freeDelivery.on ? `Free UK delivery over ${gbpShort(f.freeDelivery.threshold)}` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
             <div><Icon.repeat /><span><b>{f.subscribe.on ? `Flexible subscriptions: save ${f.subscribe.discount}%` : "Everyday convenience"}</b>{f.subscribe.on ? "Skip, pause or cancel any time" : "Simple products, easy reorders"}</span></div>
             <div><Icon.star /><span><b>{f.rewards.on ? `Earn ${f.rewards.earn} points per £1` : "Clear, considered formulas"}</b>{f.rewards.on ? `${f.rewards.signup} points when you join` : "Straightforward everyday wellness"}</span></div>
-            <div><Icon.lock /><span><b>Secure checkout</b>Card, Apple Pay, Google Pay{f.payments.paypal ? " and PayPal" : ""}</span></div>
+            <div><Icon.lock /><span><b>Secure checkout</b>{[f.payments.card && "Card", f.payments.applePay && "Apple Pay", f.payments.googlePay && "Google Pay", f.payments.paypal && "PayPal"].filter(Boolean).join(", ")}</span></div>
           </div>
         </div>
       </section>
@@ -126,7 +128,7 @@ export function Home() {
           <div className="deals-heading">
             <div>
               <span className="deal-kicker">✦</span>
-              <div><h2>{hasSale ? "Today's deals" : "Popular products"}</h2>
+              <div><h2>{dealsHeading}</h2>
                 {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
               </div>
             </div>
