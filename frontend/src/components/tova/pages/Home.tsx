@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useShop } from "../ShopProvider";
 import { ProductCard } from "../ProductCard";
 import { BundleCard } from "../BundleCard";
