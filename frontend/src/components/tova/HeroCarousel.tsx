@@ -94,9 +94,13 @@ export function HeroCarousel() {
                   <div className="hero-product-cutout">
                     <ProductArt slug={p.slug} name={p.name} image={p.images[0].url} alt={p.name} />
                   </div>
+                ) : p ? (
+                  <div className="hero-product-cutout hero-product-cutout--fallback">
+                    {s.media ? <MediaView media={s.media} alt={`Tova-Ster ${p.name}`} eager={k === 0 ? "high" : true} /> : <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" />}
+                  </div>
                 ) : s.media ? (
-                  <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
-                ) : p ? <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /> : null}
+                  <MediaView media={s.media} alt="" eager={k === 0 ? "high" : true} />
+                ) : null}
               </div>
               <div className="hero-copy">
                 {s.kicker && <span className="kicker">{s.kicker}</span>}
