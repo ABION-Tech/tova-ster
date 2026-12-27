@@ -57,7 +57,7 @@ export function Home() {
   const { store, live, bySlug, recent, quiz, track } = useShop();
   const [news, setNews] = useState<{ email: string; ok?: boolean; err?: string }>({ email: "" });
   if (!store) return <Loading />;
-  const f = store.features, site = store.site, d = store.delivery;
+  const f = store.features, d = store.delivery;
 
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
   const dealProducts = (saleProducts.length ? saleProducts : live).slice(0, 4);
@@ -96,8 +96,6 @@ export function Home() {
           <div className="home-section-heading"><h2>Shop by category</h2></div>
           <div className="category-grid">
             {categories.map((category) => {
-              const product = (category.need ? bySlug.get(category.need.hero) : undefined) ?? live[0];
-              const media = category.need ? site.needs[category.need.id] : undefined;
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className={`category-image category-art category-${category.label.toLowerCase()}`}>
