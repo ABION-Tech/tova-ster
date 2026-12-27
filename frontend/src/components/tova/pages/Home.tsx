@@ -6,14 +6,52 @@ import { useShop } from "../ShopProvider";
 import { ProductCard } from "../ProductCard";
 import { BundleCard } from "../BundleCard";
 import { HeroCarousel } from "../HeroCarousel";
-import { NeedsSlider } from "../NeedsSlider";
 import { InstagramStrip } from "../Instagram";
 import { FreebieOffer } from "../Freebie";
 import { Icon } from "../Icons";
 import { MediaView, ProductArt } from "../ProductArt";
 import { Loading } from "../Loading";
-import { NEEDS, WHO, gbp, gbpShort, hourLabel, shopHref } from "../../../lib/tova/shop";
+import { NEEDS, gbp, gbpShort, hourLabel, shopHref, stockState, multibuyTitle } from "../../../lib/tova/shop";
 import { newsletterApi } from "../../../lib/tova/api";
+import type { Product } from "../../../lib/tova/types";
+
+function DealCard({ p }: { p: Product }) {
+  const { addItem, cartBusy } = useShop();
+  const [quantity, setQuantity] = useState(1);
+  const stock = stockState(p);
+  const max = Math.max(1, Math.min(20, p.onlyLeft ?? 20));
+  const discount = p.wasPrice && p.wasPrice > p.price
+    ? Math.round((1 - p.price / p.wasPrice) * 100)
+    : null;
+
+  return (
+    <article className="deal-card">
+      <Link className="deal-image" href={\`/products/\${p.slug}\`} aria-label={\`View \${p.name}\`}>
+        <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt={p.images[0]?.alt ?? undefined} />
+      </Link>
+      <div className="deal-meta">
+        <span>{p.badge === "New" ? "NEW IN" : discount ? "SPECIAL OFFER" : "TOVA-STER PICK"}</span>
+        {discount !== null && <b>{discount}% OFF</b>}
+      </div>
+      <h3><Link href={\`/products/\${p.slug}\`}>{p.name}</Link></h3>
+      {p.short_description && <p className="deal-description">{p.short_description}</p>}
+      <div className="deal-price">
+        <strong className="num">{gbp(p.price)}</strong>
+        {p.wasPrice && p.wasPrice > p.price && <del className="num">{gbp(p.wasPrice)}</del>}
+      </div>
+      <div className="deal-controls">
+        <div className="deal-qty" aria-label={\`Quantity for \${p.name}\`}>
+          <button type="button" aria-label="Reduce quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
+          <span className="num" aria-live="polite">{quantity}</span>
+          <button type="button" aria-label="Increase quantity" disabled={quantity >= max || stock === "out"} onClick={() => setQuantity((q) => Math.min(max, q + 1))}>+</button>
+        </div>
+        <button className="btn sm" type="button" disabled={stock === "out" || cartBusy} onClick={() => void addItem(p, quantity)}>
+          {stock === "out" ? "Sold out" : "Add to cart"}
+        </button>
+      </div>
+    </article>
+  );
+}
 
 export function Home() {
   const { store, live, bySlug, recent, quiz, track } = useShop();
@@ -28,103 +66,195 @@ export function Home() {
     : [...new Set([...live.filter((p) => p.format === "Gummies"), ...live.filter((p) => p.audiences.includes("kids"))])].slice(0, 5);
   const recentProducts = recent.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden).slice(0, 5);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
+  const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
+  const hasSale = live.some((p) => p.wasPrice !== null && p.wasPrice > p.price);
+  const categories = [
+    { label: "Training", need: NEEDS.find((n) => n.id === "training"), href: shopHref({ need: "training" }) },
+    { label: "Immunity", need: NEEDS.find((n) => n.id === "immunity"), href: shopHref({ need: "immunity" }) },
+    { label: "Kids", need: NEEDS.find((n) => n.id === "kids"), href: shopHref({ who: "kids" }) },
+    { label: "Wellness", need: undefined, href: "/shop" },
+    { label: "Beauty", need: NEEDS.find((n) => n.id === "beauty"), href: shopHref({ need: "beauty" }) },
+  ];
 
   async function signup(e: FormEvent) {
     e.preventDefault();
-    try { await newsletterApi.signup(news.email); setNews({ email: "", ok: true }); track("newsletter", "Signed up to emails"); }
-    catch (err) { setNews({ ...news, err: err instanceof Error ? err.message : "Please try again." }); }
+    try {
+      await newsletterApi.signup(news.email);
+      setNews({ email: "", ok: true });
+      track("newsletter", "Signed up to emails");
+    } catch (err) {
+      setNews({ ...news, err: err instanceof Error ? err.message : "Please try again." });
+    }
   }
 
   return (
-    <main>
-      <section className="hero"><div className="hero-bleed"><HeroCarousel /></div><div className="wrap">
-      <div className="trust">
-        <div><Icon.truck /><span><b>{f.freeDelivery.on ? `Free UK delivery over ${gbpShort(f.freeDelivery.threshold)}` : "Fast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent today</span></div>
-        <div><Icon.repeat /><span><b>{f.subscribe.on ? `Subscribe & save ${f.subscribe.discount}%` : "Easy reorders"}</b>Skip or cancel any time</span></div>
-        <div><Icon.star /><span><b>{f.rewards.on ? `Earn ${f.rewards.earn} points per £1` : "Clear, simple labels"}</b>{f.rewards.on ? `${f.rewards.signup} points when you join` : "Authorised claims only"}</span></div>
-        <div><Icon.lock /><span><b>Secure checkout</b>Apple Pay, Google Pay{f.payments.paypal ? ", PayPal" : ""}</span></div>
-      </div></div></section>
+    <main className="tova-home-refresh">
+      <section className="hero">
+        <div className="hero-bleed"><HeroCarousel /></div>
+        <div className="wrap">
+          <div className="trust">
+            <div><Icon.truck /><span><b>{f.freeDelivery.on ? \`Superfast delivery over \${gbpShort(f.freeDelivery.threshold)}\` : "Superfast UK delivery"}</b>Order by {hourLabel(d.cutoffHour)}, sent promptly</span></div>
+            <div><Icon.repeat /><span><b>{f.subscribe.on ? \`Flexible subscriptions: save \${f.subscribe.discount}%\` : "Everyday convenience"}</b>{f.subscribe.on ? "Skip, pause or cancel any time" : "Simple products, easy reorders"}</span></div>
+            <div><Icon.star /><span><b>{f.rewards.on ? \`Earn \${f.rewards.earn} points per £1\` : "Clear, considered formulas"}</b>{f.rewards.on ? \`\${f.rewards.signup} points when you join\` : "Straightforward everyday wellness"}</span></div>
+            <div><Icon.lock /><span><b>Secure checkout</b>Card, Apple Pay, Google Pay{f.payments.paypal ? " and PayPal" : ""}</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-categories">
+        <div className="wrap">
+          <div className="home-section-heading"><h2>Shop by category</h2></div>
+          <div className="category-grid">
+            {categories.map((category) => {
+              const product = category.need ? bySlug.get(category.need.hero) : live[0];
+              const media = category.need ? site.needs[category.need.id] : undefined;
+              return (
+                <Link className="category-tile" href={category.href} key={category.label}>
+                  <span className="category-image">
+                    {media ? <MediaView media={media} /> : product ? <ProductArt slug={product.slug} name={product.name} image={product.images[0]?.url} alt="" /> : null}
+                  </span>
+                  <b>{category.label}</b>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="home-section home-deals">
+        <div className="wrap">
+          <div className="deals-heading">
+            <div>
+              <span className="deal-kicker">✦</span>
+              <div><h2>{hasSale ? "Today's deals" : "Popular products"}</h2>
+                {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
+              </div>
+            </div>
+            <Link href="/shop" className="text-link">Shop all products</Link>
+          </div>
+          <div className="tabs deal-tabs" role="group" aria-label="Product lists">
+            {([[ "best", "Best sellers" ], [ "new", "New in" ], [ "gummies", "Gummies" ]] as const).map(([key, label]) => (
+              <button key={key} className="chip" aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>
+            ))}
+          </div>
+          <div className="deal-grid">{tabList.slice(0, 4).map((p) => <DealCard key={p.id} p={p} />)}</div>
+        </div>
+      </section>
 
       {quizSet.length > 0 && (
-        <section className="sec"><div className="wrap"><div className="band quizband">
-          <div><h2>Your quiz set is saved</h2><p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? `, still with ${f.quiz.discount}% off the set` : ""}.</p>
-            <div className="actions"><Link className="btn" href="/quiz?result=1">See my set</Link></div></div>
-          <div className="qpreview" aria-hidden="true">{quizSet.slice(0, 3).map((p) => <div className="opt on" key={p.id}>{p.name}<span>✓</span></div>)}</div>
-        </div></div></section>
-      )}
-
-      <NeedsSlider />
-
-      <section className="sec"><div className="wrap">
-        <div className="sec-head"><div><h2>Most loved</h2>{f.multibuy.on && f.multibuy.mode === "3for2" && <p>Mix any three and the cheapest is free.</p>}</div>
-          <div className="tabs" role="group" aria-label="Product lists">
-            {([["best", "Best sellers"], ["new", "New in"], ["gummies", "Gummies"]] as const).map(([k, l]) => <button key={k} className="chip" aria-pressed={tab === k} onClick={() => setTab(k)}>{l}</button>)}
-          </div></div>
-        <div className="grid fill5">{tabList.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-      </div></section>
-
-      {recentProducts.length > 0 && (
-        <section className="sec"><div className="wrap">
-          <div className="sec-head"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
-          <div className="grid fill5">{recentProducts.map((p) => <ProductCard key={p.id} p={p} />)}</div>
-        </div></section>
+        <section className="home-section home-quiz">
+          <div className="wrap home-quiz-inner">
+            <div className="quiz-copy">
+              <span className="eyebrow">Your saved recommendations</span>
+              <h2>Your quiz set is ready</h2>
+              <p>{quizSet.map((p) => p.name).join(", ")}. Pick up where you left off{f.quiz.discount ? \`, still with \${f.quiz.discount}% off the set\` : ""}.</p>
+              <Link className="btn sm" href="/quiz?result=1">See my set</Link>
+            </div>
+            <div className="quiz-visual" aria-label="Products in your saved set">
+              {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
+            </div>
+          </div>
+        </section>
       )}
 
       {f.quiz.on && !quizSet.length && (
-        <section className="sec"><div className="wrap"><div className="band quizband">
-          <div><h2>Not sure which vitamins you need?</h2><p>Answer a few quick questions about who you&apos;re shopping for and what you'd like to focus on. We&apos;ll suggest up to {f.quiz.max} products and explain why{f.quiz.discount ? `, with ${f.quiz.discount}% off if you take the set` : ""}.</p><div className="actions"><Link className="btn" href="/quiz">Start the quiz</Link></div></div>
-          <div className="qpreview" aria-hidden="true"><div className="qbar"><span style={{ width: "40%" }} /></div><b>What would you like to focus on?</b><div className="opt on">Energy & tiredness<span>✓</span></div><div className="opt on">Immunity<span>✓</span></div><div className="opt">Skin, hair & nails</div><div className="opt">Training</div></div>
-        </div></div></section>
+        <section className="home-section home-quiz">
+          <div className="wrap home-quiz-inner">
+            <div className="quiz-copy">
+              <span className="eyebrow">A little help choosing</span>
+              <h2>Still unsure of what you need?</h2>
+              <p>Answer a few quick questions and we'll suggest up to {f.quiz.max} products, explain why we recommend them, and let you have the set{f.quiz.discount ? \` for \${f.quiz.discount}% off\` : ""}.</p>
+              <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
+            </div>
+            <div className="quiz-visual" aria-hidden="true">
+              {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {recentProducts.length > 0 && (
+        <section className="home-section home-recent">
+          <div className="wrap">
+            <div className="home-section-heading"><div><h2>Recently viewed</h2><p>Pick up where you left off.</p></div></div>
+            <div className="grid fill5">{recentProducts.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+          </div>
+        </section>
       )}
 
       {f.bundles.on && store.bundles.length > 0 && (
-        <section className="sec"><div className="wrap">
-          <div className="sec-head"><div><h2>Routines that save</h2><p>Pairs that work together, at a lower price than buying separately.</p></div></div>
-          <div className="bundles">{store.bundles.map((b) => <BundleCard key={b.id} b={b} />)}</div>
-        </div></section>
+        <section className="home-section home-combos">
+          <div className="wrap">
+            <div className="home-section-heading"><h2>Popular combinations</h2><p>Thoughtful pairings, at a better price together.</p></div>
+            <div className="bundles combo-grid">{store.bundles.slice(0, 4).map((b) => <BundleCard key={b.id} b={b} />)}</div>
+          </div>
+        </section>
       )}
 
-      {(f.subscribe.on || f.rewards.on) && (
-        <section className="sec"><div className="wrap"><div className="perks" style={!(f.subscribe.on && f.rewards.on) ? { gridTemplateColumns: "1fr" } : undefined}>
-          {f.subscribe.on && (
-            <div className="perk dark"><span className="big-figure">{f.subscribe.discount}% off</span><h2>Subscribe & Save</h2><p>Choose how often your pots arrive and we&apos;ll send them before you run out.</p>
-              <ul><li>Delivered every {f.subscribe.freqs.map((m) => (m === 1 ? "month" : `${m} months`)).join(", every ")}</li><li>Skip, pause or cancel in your account, no calls</li><li>We remind you before each delivery</li></ul>
-              <div><Link className="btn gold" href="/shop">Choose your products</Link></div></div>
-          )}
-          {f.rewards.on && (
-            <div className="perk light"><span className="big-figure">{f.rewards.earn} pts</span><h2>for every £1 you spend</h2><p>Points turn into money off. 100 points take {gbp(f.rewards.pointValue)} off your order.</p>
-              <ul><li>{f.rewards.signup} points when you create an account</li><li>Spend from {f.rewards.minRedeem} points at checkout</li><li>Points on subscription orders too</li></ul>
-              <div><Link className="btn" href="/account">Join and get {f.rewards.signup} points</Link></div></div>
-          )}
-        </div></div></section>
+      {f.rewards.on && (
+        <section className="home-section home-rewards">
+          <div className="wrap">
+            <div className="rewards-banner">
+              <span className="rewards-gift" aria-hidden="true">♧</span>
+              <div className="rewards-copy">
+                <span className="eyebrow">Tova-Ster rewards</span>
+                <h2>{f.rewards.earn} points for every £1 you spend</h2>
+                <ul>
+                  <li>{f.rewards.signup} points when you create an account</li>
+                  <li>Spend from {f.rewards.minRedeem} points at checkout</li>
+                  <li>{f.subscribe.on ? "Earn points on recurring orders too" : "Earn points every time you shop"}</li>
+                </ul>
+                <Link className="btn sm" href="/account">Claim your rewards</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {f.subscribe.on && (
+        <section className="home-section home-subscribe">
+          <div className="wrap">
+            <div className="subscribe-callout">
+              <div><span className="eyebrow">A routine that works around you</span><h2>Subscribe &amp; save {f.subscribe.discount}%</h2>
+                <p>Choose how often your products arrive. Skip, pause or cancel whenever you need to.</p>
+                <p className="subscribe-frequency">Delivery options: {f.subscribe.freqs.map((m) => m === 1 ? "every month" : \`every \${m} months\`).join(", ")}.</p>
+              </div>
+              <Link className="btn sm" href="/shop">Choose your products</Link>
+            </div>
+          </div>
+        </section>
       )}
 
       {site.banner.on && site.banner.media && (
-        <section className="sec"><div className="wrap"><div className="storyband">
-          <MediaView media={site.banner.media} className="storymedia" />
-          <div className="storycopy"><h2>{site.banner.title}</h2><p>{site.banner.text}</p><div><Link className="btn light" href="/shop">Shop the range</Link></div></div>
-        </div></div></section>
+        <section className="home-section">
+          <div className="wrap">
+            <div className="storyband">
+              <MediaView media={site.banner.media} className="storymedia" />
+              <div className="storycopy"><h2>{site.banner.title}</h2><p>{site.banner.text}</p><div><Link className="btn light" href="/shop">Shop the range</Link></div></div>
+            </div>
+          </div>
+        </section>
       )}
 
       <InstagramStrip />
 
       {f.freebie?.on ? (
-        <section className="sec"><div className="wrap"><FreebieOffer where="home" /></div></section>
+        <section className="home-section"><div className="wrap"><FreebieOffer where="home" /></div></section>
       ) : (
-      <section className="sec"><div className="wrap"><div className="news">
-        <div><h2>{f.welcome.on ? `${f.welcome.pct}% off your first order` : "News, offers and new products"}</h2><p style={{ color: "var(--ink-2)", marginTop: 8 }}>One email a fortnight: new products, offers, and practical guides such as vitamin D in a UK winter.</p></div>
-        {news.ok ? (
-          <div className="notice good">Thanks, you&apos;re signed up.{f.welcome.on ? <> Use code <b>{f.welcome.code}</b> on your first order.</> : null}</div>
-        ) : (
-          <form onSubmit={signup}>
-            <label className="sr" htmlFor="nemail">Email address</label>
-            <input id="nemail" type="email" required placeholder="Your email address" value={news.email} onChange={(e) => setNews({ email: e.target.value })} />
-            <button className="btn" type="submit">Sign up</button>
-            <label className="consent"><input type="checkbox" required /> I&apos;m 18 or over and happy to receive marketing emails. Unsubscribe any time.</label>
-            {news.err && <p className="formerr">{news.err}</p>}
-          </form>
-        )}
-      </div></div></section>
+        <section className="home-section"><div className="wrap"><div className="news">
+          <div><h2>{f.welcome.on ? \`\${f.welcome.pct}% off your first order\` : "News, offers and new products"}</h2><p style={{ color: "var(--ink-2)", marginTop: 8 }}>One email a fortnight: new products, offers, and practical guides to everyday wellness.</p></div>
+          {news.ok ? (
+            <div className="notice good">Thanks, you're signed up.{f.welcome.on ? <> Use code <b>{f.welcome.code}</b> on your first order.</> : null}</div>
+          ) : (
+            <form onSubmit={signup}>
+              <label className="sr" htmlFor="nemail">Email address</label>
+              <input id="nemail" type="email" required placeholder="Your email address" value={news.email} onChange={(e) => setNews({ email: e.target.value })} />
+              <button className="btn" type="submit">Sign up</button>
+              <label className="consent"><input type="checkbox" required /> I'm 18 or over and happy to receive marketing emails. Unsubscribe any time.</label>
+              {news.err && <p className="formerr">{news.err}</p>}
+            </form>
+          )}
+        </div></div></section>
       )}
     </main>
   );
