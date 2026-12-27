@@ -87,7 +87,7 @@ export function HeroCarousel() {
           const dark = s.tone === "dark";
           const Title = k === 0 ? "h1" : "h2";
           return (
-            <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#0E0E0E" : "#F3F2EF") }}
+            <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF") }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media">
                 {s.media ? <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
