@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShop } from "../ShopProvider";
 import { BundleCard } from "../BundleCard";
 import { HeroCarousel } from "../HeroCarousel";
@@ -12,6 +12,21 @@ import { MediaView, ProductArt } from "../ProductArt";
 import { Loading } from "../Loading";
 import { NEEDS, gbp, gbpShort, hourLabel, shopHref, stockState, multibuyTitle } from "../../../lib/tova/shop";
 import type { Product } from "../../../lib/tova/types";
+
+function DealCountdown({ endsAt }: { endsAt?: string }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!endsAt) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [endsAt]);
+  const end = endsAt ? new Date(endsAt).getTime() : NaN;
+  if (!Number.isFinite(end) || end <= now) return <div className="deal-countdown-wrap"><span className="deal-countdown-label">Deals end in</span><span className="deal-countdown num">—</span></div>;
+  const total = Math.floor((end - now) / 1000);
+  const days = Math.floor(total / 86400), hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60), seconds = total % 60;
+  return <div className="deal-countdown-wrap"><span className="deal-countdown-label">Deals end in</span><span className="deal-countdown num">{days}d : {String(hours).padStart(2,"0")}h : {String(minutes).padStart(2,"0")}m : {String(seconds).padStart(2,"0")}s</span></div>;
+}
 
 function DealCard({ p }: { p: Product }) {
   const { addItem, cartBusy } = useShop();
@@ -102,12 +117,10 @@ export function Home() {
         <div className="wrap">
           <div className="deals-heading">
             <div>
-              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.svg" alt="" /></span>
-              <div><h2>Today's deals</h2>
-                {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
-              </div>
+              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.webp" alt="" /></span>
+              
             </div>
-            <span className="deal-countdown"><span>Deals end in</span></span>
+            <DealCountdown endsAt={(store.site as typeof store.site & { dealsEndsAt?: string }).dealsEndsAt} />
           </div>
           <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
           <div className="deal-rail-controls deal-rail-nav"><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
