@@ -2623,3 +2623,12 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   .tova-home-refresh .quiz-copy h2{font-size:18px!important}
   .tova-home-refresh .quiz-copy p{font-size:10px!important;line-height:1.35!important}
 }
+
+
+/* Ensure the deals rail is a real horizontal carousel at every breakpoint. */
+.tova-home-refresh .deal-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;scrollbar-width:none!important;gap:16px!important;padding-bottom:8px!important}
+.tova-home-refresh .deal-grid::-webkit-scrollbar{display:none!important}
+.tova-home-refresh .deal-grid>.deal-card{flex:0 0 min(24%,260px)!important;scroll-snap-align:start!important}
+@media(max-width:760px){.tova-home-refresh .deal-grid>.deal-card{flex-basis:min(72vw,260px)!important}}
+.tova-home-refresh .home-quiz .quiz-visual-single{display:flex!important;visibility:visible!important;opacity:1!important;min-height:220px!important;align-items:center!important;justify-content:center!important}
+.tova-home-refresh .home-quiz .quiz-visual-single img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:360px!important;object-fit:contain!important}
