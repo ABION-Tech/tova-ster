@@ -92,22 +92,18 @@ export interface HeroSlide {
 }
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
-  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "Iron & Vitamin C gummies",
-    title: "Wellness for your whole self",
-    text: "Iron helps reduce tiredness; vitamin C aids iron absorption.",
-    ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: img("/brand/hero-iron-vitamin-c.jpg"), tone: "light", bg: "#F2EEEA" },
-  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "Skin, hair & nails",
-    title: "Your daily beauty gummy",
-    text: "Biotin and selenium contribute to normal hair maintenance.",
-    ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: img("/brand/hero-collagen.jpg"), tone: "light", bg: "#F8E4DF" },
-  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For training",
-    title: "Built for your hardest sessions",
-    text: "3 g daily supports performance in successive bursts of high-intensity exercise.",
-    ctaLabel: "Shop creatine", ctaHref: "/products/creatine-monohydrate", media: img("/brand/hero-creatine.jpg"), tone: "dark", bg: "#0E0E0E" },
-  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "For children",
-    title: "Little ones, big days",
-    text: "Nine nutrients, including vitamin D for normal bone growth.",
-    ctaLabel: "Shop kids' gummies", ctaHref: "/products/kids-multivitamin-mineral", media: img("/brand/hero-kids-multivitamin.jpg"), tone: "light", bg: "#F8E6EA" },
+  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For beauty",
+    title: "Glow from within",
+    text: "8 IN 1 Collagen Complex Gummies: nine nutrients in an orange gummy for skin, hair, nails & cartilage.",
+    ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "For energy",
+    title: "Beat the tiredness",
+    text: "Iron & Vitamin C Gummies: gentle iron in a cherry gummy to support energy & immunity.",
+    ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For strength",
+    title: "Stronger every day",
+    text: "Creatine Monohydrate Complex Powder: raspberry & blueberry powder to support strength, performance & focus.",
+    ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
 export const DEFAULT_SITE = {
