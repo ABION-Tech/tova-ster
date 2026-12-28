@@ -1670,3 +1670,147 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .hero-slide .hero-product-cutout--reference{width:100%!important;height:250px!important;max-height:250px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 .tova-home-refresh .hero-slide .hero-product-cutout--reference img{display:block!important;width:auto!important;height:auto!important;max-width:min(100%,360px)!important;max-height:245px!important;object-fit:contain!important;object-position:center!important;transform:none!important}
 @media(max-width:760px){.tova-home-refresh .hero-slide .hero-media{height:220px!important;min-height:220px!important;max-height:220px!important}.tova-home-refresh .hero-slide .hero-product-cutout--reference{height:205px!important;max-height:205px!important}.tova-home-refresh .hero-slide .hero-product-cutout--reference img{max-height:200px!important;max-width:100%!important}}
+
+
+/* Figma compact top navigation (Frame 218) */
+.tova-home-refresh {}
+.hdr{height:56px!important;min-height:56px!important;background:#050505!important;border:0!important;position:relative!important}
+.hdr .wrap{height:56px!important;max-width:none!important;width:100%!important;padding:0 0 0 0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;position:relative!important}
+.hdr .logo{height:56px!important;width:40px!important;min-width:40px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;margin:0!important;padding:0!important}
+.hdr .logo img{width:36px!important;height:52px!important;max-width:none!important;object-fit:contain!important}
+.hdr .logo b,.hdr .mainnav,.hdr .burger,.hdr .pts-pill,.hdr .tools>.icon-btn{display:none!important}
+.hdr .tools{display:contents!important}
+.hdr .search{position:absolute!important;left:49%!important;top:4px!important;transform:translateX(-50%)!important;width:288px!important;height:48px!important;z-index:2}
+.hdr .search input{width:288px!important;height:48px!important;border:0!important;border-radius:0!important;background:#F5F5F5!important;color:#222!important;padding:0 16px 0 56px!important;font-size:15px!important}
+.hdr .search input::placeholder{color:#6F6F6F!important;opacity:1}
+.hdr .search>svg{left:22px!important;top:14px!important;width:21px!important;height:21px!important;color:#161616!important}
+.hdr .deals-nav{position:absolute!important;left:76.1%!important;top:0!important;height:56px!important;display:flex!important;align-items:center!important;gap:7px!important;color:#F27800!important;text-decoration:none!important;font-size:19px!important;font-weight:700!important;white-space:nowrap!important}
+.hdr .deals-nav svg{width:26px!important;height:26px!important;color:#F27800!important}
+.hdr .deals-nav:hover{color:#FF8A18!important}
+@media(max-width:760px){
+ .hdr{height:56px!important}
+ .hdr .wrap{height:56px!important;padding:0 12px!important;display:flex!important;gap:10px!important}
+ .hdr .logo{width:auto!important;min-width:36px!important}
+ .hdr .logo b{display:none!important}
+ .hdr .burger{display:grid!important;color:#fff!important;width:34px!important;height:40px!important}
+ .hdr .tools{display:flex!important;align-items:center!important;margin-left:auto!important;gap:8px!important}
+ .hdr .tools>.icon-btn{display:grid!important;color:#fff!important;width:36px!important;height:36px!important}
+ .hdr .search{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:min(42vw,220px)!important;height:38px!important}
+ .hdr .search input{width:100%!important;height:38px!important;padding-left:38px!important;font-size:12px!important}
+ .hdr .search>svg{left:11px!important;top:10px!important;width:17px!important;height:17px!important}
+ .hdr .deals-nav{position:static!important;height:38px!important;font-size:14px!important;gap:4px!important}
+ .hdr .deals-nav svg{width:18px!important;height:18px!important}
+}
+
+/* Hero: controlled desktop banner proportions matching Group 208 */
+.tova-home-refresh .hero{padding:14px 0 0!important}
+.tova-home-refresh .hero-bleed{width:100%!important}
+.tova-home-refresh .hero-car{
+ width:min(1245px,calc(100% - 28px))!important;
+ height:322px!important;max-height:322px!important;
+ margin:0 auto!important;overflow:visible!important;border-radius:0!important;
+ position:relative!important;
+}
+.tova-home-refresh .hero-slides{height:322px!important;min-height:322px!important}
+.tova-home-refresh .hero-slide{
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr)!important;
+ height:322px!important;min-height:322px!important;max-height:322px!important;
+ overflow:visible!important;border-radius:0!important;background:transparent!important;
+ align-items:center!important;
+}
+.tova-home-refresh .hero-slide::before{
+ content:"";position:absolute;left:41px;right:41px;top:0;bottom:0;
+ background:#0C59B6;border-radius:20px;z-index:0;
+}
+.tova-home-refresh .hero-slide .hero-copy{
+ grid-column:1;grid-row:1;position:relative!important;z-index:2!important;
+ width:100%!important;max-width:none!important;height:322px!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+ padding:37px 0 46px 130px!important;gap:7px!important;
+ color:#fff!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .kicker{
+ color:#fff!important;font-size:clamp(20px,2.5vw,38px)!important;
+ line-height:1.15!important;font-weight:400!important;letter-spacing:0!important;
+ text-transform:none!important;margin:0!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .hero-title{
+ color:#fff!important;font-family:var(--ui)!important;
+ font-size:clamp(36px,4.2vw,62px)!important;line-height:1.04!important;
+ letter-spacing:-.025em!important;font-weight:700!important;
+ max-width:730px!important;margin:0!important;white-space:nowrap!important;
+}
+.tova-home-refresh .hero-slide .hero-copy p{
+ color:#fff!important;font-size:clamp(22px,2.8vw,40px)!important;
+ line-height:1.12!important;font-weight:400!important;margin:13px 0 0!important;
+}
+.tova-home-refresh .hero-slide .hero-copy p strong{font-weight:500!important}
+.tova-home-refresh .hero-slide .hero-media{
+ grid-column:2;grid-row:1;position:relative!important;inset:auto!important;
+ width:100%!important;height:322px!important;min-height:322px!important;max-height:322px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:0 42px 0 0!important;overflow:visible!important;background:transparent!important;
+ z-index:1!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference{
+ width:100%!important;height:100%!important;max-height:322px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:transparent!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img{
+ display:block!important;width:auto!important;height:auto!important;
+ max-width:min(100%,390px)!important;max-height:260px!important;
+ object-fit:contain!important;object-position:center!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;mix-blend-mode:normal!important;
+ transform:none!important;filter:drop-shadow(0 8px 10px rgba(0,0,0,.12))!important;
+}
+.tova-home-refresh .hero-slide .hero-media::before,.tova-home-refresh .hero-slide .hero-media::after{display:none!important;content:none!important}
+.tova-home-refresh .hero-ctrl{
+ position:absolute!important;inset:0!important;z-index:5!important;
+ pointer-events:none!important;display:block!important;max-width:none!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bars{
+ position:absolute!important;left:130px!important;bottom:34px!important;
+ display:flex!important;gap:7px!important;pointer-events:auto!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bar{
+ width:7px!important;height:7px!important;min-width:7px!important;
+ padding:0!important;border:0!important;border-radius:50%!important;
+ background:rgba(255,255,255,.55)!important;overflow:hidden!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bar.on{background:#fff!important}
+.tova-home-refresh .hero-ctrl .hero-bar i{display:none!important}
+.tova-home-refresh .hero-ctrl .hero-arrows{
+ position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ display:flex!important;justify-content:space-between!important;align-items:center!important;
+ pointer-events:none!important;
+}
+.tova-home-refresh .hero-ctrl .hero-arrows button{
+ pointer-events:auto!important;width:81px!important;height:80px!important;
+ min-width:81px!important;border-radius:50%!important;border:0!important;
+ background:#F3F9F9!important;color:#242424!important;
+ box-shadow:none!important;font-size:35px!important;font-weight:300!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+}
+.tova-home-refresh .hero-ctrl .hero-arrows button:first-child{margin-left:0!important}
+.tova-home-refresh .hero-ctrl .hero-arrows button:last-child{margin-right:0!important}
+.tova-home-refresh .trust{margin-top:14px!important}
+@media(max-width:760px){
+ .tova-home-refresh .hero{padding-top:8px!important}
+ .tova-home-refresh .hero-car,.tova-home-refresh .hero-slides,.tova-home-refresh .hero-slide{
+  height:250px!important;min-height:250px!important;max-height:250px!important;
+ }
+ .tova-home-refresh .hero-slide{grid-template-columns:minmax(0,1fr) 40%!important}
+ .tova-home-refresh .hero-slide::before{left:8px;right:8px;border-radius:12px}
+ .tova-home-refresh .hero-slide .hero-copy{height:250px!important;padding:24px 0 42px 22px!important;gap:5px!important}
+ .tova-home-refresh .hero-slide .hero-copy .kicker{font-size:clamp(12px,2.3vw,17px)!important}
+ .tova-home-refresh .hero-slide .hero-copy .hero-title{font-size:clamp(20px,4vw,31px)!important;white-space:normal!important;max-width:100%!important}
+ .tova-home-refresh .hero-slide .hero-copy p{font-size:clamp(13px,2.4vw,19px)!important;margin:5px 0 0!important}
+ .tova-home-refresh .hero-slide .hero-media{height:250px!important;min-height:250px!important;max-height:250px!important;padding:0 12px 0 0!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference img{max-height:194px!important;max-width:100%!important}
+ .tova-home-refresh .hero-ctrl .hero-bars{left:22px!important;bottom:22px!important;gap:4px!important}
+ .tova-home-refresh .hero-ctrl .hero-bar{width:5px!important;height:5px!important;min-width:5px!important}
+ .tova-home-refresh .hero-ctrl .hero-arrows button{width:30px!important;height:30px!important;min-width:30px!important;font-size:20px!important}
+}
