@@ -2441,3 +2441,12 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   max-height:238px!important;
  }
 }
+
+
+/* Halve the vertical gap between the navigation and homepage hero. */
+.tova-home-refresh .hero{padding-top:7px!important}
+.tova-home-refresh .hero-car{margin-top:5px!important}
+@media(max-width:760px){
+  .tova-home-refresh .hero{padding-top:4px!important}
+  .tova-home-refresh .hero-car{margin-top:3.5px!important}
+}
