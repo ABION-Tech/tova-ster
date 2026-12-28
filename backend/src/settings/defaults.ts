@@ -92,21 +92,10 @@ export interface HeroSlide {
 }
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
-  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "Get the best deals on vitamins",
-    title: "For your hardest sessions", text: "UP to 80% OFF",
-    ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "DAILY BEAUTY GUMMIES",
-    title: "Glow from within", text: "Skin, hair & nails.",
-    ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "DAILY WELLNESS GUMMIES",
-    title: "Wellness for your whole self", text: "Energy & immune support.",
-    ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "DAILY PERFORMANCE",
-    title: "Stronger every day", text: "Strength, power & focus.",
-    ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "DAILY NUTRITION FOR KIDS",
-    title: "Growing every day", text: "Daily nutrients for kids.",
-    ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "FOR TRAINING", title: "Built for your hardest sessions", text: "Creatine increases physical performance in high-intensity exercise.", ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "FOR BEAUTY", title: "Glow from within", text: "Supports normal collagen formation for healthy skin.", ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "FOR WELLNESS", title: "Wellness for your whole self", text: "Iron helps reduce tiredness and fatigue.", ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "FOR KIDS", title: "Little ones, big days", text: "Nine nutrients for everyday growing needs.", ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
 export const DEFAULT_SITE = {
