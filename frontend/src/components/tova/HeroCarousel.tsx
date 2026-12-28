@@ -90,16 +90,18 @@ export function HeroCarousel() {
             <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF") }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
-                {p?.images[0]?.url ? (
+                {s.media?.src ? (
+                  <div className="hero-product-cutout hero-product-cutout--admin">
+                    <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
+                  </div>
+                ) : p?.images[0]?.url ? (
                   <div className="hero-product-cutout">
                     <img src={p.images[0].url} alt={p.name} />
                   </div>
                 ) : p ? (
                   <div className="hero-product-cutout hero-product-cutout--fallback">
-                    {s.media ? <MediaView media={s.media} alt={`Tova-Ster ${p.name}`} eager={k === 0 ? "high" : true} /> : <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" />}
+                    <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" />
                   </div>
-                ) : s.media ? (
-                  <MediaView media={s.media} alt="" eager={k === 0 ? "high" : true} />
                 ) : null}
               </div>
               <div className="hero-copy">
