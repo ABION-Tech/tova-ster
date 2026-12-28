@@ -2118,3 +2118,98 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   object-fit:contain!important;
   image-rendering:auto!important;
 }
+
+
+/* White Figma navigation: monogram, fulfilment links, search, Deals, Me, Cart. */
+.hdr{
+  height:94px!important;min-height:94px!important;
+  background:#fff!important;color:#171717!important;
+  border:0!important;box-shadow:none!important;
+}
+.hdr .wrap{
+  width:100%!important;max-width:1440px!important;
+  height:94px!important;min-height:94px!important;
+  margin:0 auto!important;padding:0 42px!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:26px!important;
+  position:relative!important;box-sizing:border-box!important;
+}
+.hdr .logo{
+  flex:0 0 28px!important;width:28px!important;height:54px!important;
+  margin:0!important;padding:0!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+}
+.hdr .logo img{width:28px!important;height:50px!important;object-fit:contain!important}
+.hdr .logo b{display:none!important}
+.hdr .header-fulfilment{
+  display:flex!important;align-items:center!important;gap:18px!important;
+  flex:0 0 auto!important;white-space:nowrap!important;
+  color:#171717!important;font-size:12px!important;
+}
+.hdr .header-fulfilment span,.hdr .header-fulfilment a{
+  display:flex!important;align-items:center!important;gap:7px!important;
+  color:#171717!important;text-decoration:none!important;
+}
+.hdr .header-fulfilment svg{
+  width:15px!important;height:15px!important;fill:none!important;
+  stroke:currentColor!important;stroke-width:1.6!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+.hdr .mainnav{display:none!important}
+.hdr .tools{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:1 1 auto!important;min-width:0!important;gap:28px!important;
+  height:94px!important;margin:0!important;position:static!important;
+}
+.hdr .tools .search{
+  position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+  flex:0 1 210px!important;width:210px!important;max-width:210px!important;
+  height:42px!important;margin:0 auto 0 0!important;
+}
+.hdr .tools .search input{
+  width:100%!important;height:42px!important;border:0!important;
+  border-radius:24px!important;background:#F5F5F5!important;
+  color:#222!important;padding:0 14px 0 40px!important;font-size:13px!important;
+}
+.hdr .tools .search>svg{
+  position:absolute!important;left:14px!important;top:12px!important;
+  width:18px!important;height:18px!important;color:#171717!important;
+}
+.hdr .tools .deals-nav{
+  position:static!important;display:flex!important;align-items:center!important;
+  flex:0 0 auto!important;height:42px!important;gap:6px!important;
+  color:#E87916!important;text-decoration:none!important;
+  font-size:15px!important;font-weight:600!important;white-space:nowrap!important;
+}
+.hdr .tools .deals-nav svg{width:20px!important;height:20px!important;color:#E87916!important}
+.hdr .tools .header-action{
+  position:relative!important;display:flex!important;align-items:center!important;
+  gap:6px!important;flex:0 0 auto!important;border:0!important;background:transparent!important;
+  color:#171717!important;text-decoration:none!important;padding:6px 0!important;
+  font:inherit!important;font-size:13px!important;white-space:nowrap!important;cursor:pointer!important;
+}
+.hdr .tools .header-action svg{width:18px!important;height:18px!important;stroke:currentColor!important}
+.hdr .tools .pts-pill{display:none!important}
+@media(max-width:900px){
+ .hdr,.hdr .wrap{height:76px!important;min-height:76px!important}
+ .hdr .wrap{padding:0 20px!important;gap:14px!important}
+ .hdr .header-fulfilment{gap:10px!important;font-size:11px!important}
+ .hdr .tools{height:76px!important;gap:16px!important}
+ .hdr .tools .search{flex-basis:190px!important;width:190px!important}
+}
+@media(max-width:760px){
+ .hdr,.hdr .wrap{height:62px!important;min-height:62px!important}
+ .hdr .wrap{padding:0 12px!important;gap:10px!important}
+ .hdr .burger{display:none!important}
+ .hdr .logo{flex:0 0 25px!important;width:25px!important;height:48px!important}
+ .hdr .logo img{width:25px!important;height:44px!important}
+ .hdr .header-fulfilment{display:none!important}
+ .hdr .tools{height:62px!important;gap:12px!important}
+ .hdr .tools .search{flex:1 1 auto!important;width:auto!important;max-width:none!important;height:38px!important;margin:0!important}
+ .hdr .tools .search input{height:38px!important;font-size:12px!important;padding-left:36px!important}
+ .hdr .tools .search>svg{left:10px!important;top:10px!important;width:17px!important;height:17px!important}
+ .hdr .tools .deals-nav{font-size:13px!important;gap:3px!important}
+ .hdr .tools .deals-nav svg{width:17px!important;height:17px!important}
+ .hdr .tools .header-action{font-size:0!important;gap:0!important}
+ .hdr .tools .header-action svg{width:19px!important;height:19px!important}
+}
