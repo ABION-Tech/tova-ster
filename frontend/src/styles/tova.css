@@ -2418,3 +2418,26 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  }
  .tova-home-refresh .deals-heading .deals-title-art img{max-height:48px!important}
 }
+
+
+/* Restore the angled product-packshot treatment while keeping PNG alpha
+   transparency intact. Slightly larger so each product fills the hero side. */
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  transform:rotate(12deg) scale(1.08)!important;
+  transform-origin:center center!important;
+  max-height:322px!important;
+  max-width:min(112%,480px)!important;
+  background:transparent!important;
+  mix-blend-mode:normal!important;
+}
+.tova-home-refresh .hero-slide .hero-copy p{
+  max-width:390px!important;
+  white-space:normal!important;
+  text-wrap:pretty;
+}
+@media(max-width:760px){
+ .tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  transform:rotate(9deg) scale(1.04)!important;
+  max-height:238px!important;
+ }
+}
