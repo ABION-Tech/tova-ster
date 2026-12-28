@@ -2296,3 +2296,34 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   width:clamp(64px,17vw,82px)!important;height:clamp(64px,17vw,82px)!important;
  }
 }
+
+
+/* Supplied transparent PNG hero packshots for all featured product slides. */
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent{
+  width:100%!important;height:100%!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0 12px 0 0!important;margin:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:min(100%,420px)!important;max-height:282px!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  mix-blend-mode:normal!important;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.12))!important;
+}
+.tova-home-refresh .hero-slide .hero-product-name{
+  display:block!important;margin-top:3px!important;
+  font-size:13px!important;line-height:1.25!important;font-weight:600!important;
+  color:inherit!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .hero-slide .hero-product-cutout--transparent{padding:0!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  max-width:100%!important;max-height:205px!important;
+ }
+ .tova-home-refresh .hero-slide .hero-product-name{font-size:11px!important}
+}
