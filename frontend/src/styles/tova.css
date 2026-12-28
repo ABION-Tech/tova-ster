@@ -2327,3 +2327,74 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  }
  .tova-home-refresh .hero-slide .hero-product-name{font-size:11px!important}
 }
+
+
+/* Client review refinements: compact hero copy, larger transparent packshots,
+   tighter navigation-to-hero rhythm, and one supplied quiz artwork. */
+.tova-home-refresh .hero-car{margin-top:10px!important}
+.tova-home-refresh .hero-slides{height:332px!important;min-height:332px!important}
+.tova-home-refresh .hero-slide{min-height:332px!important;max-height:332px!important}
+.tova-home-refresh .hero-slide .hero-copy{
+  gap:5px!important;padding-top:25px!important;padding-bottom:52px!important;
+  max-width:62%!important;align-content:center!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .kicker{
+  font-size:13px!important;line-height:1.15!important;font-weight:700!important;
+  letter-spacing:.055em!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .hero-title{
+  font-size:clamp(29px,3.15vw,43px)!important;line-height:1.04!important;
+  max-width:540px!important;
+}
+.tova-home-refresh .hero-slide .hero-copy p{
+  font-size:15px!important;line-height:1.2!important;margin:2px 0 0!important;
+  max-width:460px!important;
+}
+.tova-home-refresh .hero-slide .hero-product-name{
+  font-size:13px!important;line-height:1.15!important;margin-top:2px!important;
+  font-weight:700!important;
+}
+.tova-home-refresh .hero-slide .hero-price{margin-top:1px!important}
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent{
+  width:100%!important;height:100%!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;overflow:visible!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:min(100%,470px)!important;max-height:316px!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  mix-blend-mode:normal!important;transform:scale(1.06)!important;
+  filter:drop-shadow(0 9px 11px rgba(0,0,0,.13))!important;
+}
+.tova-home-refresh .home-quiz-inner::before{display:none!important;background:none!important}
+.tova-home-refresh .quiz-visual-single{
+  width:48%!important;max-width:560px!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+}
+.tova-home-refresh .quiz-visual-single img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:390px!important;object-fit:contain!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .hero-car{margin-top:7px!important}
+ .tova-home-refresh .hero-slides,.tova-home-refresh .hero-slide{
+  height:258px!important;min-height:258px!important;max-height:258px!important
+ }
+ .tova-home-refresh .hero-slide .hero-copy{
+  max-width:62%!important;padding:18px 0 42px 16px!important;gap:4px!important
+ }
+ .tova-home-refresh .hero-slide .hero-copy .kicker{font-size:10px!important}
+ .tova-home-refresh .hero-slide .hero-copy .hero-title{font-size:clamp(19px,4.3vw,27px)!important}
+ .tova-home-refresh .hero-slide .hero-copy p{font-size:11px!important;line-height:1.15!important}
+ .tova-home-refresh .hero-slide .hero-product-name{font-size:10px!important}
+ .tova-home-refresh .hero-slide .hero-media{height:258px!important;min-height:258px!important;max-height:258px!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  max-height:238px!important;max-width:112%!important;transform:scale(1.03)!important
+ }
+ .tova-home-refresh .quiz-visual-single{width:100%!important}
+ .tova-home-refresh .quiz-visual-single img{max-height:260px!important}
+}
