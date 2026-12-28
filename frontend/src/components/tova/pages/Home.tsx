@@ -70,6 +70,20 @@ export function Home() {
 
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
   const dealProducts = saleProducts.length ? saleProducts : live;
+  useEffect(() => {
+    const rail = dealsRail.current;
+    if (!rail || dealProducts.length < 2) return;
+    const timer = window.setInterval(() => {
+      const first = rail.querySelector<HTMLElement>(".deal-card");
+      if (!first) return;
+      const styles = getComputedStyle(rail);
+      const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
+      const step = first.getBoundingClientRect().width + gap;
+      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - step * 0.4;
+      rail.scrollTo({ left: atEnd ? 0 : rail.scrollLeft + step, behavior: "smooth" });
+    }, 3600);
+    return () => window.clearInterval(timer);
+  }, [dealProducts.length]);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
 
