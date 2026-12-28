@@ -1565,7 +1565,7 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .deal-countdown { background:transparent!important; padding:0!important; display:flex; align-items:center; }
 .tova-home-refresh .deal-countdown img { display:block; width:180px; max-width:100%; height:auto; }
 .tova-home-refresh .home-quiz-inner { position:relative; isolation:isolate; }
-.tova-home-refresh .home-quiz-inner::before { content:""; position:absolute; z-index:-1; top:-28px; right:0; width:52%; height:calc(100% + 56px); background:url('/images/home/quiz-background.svg') center/cover no-repeat; opacity:.62; pointer-events:none; }
+.tova-home-refresh .home-quiz-inner::before { content:""; position:absolute; z-index:-1; top:-28px; right:0; width:52%; height:calc(100% + 56px); background:url('/images/home/quiz-background.png') center/cover no-repeat; opacity:.62; pointer-events:none; }
 .tova-home-refresh .quiz-visual { position:relative; z-index:1; background:transparent!important; }
 .tova-home-refresh .quiz-copy { position:relative; z-index:1; }
 @media(max-width:760px) {
@@ -1581,7 +1581,7 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   filter:drop-shadow(0 10px 12px rgba(0,0,0,.12))!important;
 }
 .tova-home-refresh .home-quiz-inner::before {
-  background-image:url('/images/home/quiz-background.svg');
+  background-image:url('/images/home/quiz-background.png');
   background-position:center 42%;
   background-size:cover;
   opacity:.72;
@@ -1618,7 +1618,7 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .deal-countdown-wrap{display:flex;align-items:center;gap:12px}
 .tova-home-refresh .deal-countdown-label{font-size:12px;color:#222;white-space:nowrap}
 .tova-home-refresh .deal-countdown{background:#ffc900!important;color:#222!important;border-radius:6px;padding:7px 10px!important;font-size:13px;font-weight:700;white-space:nowrap;min-width:190px;text-align:center}
-.tova-home-refresh .home-quiz-inner::before{background-image:url('/images/home/quiz-background.svg')!important;background-position:center;background-size:cover;opacity:.68}
+.tova-home-refresh .home-quiz-inner::before{background-image:url('/images/home/quiz-background.png')!important;background-position:center;background-size:cover;opacity:.68}
 @media(max-width:760px){
  .tova-home-refresh .hero-slide{grid-template-columns:minmax(0,1fr) 42%!important;min-height:240px!important}
  .tova-home-refresh .hero-slide .hero-copy{padding:24px 0 52px 18px!important}
@@ -1664,3 +1664,9 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .tova-home-refresh .hero-slide .hero-product-cutout--reference{height:210px!important;max-height:210px!important}
  .tova-home-refresh .hero-slide .hero-product-cutout--reference img{max-height:205px!important;max-width:100%!important}
 }
+
+/* Final controlled desktop hero packshot bounds */
+.tova-home-refresh .hero-slide .hero-media{min-height:292px!important;height:292px!important;max-height:292px!important}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference{width:100%!important;height:250px!important;max-height:250px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img{display:block!important;width:auto!important;height:auto!important;max-width:min(100%,360px)!important;max-height:245px!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+@media(max-width:760px){.tova-home-refresh .hero-slide .hero-media{height:220px!important;min-height:220px!important;max-height:220px!important}.tova-home-refresh .hero-slide .hero-product-cutout--reference{height:205px!important;max-height:205px!important}.tova-home-refresh .hero-slide .hero-product-cutout--reference img{max-height:200px!important;max-width:100%!important}}
