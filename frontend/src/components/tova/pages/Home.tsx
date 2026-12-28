@@ -102,7 +102,7 @@ export function Home() {
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className={`category-image category-art category-${category.label.toLowerCase()}`}>
-                    <img src={`/images/categories/${category.label.toLowerCase()}.${["Training", "Beauty"].includes(category.label) ? "webp" : "svg"}`} alt="" aria-hidden="true" loading="lazy" />
+                    <img src={`/images/categories/${category.label.toLowerCase()}.${"svg"}`} alt="" aria-hidden="true" loading="lazy" />
 
                   </span>
                   <b>{category.label}</b>
@@ -117,7 +117,7 @@ export function Home() {
         <div className="wrap">
           <div className="deals-heading">
             <div>
-              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.webp" alt="" /></span>
+              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.svg" alt="" /></span>
               
             </div>
             <DealCountdown endsAt={(store.site as typeof store.site & { dealsEndsAt?: string }).dealsEndsAt} />
