@@ -1642,3 +1642,25 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .deal-countdown-wrap{display:flex;align-items:center;gap:12px}
 .tova-home-refresh .deal-countdown{background:#ffc900!important;color:#171717!important;border-radius:6px;padding:7px 10px!important;font-weight:700;white-space:nowrap}
 .tova-home-refresh .deal-countdown-label{font-size:12px;color:#222;white-space:nowrap}
+
+/* User-supplied category packshots and controlled hero scale */
+.tova-home-refresh .category-image.category-immunity img,
+.tova-home-refresh .category-image.category-kids img,
+.tova-home-refresh .category-image.category-wellness img {
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  padding:0!important;object-fit:contain!important;object-position:center!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference {
+  max-height:250px!important;height:250px!important;max-width:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img {
+  width:auto!important;height:auto!important;max-width:min(100%,360px)!important;
+  max-height:245px!important;object-fit:contain!important;transform:none!important;
+}
+.tova-home-refresh .hero-slide .hero-media {min-height:292px!important;max-height:292px!important;overflow:visible!important}
+@media(max-width:760px){
+ .tova-home-refresh .hero-slide .hero-media{min-height:220px!important;max-height:220px!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference{height:210px!important;max-height:210px!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference img{max-height:205px!important;max-width:100%!important}
+}
