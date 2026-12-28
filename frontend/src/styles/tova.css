@@ -2398,3 +2398,23 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .tova-home-refresh .quiz-visual-single{width:100%!important}
  .tova-home-refresh .quiz-visual-single img{max-height:260px!important}
 }
+
+
+/* Keep the Flash Sale / Today's Deals heading artwork compact. */
+.tova-home-refresh .deals-heading .deals-title-art{
+  flex:0 1 470px!important;
+  width:min(100%,470px)!important;
+  max-width:470px!important;
+}
+.tova-home-refresh .deals-heading .deals-title-art img{
+  width:100%!important;
+  max-height:66px!important;
+  object-fit:contain!important;
+  object-position:left center!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .deals-heading .deals-title-art{
+   flex:0 1 230px!important;width:min(62%,230px)!important;max-width:230px!important;
+ }
+ .tova-home-refresh .deals-heading .deals-title-art img{max-height:48px!important}
+}
