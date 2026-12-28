@@ -1478,3 +1478,26 @@ footer.site { margin-top: 112px; }
    transform:rotate(12deg) scale(1.03) !important;
  }
 }
+
+
+/* Today's Deals: browse the complete offers catalogue as a horizontal carousel. */
+.tova-home-refresh .deal-rail-controls { display:flex; align-items:center; gap:8px; }
+.tova-home-refresh .deal-rail-controls > button {
+  width:36px; height:36px; border:1px solid #dededb; border-radius:50%;
+  background:#fff; color:#123d34; font-size:25px; line-height:1;
+  display:grid; place-items:center; cursor:pointer;
+}
+.tova-home-refresh .deal-grid {
+  display:flex !important; overflow-x:auto; overflow-y:hidden;
+  gap:14px; scroll-snap-type:x mandatory; scroll-behavior:smooth;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  padding:2px 2px 14px;
+}
+.tova-home-refresh .deal-grid::-webkit-scrollbar { display:none; }
+.tova-home-refresh .deal-grid > .deal-card {
+  flex:0 0 clamp(205px, 23vw, 250px); scroll-snap-align:start;
+}
+@media(max-width:700px) {
+ .tova-home-refresh .deal-rail-controls > button { width:32px; height:32px; }
+ .tova-home-refresh .deal-grid > .deal-card { flex-basis: min(72vw, 250px); }
+}
