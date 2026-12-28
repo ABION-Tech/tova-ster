@@ -124,8 +124,8 @@ export function Header() {
             <span>Deals</span>
           </Link>
           {f.rewards.on && user && cart && <Link className="pts-pill" href="/account">{cart.pointsBalance} points</Link>}
-          <Link className="icon-btn" href="/account" aria-label="Your account"><Icon.user /></Link>
-          <button className="icon-btn" onClick={() => setDrawer(true)} aria-label={`Basket, ${count} items`}><Icon.bag />{count > 0 && <span className="badge-count">{count}</span>}</button>
+          <Link className="header-action" href="/account" aria-label="Your account"><Icon.user /><span>Me</span></Link>
+          <button className="header-action" onClick={() => setDrawer(true)} aria-label={`Basket, ${count} items`}><Icon.bag /><span>Cart</span>{count > 0 && <span className="badge-count">{count}</span>}</button>
         </div>
       </div></header>
     </>
