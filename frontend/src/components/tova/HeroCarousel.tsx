@@ -102,6 +102,10 @@ export function HeroCarousel() {
                   <div className="hero-product-cutout hero-product-cutout--transparent">
                     <img src="/images/home/iron-hero-cutout.png" alt="Tova-Ster Iron and Vitamin C Gummies" />
                   </div>
+                ) : s.id === "kids" ? (
+                  <div className="hero-product-cutout hero-product-cutout--catalogue">
+                    <img src={p?.images[0]?.url || "/brand/kids-multivitamin.jpg"} alt="Tova-Ster Kids Multivitamin & Mineral" />
+                  </div>
                 ) : p ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
                     <img src={p.images[0]?.url || "/images/home/creatine-hero.png"} alt={p.name} />
