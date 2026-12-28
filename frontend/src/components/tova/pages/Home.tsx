@@ -43,7 +43,7 @@ function DealCard({ p }: { p: Product }) {
         <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt={p.images[0]?.alt ?? undefined} />
       </Link>
       <div className="deal-price">
-        <strong className="num">NOW {gbp(p.price)}</strong>
+        <strong className="num"><span className="deal-now-label">NOW</span> <span className="deal-current-price">{gbp(p.price)}</span></strong>
         {discount !== null && <><del className="num">{gbp(p.wasPrice!)}</del><b>{discount}% off</b></>}
       </div>
       <h3><Link href={`/products/${p.slug}`}>{p.name}</Link></h3>
