@@ -2526,3 +2526,100 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   }
   .tova-home-refresh .hero-ctrl .hero-bars{left:18px!important;bottom:17px!important}
 }
+
+
+/* Homepage product cards — match the supplied minimalist pricing reference. */
+.tova-home-refresh .deal-grid{
+  grid-auto-columns:clamp(176px,19vw,218px)!important;
+  gap:14px!important;padding:2px 1px 12px!important;
+}
+.tova-home-refresh .deal-grid>.deal-card{
+  min-width:0!important;flex:0 0 clamp(176px,19vw,218px)!important;
+  padding:10px!important;gap:7px!important;border:1px solid #e9e9e9!important;
+  border-radius:12px!important;background:#fff!important;box-shadow:none!important;
+}
+.tova-home-refresh .deal-card .deal-image{
+  height:118px!important;min-height:118px!important;aspect-ratio:auto!important;
+  background:#fff!important;border-radius:6px!important;overflow:hidden!important;
+}
+.tova-home-refresh .deal-card .deal-image img,
+.tova-home-refresh .deal-card .deal-image svg{
+  width:100%!important;height:100%!important;max-height:112px!important;
+  max-width:100%!important;padding:3px!important;object-fit:contain!important;
+}
+.tova-home-refresh .deal-card .deal-meta{
+  font-size:9px!important;line-height:1.1!important;color:#78a987!important;
+}
+.tova-home-refresh .deal-card .deal-meta b{
+  background:#fce8e8!important;color:#e53935!important;border-radius:3px!important;
+  padding:2px 4px!important;font-size:9px!important;
+}
+.tova-home-refresh .deal-card .deal-price{
+  display:flex!important;align-items:center!important;gap:6px!important;
+  flex-wrap:nowrap!important;white-space:nowrap!important;
+}
+.tova-home-refresh .deal-card .deal-price strong{
+  color:#26943d!important;font-size:12px!important;font-weight:700!important;
+}
+.tova-home-refresh .deal-card .deal-price .deal-now-label{
+  color:#9ab99d!important;font-size:9px!important;font-weight:500!important;
+}
+.tova-home-refresh .deal-card .deal-price .deal-current-price{
+  color:#26943d!important;font-size:14px!important;font-weight:800!important;
+}
+.tova-home-refresh .deal-card .deal-price del{
+  color:#ed3535!important;font-size:12px!important;font-weight:500!important;
+  text-decoration-thickness:1.5px!important;
+}
+.tova-home-refresh .deal-card .deal-price>b{
+  background:#f12d32!important;color:#fff!important;border-radius:999px!important;
+  padding:3px 7px!important;font-size:10px!important;font-weight:600!important;
+}
+.tova-home-refresh .deal-card h3{
+  font-size:11px!important;line-height:1.25!important;font-weight:500!important;
+  min-height:28px!important;color:#555!important;
+}
+.tova-home-refresh .deal-card .deal-description{display:none!important}
+.tova-home-refresh .deal-card .deal-controls{
+  margin-top:3px!important;gap:5px!important;align-items:center!important;
+}
+.tova-home-refresh .deal-card .deal-qty{
+  border:0!important;background:transparent!important;padding:0!important;
+  height:24px!important;min-height:24px!important;gap:5px!important;
+}
+.tova-home-refresh .deal-card .deal-qty button{font-size:13px!important;padding:1px!important}
+.tova-home-refresh .deal-card .deal-qty span{font-size:10px!important}
+.tova-home-refresh .deal-card .deal-controls .btn{
+  min-height:25px!important;height:25px!important;padding:0 10px!important;
+  font-size:9px!important;border-radius:999px!important;flex:1!important;
+  background:#333!important;color:#fff!important;
+}
+/* Keep the exact supplied quiz composition visible: woman backdrop plus all three pots. */
+.tova-home-refresh .home-quiz-inner::before{display:none!important}
+.tova-home-refresh .quiz-visual-single{
+  width:100%!important;max-width:560px!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;
+}
+.tova-home-refresh .quiz-visual-single img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:340px!important;object-fit:contain!important;object-position:center!important;
+}
+.tova-home-refresh .home-quiz-inner{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;gap:22px!important;min-height:0!important}
+.tova-home-refresh .home-quiz{padding-top:38px!important}
+.tova-home-refresh .quiz-copy h2{font-size:24px!important;line-height:1.12!important}
+.tova-home-refresh .quiz-copy p{font-size:12px!important;line-height:1.45!important;margin:10px 0 14px!important}
+@media(max-width:760px){
+  .tova-home-refresh .deal-grid{grid-auto-columns:min(42vw,170px)!important;gap:10px!important}
+  .tova-home-refresh .deal-grid>.deal-card{flex-basis:min(42vw,170px)!important;padding:8px!important}
+  .tova-home-refresh .deal-card .deal-image{height:92px!important;min-height:92px!important}
+  .tova-home-refresh .deal-card .deal-image img,.tova-home-refresh .deal-card .deal-image svg{max-height:88px!important}
+  .tova-home-refresh .deal-card .deal-price{gap:4px!important}
+  .tova-home-refresh .deal-card .deal-price .deal-current-price{font-size:12px!important}
+  .tova-home-refresh .deal-card .deal-price del{font-size:10px!important}
+  .tova-home-refresh .deal-card .deal-price>b{font-size:8px!important;padding:2px 5px!important}
+  .tova-home-refresh .home-quiz-inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:6px!important}
+  .tova-home-refresh .quiz-visual-single img{max-height:220px!important}
+  .tova-home-refresh .quiz-copy h2{font-size:18px!important}
+  .tova-home-refresh .quiz-copy p{font-size:10px!important;line-height:1.35!important}
+}
