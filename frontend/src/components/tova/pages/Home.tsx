@@ -102,7 +102,7 @@ export function Home() {
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className={`category-image category-art category-${category.label.toLowerCase()}`}>
-                    <img src={`/images/categories/${category.label.toLowerCase()}.${"svg"}`} alt="" aria-hidden="true" loading="lazy" />
+                    <img src={`/images/categories/${category.label.toLowerCase()}.${"webp"}`} alt="" aria-hidden="true" loading="lazy" />
 
                   </span>
                   <b>{category.label}</b>
