@@ -73,16 +73,31 @@ export function Home() {
   useEffect(() => {
     const rail = dealsRail.current;
     if (!rail || dealProducts.length < 2) return;
-    const timer = window.setInterval(() => {
-      const first = rail.querySelector<HTMLElement>(".deal-card");
-      if (!first) return;
-      const styles = getComputedStyle(rail);
-      const gap = parseFloat(styles.columnGap || styles.gap || "0") || 0;
-      const step = first.getBoundingClientRect().width + gap;
-      const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - step * 0.4;
-      rail.scrollTo({ left: atEnd ? 0 : rail.scrollLeft + step, behavior: "smooth" });
-    }, 3600);
-    return () => window.clearInterval(timer);
+    let paused = false;
+    let frame = 0;
+    const advance = () => {
+      if (paused) return;
+      const card = rail.querySelector<HTMLElement>(".deal-card");
+      if (!card) return;
+      const step = card.getBoundingClientRect().width + 16;
+      const max = rail.scrollWidth - rail.clientWidth;
+      const next = rail.scrollLeft + step >= max - 4 ? 0 : rail.scrollLeft + step;
+      rail.scrollTo({ left: next, behavior: "smooth" });
+    };
+    const timer = window.setInterval(advance, 3000);
+    const pause = () => { paused = true; };
+    const resume = () => { paused = false; };
+    rail.addEventListener("pointerenter", pause);
+    rail.addEventListener("pointerleave", resume);
+    rail.addEventListener("touchstart", pause, { passive: true });
+    rail.addEventListener("touchend", resume, { passive: true });
+    return () => {
+      window.clearInterval(timer);
+      rail.removeEventListener("pointerenter", pause);
+      rail.removeEventListener("pointerleave", resume);
+      rail.removeEventListener("touchstart", pause);
+      rail.removeEventListener("touchend", resume);
+    };
   }, [dealProducts.length]);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
