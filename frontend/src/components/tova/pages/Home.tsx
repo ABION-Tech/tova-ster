@@ -102,12 +102,12 @@ export function Home() {
         <div className="wrap">
           <div className="deals-heading">
             <div>
-              <span className="deal-kicker" aria-hidden="true">✦</span>
+              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.webp" alt="" /></span>
               <div><h2>Today's deals</h2>
                 {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
               </div>
             </div>
-            <span className="deal-countdown">Limited-time offers</span>
+            <span className="deal-countdown"><img src="/images/home/deals-ends-in.svg" alt="Deals end in" /></span>
           </div>
           <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
           <div className="deal-rail-controls deal-rail-nav"><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
