@@ -1814,3 +1814,40 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .tova-home-refresh .hero-ctrl .hero-bar{width:5px!important;height:5px!important;min-width:5px!important}
  .tova-home-refresh .hero-ctrl .hero-arrows button{width:30px!important;height:30px!important;min-width:30px!important;font-size:20px!important}
 }
+
+
+/* Hero pagination: use the short horizontal slide marks from the reference,
+   not tiny circular dots. Keep them aligned below the copy. */
+.tova-home-refresh .hero-ctrl .hero-bars{
+  left:130px!important;
+  bottom:34px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:5px!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bar{
+  display:block!important;
+  flex:0 0 12px!important;
+  width:12px!important;
+  min-width:12px!important;
+  height:4px!important;
+  min-height:4px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:99px!important;
+  background:rgba(255,255,255,.58)!important;
+  overflow:hidden!important;
+  transition:width .2s ease,background .2s ease;
+}
+.tova-home-refresh .hero-ctrl .hero-bar.on{
+  flex-basis:22px!important;
+  width:22px!important;
+  min-width:22px!important;
+  background:#fff!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bar i{display:none!important}
+@media(max-width:760px){
+ .tova-home-refresh .hero-ctrl .hero-bars{left:22px!important;bottom:22px!important;gap:4px!important}
+ .tova-home-refresh .hero-ctrl .hero-bar{flex-basis:9px!important;width:9px!important;min-width:9px!important;height:3px!important;min-height:3px!important}
+ .tova-home-refresh .hero-ctrl .hero-bar.on{flex-basis:17px!important;width:17px!important;min-width:17px!important}
+}
