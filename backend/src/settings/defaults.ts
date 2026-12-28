@@ -94,19 +94,19 @@ export interface HeroSlide {
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "Iron & Vitamin C gummies",
     title: "Wellness for your whole self",
-    text: "Iron and vitamin C in a berry gummy. Iron contributes to the reduction of tiredness and fatigue, and vitamin C increases iron absorption.",
+    text: "Iron helps reduce tiredness; vitamin C aids iron absorption.",
     ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: img("/brand/hero-iron-vitamin-c.jpg"), tone: "light", bg: "#F2EEEA" },
   { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "Skin, hair & nails",
     title: "Your daily beauty gummy",
-    text: "Collagen Complex: orange-flavour gummies with biotin and selenium, which contribute to the maintenance of normal hair.",
+    text: "Biotin and selenium contribute to normal hair maintenance.",
     ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: img("/brand/hero-collagen.jpg"), tone: "light", bg: "#F8E4DF" },
   { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For training",
     title: "Built for your hardest sessions",
-    text: "Creatine increases physical performance in successive bursts of short-term, high-intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine.",
+    text: "3 g daily supports performance in successive bursts of high-intensity exercise.",
     ctaLabel: "Shop creatine", ctaHref: "/products/creatine-monohydrate", media: img("/brand/hero-creatine.jpg"), tone: "dark", bg: "#0E0E0E" },
   { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "For children",
     title: "Little ones, big days",
-    text: "Multivitamin and Mineral for Children: nine nutrients in a berry gummy. Vitamin D is needed for normal growth and development of bone in children.",
+    text: "Nine nutrients, including vitamin D for normal bone growth.",
     ctaLabel: "Shop kids' gummies", ctaHref: "/products/kids-multivitamin-mineral", media: img("/brand/hero-kids-multivitamin.jpg"), tone: "light", bg: "#F8E6EA" },
 ];
 
