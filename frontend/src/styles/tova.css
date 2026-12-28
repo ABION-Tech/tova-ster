@@ -2632,3 +2632,11 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 @media(max-width:760px){.tova-home-refresh .deal-grid>.deal-card{flex-basis:min(72vw,260px)!important}}
 .tova-home-refresh .home-quiz .quiz-visual-single{display:flex!important;visibility:visible!important;opacity:1!important;min-height:220px!important;align-items:center!important;justify-content:center!important}
 .tova-home-refresh .home-quiz .quiz-visual-single img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:360px!important;object-fit:contain!important}
+
+
+/* Seamless, constant-speed deals conveyor. Two identical groups make the wrap invisible. */
+.tova-home-refresh .deal-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:none!important;scrollbar-width:none!important;gap:0!important;scroll-behavior:auto!important}
+.tova-home-refresh .deal-grid::-webkit-scrollbar{display:none!important}
+.tova-home-refresh .deal-loop-group{display:flex;flex:0 0 auto;align-items:stretch;gap:16px;padding-right:16px}
+.tova-home-refresh .deal-loop-group>.deal-card{flex:0 0 min(24vw,260px);scroll-snap-align:none}
+@media(max-width:760px){.tova-home-refresh .deal-loop-group>.deal-card{flex-basis:min(72vw,260px)}}
