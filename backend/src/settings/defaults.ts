@@ -94,15 +94,15 @@ export interface HeroSlide {
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For beauty",
     title: "Glow from within",
-    text: "8 IN 1 Collagen Complex Gummies: nine nutrients in an orange gummy for skin, hair, nails & cartilage.",
+    text: "Orange gummies with collagen, biotin & selenium for skin, hair and nails.",
     ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
   { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "For energy",
     title: "Beat the tiredness",
-    text: "Iron & Vitamin C Gummies: gentle iron in a cherry gummy to support energy & immunity.",
+    text: "Cherry gummies with gentle iron to support energy and immunity.",
     ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
   { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For strength",
     title: "Stronger every day",
-    text: "Creatine Monohydrate Complex Powder: raspberry & blueberry powder to support strength, performance & focus.",
+    text: "Raspberry & blueberry creatine for strength, performance and focus.",
     ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
