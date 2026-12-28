@@ -2227,3 +2227,31 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   font-weight:400!important;
   box-sizing:border-box!important;
 }
+
+
+/* Remaining hero slides use the actual catalogue packshots, not lifestyle
+   banner photos. Keep the cutouts isolated on the blue card with no frame. */
+.tova-home-refresh .hero-slide .hero-product-cutout--catalogue{
+  width:100%!important;height:100%!important;min-height:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  margin:0!important;padding:0 18px 0 0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  overflow:visible!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--catalogue img{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:min(100%,390px)!important;max-height:270px!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  mix-blend-mode:normal!important;
+  transform:rotate(7deg)!important;
+  transform-origin:center center!important;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.14))!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .hero-slide .hero-product-cutout--catalogue{padding-right:8px!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--catalogue img{
+  max-width:100%!important;max-height:190px!important;transform:rotate(5deg)!important;
+ }
+}
