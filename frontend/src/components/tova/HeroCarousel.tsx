@@ -90,7 +90,11 @@ export function HeroCarousel() {
             <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF") }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
-                {s.media?.src ? (
+                {k === 0 ? (
+                  <div className="hero-product-cutout hero-product-cutout--reference">
+                    <img src="/images/home/creatine-hero.webp" alt="Tova-Ster Creatine Monohydrate Powder" />
+                  </div>
+                ) : s.media?.src ? (
                   <div className="hero-product-cutout hero-product-cutout--admin">
                     <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
                   </div>
