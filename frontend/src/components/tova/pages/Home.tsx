@@ -74,29 +74,39 @@ export function Home() {
     const rail = dealsRail.current;
     if (!rail || dealProducts.length < 2) return;
     let paused = false;
-    let frame = 0;
-    const advance = () => {
-      if (paused) return;
-      const card = rail.querySelector<HTMLElement>(".deal-card");
-      if (!card) return;
-      const step = card.getBoundingClientRect().width + 16;
-      const max = rail.scrollWidth - rail.clientWidth;
-      const next = rail.scrollLeft + step >= max - 4 ? 0 : rail.scrollLeft + step;
-      rail.scrollTo({ left: next, behavior: "smooth" });
+    let raf = 0;
+    let last = 0;
+    const speed = 24; // pixels per second: steady, readable conveyor motion
+    const tick = (now: number) => {
+      if (!last) last = now;
+      const dt = Math.min(48, now - last);
+      last = now;
+      if (!paused) {
+        const loopWidth = rail.scrollWidth / 2;
+        if (loopWidth > 0) {
+          rail.scrollLeft += speed * dt / 1000;
+          if (rail.scrollLeft >= loopWidth) rail.scrollLeft -= loopWidth;
+        }
+      }
+      raf = requestAnimationFrame(tick);
     };
-    const timer = window.setInterval(advance, 3000);
+    raf = requestAnimationFrame(tick);
     const pause = () => { paused = true; };
-    const resume = () => { paused = false; };
+    const resume = () => { paused = false; last = 0; };
     rail.addEventListener("pointerenter", pause);
     rail.addEventListener("pointerleave", resume);
     rail.addEventListener("touchstart", pause, { passive: true });
     rail.addEventListener("touchend", resume, { passive: true });
+    rail.addEventListener("focusin", pause);
+    rail.addEventListener("focusout", resume);
     return () => {
-      window.clearInterval(timer);
+      cancelAnimationFrame(raf);
       rail.removeEventListener("pointerenter", pause);
       rail.removeEventListener("pointerleave", resume);
       rail.removeEventListener("touchstart", pause);
       rail.removeEventListener("touchend", resume);
+      rail.removeEventListener("focusin", pause);
+      rail.removeEventListener("focusout", resume);
     };
   }, [dealProducts.length]);
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
@@ -150,7 +160,7 @@ export function Home() {
             </div>
             <DealCountdown endsAt={(store.site as typeof store.site & { dealsEndsAt?: string }).dealsEndsAt} />
           </div>
-          <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
+          <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{[0, 1].map((copy) => <div className="deal-loop-group" key={copy} aria-hidden={copy === 1}>{dealProducts.map((p) => <DealCard key={`${copy}-${p.id}`} p={p} />)}</div>)}</div>
           <div className="deal-rail-controls deal-rail-nav"><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
         </div>
       </section>
