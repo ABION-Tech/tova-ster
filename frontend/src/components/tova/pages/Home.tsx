@@ -116,9 +116,8 @@ export function Home() {
       <section className="home-section home-deals">
         <div className="wrap">
           <div className="deals-heading">
-            <div>
-              <span className="deal-kicker" aria-hidden="true"><img src="/images/home/flash-sale.svg" alt="" /></span>
-              
+            <div className="deals-title-art">
+              <img src="/images/home/todays-deals-header.webp" alt="Flash Sale — Today's Deals" />
             </div>
             <DealCountdown endsAt={(store.site as typeof store.site & { dealsEndsAt?: string }).dealsEndsAt} />
           </div>
