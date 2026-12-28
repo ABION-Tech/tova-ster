@@ -10,7 +10,7 @@ export function Footer() {
   const pathname = usePathname();
   const { store } = useShop();
   // The landing, catalogue and product-detail footers are still being designed.
-  if (!store || pathname === "/" || pathname === "/shop" || pathname === "/products" || pathname.startsWith("/products/")) return null;
+  if (!store || pathname === "/shop" || pathname === "/products" || pathname.startsWith("/products/")) return null;
   const pay = store.features.payments;
   const b = store.business;
   const insta = store.site.insta;
