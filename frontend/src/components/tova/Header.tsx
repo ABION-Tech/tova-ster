@@ -54,7 +54,7 @@ function Search() {
     <div className="search" ref={box}>
       <label className="sr" htmlFor="q">Search products</label>
       <Icon.search />
-      <input id="q" type="search" placeholder="Search vitamins, gummies…" autoComplete="off" value={q}
+      <input id="q" type="search" placeholder="Find vitamins..." autoComplete="off" value={q}
         onChange={(e) => { setQ(e.target.value); setOpen(true); }} onFocus={() => setOpen(true)}
         onKeyDown={(e) => { if (e.key === "Enter") go(q); if (e.key === "Escape") setOpen(false); }} />
       {open && (
@@ -112,6 +112,13 @@ export function Header() {
         </nav>
         <div className="tools">
           <Search />
+          <Link className="deals-nav" href="/offers" aria-label="Deals">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2.5c.9 2.5 3.8 3.6 3.8 6.2 1.1-1 1.3-2.3 1.1-3.4 2.3 1.9 4.1 4.2 4.1 7.4A8.9 8.9 0 1 1 3.2 12c0-2.7 1.2-5.1 3.7-7.2-.2 2.6.7 4.1 2.1 4.8C9.1 6.8 10.5 4.4 12 2.5Z" fill="currentColor"/>
+              <path d="M8.4 13.8 15.6 18M15.6 13.8 8.4 18" stroke="#090909" strokeWidth="1.4" strokeLinecap="round"/>
+            </svg>
+            <span>Deals</span>
+          </Link>
           {f.rewards.on && user && cart && <Link className="pts-pill" href="/account">{cart.pointsBalance} points</Link>}
           <Link className="icon-btn" href="/account" aria-label="Your account"><Icon.user /></Link>
           <button className="icon-btn" onClick={() => setDrawer(true)} aria-label={`Basket, ${count} items`}><Icon.bag />{count > 0 && <span className="badge-count">{count}</span>}</button>
