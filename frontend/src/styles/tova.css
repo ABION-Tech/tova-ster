@@ -1937,3 +1937,21 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .tova-home-refresh .hero-ctrl .hero-arrows button:first-child{transform:translateX(-35%)!important}
  .tova-home-refresh .hero-ctrl .hero-arrows button:last-child{transform:translateX(35%)!important}
 }
+
+
+/* Final hero refinements: white edge controls and a slightly larger Creatine packshot. */
+.tova-home-refresh .hero-ctrl .hero-arrows button{
+  background:#FFFFFF!important;
+  color:#242424!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img{
+  max-width:min(100%,420px)!important;
+  max-height:282px!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference img{
+   max-height:205px!important;
+ }
+}
