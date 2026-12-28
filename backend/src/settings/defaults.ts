@@ -92,10 +92,10 @@ export interface HeroSlide {
 }
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
-  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "FOR TRAINING", title: "Built for your hardest sessions", text: "Supports performance during high-intensity exercise.", ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "FOR BEAUTY", title: "Glow from within", text: "Nine nutrients for skin, hair, nails and cartilage.", ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "FOR WELLNESS", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity.", ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "FOR KIDS", title: "Little ones, big days", text: "Everyday nutrients for growing kids.", ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "Get the best deals on vitamins", title: "For your hardest sessions", text: "Up to 80% off", ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For your daily beauty routine", title: "Glow from within", text: "Up to 80% off", ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "Everyday wellness, made simple", title: "Feel more like yourself", text: "Up to 80% off", ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "Daily goodness for little ones", title: "Big support for growing kids", text: "Up to 80% off", ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
 export const DEFAULT_SITE = {
