@@ -93,21 +93,20 @@ export interface HeroSlide {
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
   { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "Get the best deals on vitamins",
-    title: "For your hardest sessions",
-    text: "UP to 80% OFF",
+    title: "For your hardest sessions", text: "UP to 80% OFF",
     ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For beauty",
-    title: "Glow from within",
-    text: "Orange gummies with collagen, biotin & selenium for skin, hair and nails.",
-    ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "For energy",
-    title: "Beat the tiredness",
-    text: "Cherry gummies with gentle iron to support energy and immunity.",
+  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "DAILY BEAUTY GUMMIES",
+    title: "Glow from within", text: "Skin, hair & nail support.",
+    ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "DAILY WELLNESS GUMMIES",
+    title: "Wellness for your whole self", text: "Daily energy & immune support.",
     ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
-  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For strength",
-    title: "Stronger every day",
-    text: "Raspberry & blueberry creatine for strength, performance and focus.",
+  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "DAILY PERFORMANCE",
+    title: "Stronger every day", text: "Strength, performance & focus.",
     ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "DAILY NUTRITION FOR KIDS",
+    title: "Growing every day", text: "Everyday nutrients for little ones.",
+    ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
 export const DEFAULT_SITE = {
