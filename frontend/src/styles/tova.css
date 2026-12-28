@@ -1955,3 +1955,92 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
    max-height:205px!important;
  }
 }
+
+
+/* Rebuild the desktop header as a single, predictable flex row.
+   Previous absolute positioning caused the search and Deals item to drift. */
+.hdr{
+  height:56px!important;min-height:56px!important;
+  background:#050505!important;border:0!important;
+}
+.hdr .wrap{
+  width:100%!important;max-width:var(--max)!important;
+  height:56px!important;min-height:56px!important;
+  margin:0 auto!important;padding:0 var(--gutter)!important;
+  display:flex!important;align-items:center!important;
+  justify-content:space-between!important;gap:28px!important;
+  position:relative!important;box-sizing:border-box!important;
+}
+.hdr .burger{display:none!important}
+.hdr .logo{
+  position:static!important;display:flex!important;flex:0 0 auto!important;
+  width:auto!important;min-width:0!important;height:56px!important;
+  align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;margin:0!important;padding:0!important;
+}
+.hdr .logo img{display:block!important;width:38px!important;height:48px!important;object-fit:contain!important}
+.hdr .logo b{display:block!important;color:#E7B84B!important;font-size:15px!important;letter-spacing:.12em!important;white-space:nowrap!important}
+.hdr .mainnav{display:none!important}
+.hdr .tools{
+  display:flex!important;flex:1 1 auto!important;min-width:0!important;
+  height:56px!important;align-items:center!important;justify-content:flex-end!important;
+  gap:24px!important;margin:0!important;position:static!important;
+}
+.hdr .tools .search{
+  position:relative!important;left:auto!important;top:auto!important;transform:none!important;
+  display:block!important;flex:0 1 360px!important;width:min(360px,42vw)!important;
+  max-width:360px!important;height:44px!important;margin:0 auto!important;
+}
+.hdr .tools .search input{
+  display:block!important;width:100%!important;height:44px!important;
+  border:0!important;border-radius:0!important;background:#F5F5F5!important;
+  color:#222!important;padding:0 16px 0 54px!important;font-size:15px!important;
+}
+.hdr .tools .search>svg{position:absolute!important;left:19px!important;top:12px!important;width:20px!important;height:20px!important;color:#171717!important}
+.hdr .tools .deals-nav{
+  position:static!important;display:flex!important;flex:0 0 auto!important;
+  height:56px!important;align-items:center!important;gap:8px!important;
+  color:#F27800!important;text-decoration:none!important;
+  font-size:19px!important;font-weight:700!important;white-space:nowrap!important;
+}
+.hdr .tools .deals-nav svg{width:25px!important;height:25px!important;color:#F27800!important}
+.hdr .tools .pts-pill{display:none!important}
+.hdr .tools>.icon-btn{display:none!important}
+
+/* Make the Creatine cutout visibly larger and let its base meet/crop at
+   the lower edge of the blue card, like a product emerging from the banner. */
+.tova-home-refresh .hero-slide .hero-media{
+  align-items:flex-end!important;
+  overflow:hidden!important;
+  padding-bottom:0!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference{
+  height:100%!important;max-height:none!important;
+  align-items:flex-end!important;overflow:visible!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img{
+  height:115%!important;max-height:none!important;
+  width:auto!important;max-width:min(100%,470px)!important;
+  object-fit:contain!important;object-position:center bottom!important;
+  transform:translateY(5%) scale(1.06)!important;
+  transform-origin:center bottom!important;
+}
+@media(max-width:760px){
+ .hdr{height:56px!important}
+ .hdr .wrap{height:56px!important;padding:0 12px!important;gap:10px!important}
+ .hdr .burger{display:grid!important;flex:0 0 34px!important;color:#fff!important;width:34px!important;height:40px!important}
+ .hdr .logo{display:flex!important;flex:0 0 30px!important;width:30px!important}
+ .hdr .logo img{width:30px!important;height:42px!important}
+ .hdr .logo b{display:none!important}
+ .hdr .tools{display:flex!important;flex:1 1 auto!important;gap:9px!important;justify-content:flex-end!important}
+ .hdr .tools .search{flex:1 1 auto!important;width:auto!important;max-width:none!important;height:38px!important;margin:0!important}
+ .hdr .tools .search input{height:38px!important;padding-left:37px!important;font-size:12px!important}
+ .hdr .tools .search>svg{left:10px!important;top:10px!important;width:17px!important;height:17px!important}
+ .hdr .tools .deals-nav{height:38px!important;font-size:14px!important;gap:4px!important}
+ .hdr .tools .deals-nav svg{width:18px!important;height:18px!important}
+ .hdr .tools>.icon-btn{display:grid!important;flex:0 0 32px!important;width:32px!important;height:36px!important;color:#fff!important}
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference img{
+   height:108%!important;max-height:none!important;max-width:100%!important;
+   transform:translateY(4%) scale(1.03)!important;
+ }
+}
