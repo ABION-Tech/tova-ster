@@ -2270,3 +2270,29 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   mix-blend-mode:normal!important;
   filter:drop-shadow(0 10px 12px rgba(0,0,0,.13))!important;
 }
+
+
+/* Combined Flash Sale + Today's Deals artwork supplied for the homepage. */
+.tova-home-refresh .deals-heading .deals-title-art{
+  display:flex!important;align-items:center!important;flex:1 1 auto!important;
+  min-width:0!important;max-width:min(100%,760px)!important;
+}
+.tova-home-refresh .deals-heading .deals-title-art img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-height:108px!important;object-fit:contain!important;object-position:left center!important;
+}
+.tova-home-refresh .home-categories .category-image{
+  width:clamp(76px,8vw,100px)!important;
+  height:clamp(76px,8vw,100px)!important;
+  padding:6px!important;
+}
+.tova-home-refresh .home-categories .category-image img{
+  width:100%!important;height:100%!important;object-fit:contain!important;
+}
+@media(max-width:760px){
+ .tova-home-refresh .deals-heading .deals-title-art{max-width:72%!important}
+ .tova-home-refresh .deals-heading .deals-title-art img{max-height:68px!important}
+ .tova-home-refresh .home-categories .category-image{
+  width:clamp(64px,17vw,82px)!important;height:clamp(64px,17vw,82px)!important;
+ }
+}
