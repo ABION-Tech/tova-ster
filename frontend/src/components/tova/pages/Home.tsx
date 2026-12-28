@@ -133,8 +133,8 @@ export function Home() {
             <p>Answer a few quick questions and we'll suggest products suited to your goals, explain why we recommend them, and help you find the right combination.</p>
             <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
-          <div className="quiz-visual" aria-hidden="true">
-            {quizPreview.map((p) => <div key={p.id}><ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /></div>)}
+          <div className="quiz-visual quiz-visual-single" aria-hidden="true">
+            <img src="/images/home/quiz-background.png" alt="" />
           </div>
         </div>
       </section>
