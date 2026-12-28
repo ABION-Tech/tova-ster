@@ -134,7 +134,7 @@ export function Home() {
             <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
           <div className="quiz-visual quiz-visual-single" aria-hidden="true">
-            <img src="/images/home/quiz-background.png" alt="" />
+            <img src="/images/home/quiz-background.webp" alt="" />
           </div>
         </div>
       </section>
