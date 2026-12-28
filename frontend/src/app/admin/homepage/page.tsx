@@ -5,7 +5,7 @@ import { adminFetch, adminJson } from "../../../lib/backend";
 
 interface Media { src: string; kind: "image" | "video" }
 interface Slide { id: string; on: boolean; productSlug: string; kicker: string; title: string; text: string; ctaLabel: string; ctaHref: string; media: Media | null; tone: "light" | "dark"; bg: string }
-interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; [k: string]: unknown }
+interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; dealsEndsAt?: string | null; [k: string]: unknown }
 interface Product { slug: string; name: string }
 
 const box: React.CSSProperties = { border: "1px solid #E2DFD9", borderRadius: 12, padding: 18, display: "grid", gap: 10, background: "#fff" };
@@ -76,6 +76,14 @@ export default function HomepageAdmin() {
       <div style={{ padding: 12, borderRadius: 8, background: "#EEF2F7", fontSize: 13 }}>
         Health wording must use the approved GB claims only, worded in full and naming the nutrient (for example &ldquo;Vitamin C contributes to normal collagen formation for the normal function of skin&rdquo;). Don&apos;t add pack sizes here; the product page shows them.
       </div>
+
+      <section style={box}>
+        <b>Today&apos;s Deals countdown</b>
+        <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>The homepage timer counts down to this date and time. Choose the campaign deadline; when it passes, the timer stops. Leave blank to show no active countdown.</p>
+        <label style={lab}>Deals end date and time
+          <input style={inp} type="datetime-local" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt!); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,16); })() : ""} onChange={(e) => put({ ...site, dealsEndsAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
+        </label>
+      </section>
 
       <section style={box}>
         <b>Hero carousel</b>
