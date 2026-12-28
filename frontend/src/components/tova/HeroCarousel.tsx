@@ -91,25 +91,26 @@ export function HeroCarousel() {
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {s.id === "featured-deals" ? (
-                  <div className="hero-product-cutout hero-product-cutout--reference">
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
                     <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Complex Powder" />
                   </div>
-                ) : p?.images[0]?.url ? (
-                  <div className="hero-product-cutout hero-product-cutout--catalogue">
-                    <img src={p.images[0].url} alt={p.name} />
+                ) : s.id === "collagen" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src="/images/home/collagen-hero-cutout.png" alt="Tova-Ster 8 IN 1 Collagen Complex Gummies" />
                   </div>
-                ) : s.media?.src ? (
-                  <div className="hero-product-cutout hero-product-cutout--admin">
-                    <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager />
+                ) : s.id === "iron" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src="/images/home/iron-hero-cutout.png" alt="Tova-Ster Iron and Vitamin C Gummies" />
                   </div>
                 ) : p ? (
-                  <div className="hero-product-cutout hero-product-cutout--fallback">
-                    <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" />
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src={p.images[0]?.url || "/images/home/creatine-hero.png"} alt={p.name} />
                   </div>
                 ) : null}
               </div>
               <div className="hero-copy">
                 {s.kicker && <span className="kicker">{s.kicker}</span>}<Title className="hero-title">{s.title}</Title><p>{s.text}</p>
+                {p && <span className="hero-product-name">{p.name}</span>}
                 {p && (
                   <div className="hero-price">
                     <b>{gbp(p.price)}</b>
