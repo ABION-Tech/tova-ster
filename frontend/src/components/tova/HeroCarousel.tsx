@@ -116,14 +116,9 @@ export function HeroCarousel() {
                 {s.kicker && <span className="kicker">{s.kicker}</span>}<Title className="hero-title">{s.title}</Title><p>{s.text}</p>
                 {p && <span className="hero-product-name">{p.name}</span>}
                 {p && (
-                  <div className="hero-price hero-price-sale">
-                    <strong><span className="hero-now-label">NOW</span> <span className="hero-current-price">{gbp(p.price)}</span></strong>
-                    {p.wasPrice !== null && p.wasPrice > p.price && (
-                      <>
-                        <del>{gbp(p.wasPrice)}</del>
-                        <span className="hero-discount-badge">{Math.round((1 - p.price / p.wasPrice) * 100)}% off</span>
-                      </>
-                    )}
+                  <div className="hero-price">
+                    <b>{gbp(p.price)}</b>
+                    {f.subscribe.on && <span>or {gbp(subPrice(p, f))} with Subscribe & Save</span>}
                   </div>
                 )}
 
