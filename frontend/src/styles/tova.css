@@ -1565,10 +1565,33 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .deal-countdown { background:transparent!important; padding:0!important; display:flex; align-items:center; }
 .tova-home-refresh .deal-countdown img { display:block; width:180px; max-width:100%; height:auto; }
 .tova-home-refresh .home-quiz-inner { position:relative; isolation:isolate; }
-.tova-home-refresh .home-quiz-inner::before { content:""; position:absolute; z-index:-1; top:-28px; right:0; width:52%; height:calc(100% + 56px); background:url('/images/home/quiz-background.webp') center/cover no-repeat; opacity:.62; pointer-events:none; }
+.tova-home-refresh .home-quiz-inner::before { content:""; position:absolute; z-index:-1; top:-28px; right:0; width:52%; height:calc(100% + 56px); background:url('/images/home/quiz-background.svg') center/cover no-repeat; opacity:.62; pointer-events:none; }
 .tova-home-refresh .quiz-visual { position:relative; z-index:1; background:transparent!important; }
 .tova-home-refresh .quiz-copy { position:relative; z-index:1; }
 @media(max-width:760px) {
  .tova-home-refresh .hero-slide .hero-product-cutout--reference img { max-height:235px!important; max-width:125%!important; }
  .tova-home-refresh .home-quiz-inner::before { width:58%; opacity:.48; }
+}
+
+/* The supplied creatine packshot is already angled: do not rotate it a second time. */
+.tova-home-refresh .hero-slide .hero-product-cutout--reference img {
+  transform:none!important;
+  max-height:310px!important;
+  max-width:112%!important;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.12))!important;
+}
+.tova-home-refresh .home-quiz-inner::before {
+  background-image:url('/images/home/quiz-background.svg');
+  background-position:center 42%;
+  background-size:cover;
+  opacity:.72;
+}
+.tova-home-refresh .deal-countdown span {
+  font-size:12px;
+  font-weight:600;
+  color:#222;
+  white-space:nowrap;
+}
+@media(max-width:760px) {
+ .tova-home-refresh .hero-slide .hero-product-cutout--reference img { max-height:230px!important; }
 }
