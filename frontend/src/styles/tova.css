@@ -2450,3 +2450,79 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   .tova-home-refresh .hero{padding-top:4px!important}
   .tova-home-refresh .hero-car{margin-top:3.5px!important}
 }
+
+
+/* Match the supplied desktop hero reference: bold, oversized headline,
+   compact copy, and a clear left/right split for the transparent packshot. */
+.tova-home-refresh .hero-car,
+.tova-home-refresh .hero-slides,
+.tova-home-refresh .hero-slide{
+  height:300px!important;min-height:300px!important;max-height:300px!important;
+}
+.tova-home-refresh .hero-slide{
+  grid-template-columns:minmax(0,1.22fr) minmax(260px,.78fr)!important;
+  border-radius:14px!important;overflow:hidden!important;
+}
+.tova-home-refresh .hero-slide::before{
+  inset:0!important;border-radius:14px!important;
+}
+.tova-home-refresh .hero-slide .hero-copy{
+  height:300px!important;max-width:100%!important;
+  padding:26px 0 42px 64px!important;gap:7px!important;
+  justify-content:center!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .kicker{
+  font-size:clamp(17px,2vw,23px)!important;line-height:1.15!important;
+  font-weight:400!important;
+}
+.tova-home-refresh .hero-slide .hero-copy .hero-title{
+  font-size:clamp(34px,4.2vw,48px)!important;
+  line-height:1.04!important;letter-spacing:-.035em!important;
+  max-width:620px!important;font-weight:700!important;
+}
+.tova-home-refresh .hero-slide .hero-copy p{
+  font-size:clamp(16px,1.8vw,21px)!important;
+  line-height:1.22!important;margin:3px 0 0!important;
+  max-width:420px!important;
+}
+.tova-home-refresh .hero-slide .hero-product-name{
+  font-size:14px!important;line-height:1.2!important;
+  margin-top:4px!important;font-weight:600!important;
+}
+.tova-home-refresh .hero-slide .hero-price b{font-size:19px!important}
+.tova-home-refresh .hero-slide .hero-media{
+  height:300px!important;min-height:300px!important;max-height:300px!important;
+  padding:0 34px 0 0!important;align-items:center!important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+  max-height:290px!important;max-width:min(100%,440px)!important;
+  transform:rotate(12deg) scale(1.08)!important;
+}
+.tova-home-refresh .hero-ctrl .hero-bars{left:64px!important;bottom:18px!important}
+@media(max-width:760px){
+  .tova-home-refresh .hero-car,.tova-home-refresh .hero-slides,
+  .tova-home-refresh .hero-slide{
+    height:258px!important;min-height:258px!important;max-height:258px!important;
+  }
+  .tova-home-refresh .hero-slide{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+  }
+  .tova-home-refresh .hero-slide .hero-copy{
+    height:258px!important;padding:20px 0 38px 18px!important;gap:5px!important;
+  }
+  .tova-home-refresh .hero-slide .hero-copy .kicker{font-size:12px!important}
+  .tova-home-refresh .hero-slide .hero-copy .hero-title{
+    font-size:clamp(22px,5.5vw,30px)!important;line-height:1.05!important;
+  }
+  .tova-home-refresh .hero-slide .hero-copy p{font-size:12px!important;line-height:1.2!important}
+  .tova-home-refresh .hero-slide .hero-product-name{font-size:10px!important}
+  .tova-home-refresh .hero-slide .hero-price b{font-size:15px!important}
+  .tova-home-refresh .hero-slide .hero-media{
+    height:258px!important;min-height:258px!important;max-height:258px!important;padding:0 5px 0 0!important;
+  }
+  .tova-home-refresh .hero-slide .hero-product-cutout--transparent img{
+    max-height:230px!important;max-width:116%!important;
+    transform:rotate(9deg) scale(1.04)!important;
+  }
+  .tova-home-refresh .hero-ctrl .hero-bars{left:18px!important;bottom:17px!important}
+}
