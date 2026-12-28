@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShop } from "./ShopProvider";
 import { MediaView, ProductArt } from "./ProductArt";
-import { WHO, gbp, shopHref, subPrice } from "../../lib/tova/shop";
+import { gbp, subPrice } from "../../lib/tova/shop";
 
 /**
  * Homepage carousel built on full-width product banners (product on the
