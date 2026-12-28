@@ -92,7 +92,7 @@ export function HeroCarousel() {
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {k === 0 ? (
                   <div className="hero-product-cutout hero-product-cutout--reference">
-                    <img src="/images/home/creatine-hero.svg" alt="Tova-Ster Creatine Monohydrate Powder" />
+                    <img src="/images/home/creatine-hero.webp" alt="Tova-Ster Creatine Monohydrate Powder" />
                   </div>
                 ) : s.media?.src ? (
                   <div className="hero-product-cutout hero-product-cutout--admin">
@@ -109,21 +109,19 @@ export function HeroCarousel() {
                 ) : null}
               </div>
               <div className="hero-copy">
-                {s.kicker && <span className="kicker">{s.kicker}</span>}
-                <Title className="hero-title">{s.title}</Title>
-                <p>{s.text}</p>
-                {p && (
+                {k === 0 ? <><span className="kicker">Get the best deals on vitamins</span><Title className="hero-title">For your hardest sessions</Title><p>UP to <strong>80% OFF</strong></p></> : <>{s.kicker && <span className="kicker">{s.kicker}</span>}<Title className="hero-title">{s.title}</Title><p>{s.text}</p></>}
+                {p && k !== 0 && (
                   <div className="hero-price">
                     <b>{gbp(p.price)}</b>
                     {f.subscribe.on && <span>or {gbp(subPrice(p, f))} with Subscribe & Save</span>}
                   </div>
                 )}
-                <div className="hero-actions">
+                {k !== 0 && <div className="hero-actions">
                   <Link className={`btn ${dark ? "gold" : ""}`} href={s.ctaHref} tabIndex={on ? 0 : -1}>{s.ctaLabel}</Link>
                   {f.quiz.on ? <Link className={`btn ${dark ? "light" : "ghost"}`} href="/quiz" tabIndex={on ? 0 : -1}>Take the 60-second quiz</Link>
                     : <Link className={`btn ${dark ? "light" : "ghost"}`} href="/shop" tabIndex={on ? 0 : -1}>Shop the range</Link>}
-                </div>
-                {k === 0 && <div className="who" aria-label="Shop by who it's for">{WHO.map((w) => <Link key={w.id} href={shopHref({ who: w.id })} tabIndex={on ? 0 : -1}>{w.name}</Link>)}</div>}
+                </div>}
+                {k !== 0 && <div className="who" aria-label="Shop by who it's for">{WHO.map((w) => <Link key={w.id} href={shopHref({ who: w.id })} tabIndex={on ? 0 : -1}>{w.name}</Link>)}</div>}
               </div>
             </div>
           );
@@ -139,12 +137,7 @@ export function HeroCarousel() {
               </button>
             ))}
           </div>
-          <span className="hero-count" aria-hidden="true">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
-          <div className="hero-arrows">
-            <button onClick={() => go(i - 1)} aria-label="Previous slide">‹</button>
-            {!still && <button onClick={() => setPaused(!paused)} aria-label={paused ? "Play slides" : "Pause slides"}>{paused ? "▶" : "❚❚"}</button>}
-            <button onClick={() => go(i + 1)} aria-label="Next slide">›</button>
-          </div>
+          <div className="hero-arrows"><button onClick={() => go(i - 1)} aria-label="Previous slide">‹</button><button onClick={() => go(i + 1)} aria-label="Next slide">›</button></div>
         </div>
       )}
     </div>
