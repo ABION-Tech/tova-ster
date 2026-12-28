@@ -129,8 +129,8 @@ export function Home() {
       <section className="home-section home-quiz">
         <div className="wrap home-quiz-inner">
           <div className="quiz-copy">
-            <h2>Still unsure<br />of what you need?</h2>
-            <p>Answer a few quick questions and we'll suggest products suited to your goals, explain why we recommend them, and help you find the right combination.</p>
+            <h2>Still unsure what you need?</h2>
+            <p>Take our quick quiz to find the products that fit your goals.</p>
             <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
           <div className="quiz-visual quiz-visual-single" aria-hidden="true">
