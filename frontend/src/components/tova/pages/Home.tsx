@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useShop } from "../ShopProvider";
 import { BundleCard } from "../BundleCard";
 import { HeroCarousel } from "../HeroCarousel";
@@ -53,11 +53,12 @@ function DealCard({ p }: { p: Product }) {
 
 export function Home() {
   const { store, live, bySlug, quiz } = useShop();
+  const dealsRail = useRef<HTMLDivElement>(null);
   if (!store) return <Loading />;
   const f = store.features, d = store.delivery;
 
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
-  const dealProducts = (saleProducts.length ? saleProducts : live).slice(0, 4);
+  const dealProducts = saleProducts.length ? saleProducts : live;
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
 
@@ -110,9 +111,9 @@ export function Home() {
                 {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
               </div>
             </div>
-            <div className="deal-countdown" aria-label="Current offers">Limited-time offers</div>
+            <div className="deal-rail-controls"><span className="deal-countdown" aria-label="Current offers">Limited-time offers</span><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
           </div>
-          <div className="deal-grid">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
+          <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
         </div>
       </section>
 
