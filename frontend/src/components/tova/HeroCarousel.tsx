@@ -123,8 +123,7 @@ export function HeroCarousel() {
                 )}
                 {<div className="hero-actions">
                   <Link className={`btn ${dark ? "gold" : ""}`} href={s.ctaHref} tabIndex={on ? 0 : -1}>{s.ctaLabel}</Link>
-                  {f.quiz.on ? <Link className={`btn ${dark ? "light" : "ghost"}`} href="/quiz" tabIndex={on ? 0 : -1}>Take the 60-second quiz</Link>
-                    : <Link className={`btn ${dark ? "light" : "ghost"}`} href="/shop" tabIndex={on ? 0 : -1}>Shop the range</Link>}
+
                 </div>}
                 {k !== 0 && <div className="who" aria-label="Shop by who it's for">{WHO.map((w) => <Link key={w.id} href={shopHref({ who: w.id })} tabIndex={on ? 0 : -1}>{w.name}</Link>)}</div>}
               </div>
