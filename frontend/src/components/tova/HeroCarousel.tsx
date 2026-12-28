@@ -87,7 +87,7 @@ export function HeroCarousel() {
           const dark = s.tone === "dark";
           const Title = k === 0 ? "h1" : "h2";
           return (
-            <Link key={s.id} href={p ? `/products/${p.slug}` : s.ctaHref} aria-label={`View ${p?.name || s.title}`} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF"), textDecoration: "none", color: "inherit" }}
+            <Link key={s.id} href={p ? `/products/${p.slug}` : s.ctaHref} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF"), textDecoration: "none", color: "inherit" }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {s.id === "featured-deals" ? (
