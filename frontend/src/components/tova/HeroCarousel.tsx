@@ -94,13 +94,13 @@ export function HeroCarousel() {
                   <div className="hero-product-cutout hero-product-cutout--reference">
                     <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Powder" />
                   </div>
+                ) : p?.images[0]?.url ? (
+                  <div className="hero-product-cutout hero-product-cutout--catalogue">
+                    <img src={p.images[0].url} alt={p.name} />
+                  </div>
                 ) : s.media?.src ? (
                   <div className="hero-product-cutout hero-product-cutout--admin">
-                    <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
-                  </div>
-                ) : p?.images[0]?.url ? (
-                  <div className="hero-product-cutout">
-                    <img src={p.images[0].url} alt={p.name} />
+                    <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager />
                   </div>
                 ) : p ? (
                   <div className="hero-product-cutout hero-product-cutout--fallback">
