@@ -2213,3 +2213,17 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .hdr .tools .header-action{font-size:0!important;gap:0!important}
  .hdr .tools .header-action svg{width:19px!important;height:19px!important}
 }
+
+
+/* Centre the hero chevrons optically and geometrically inside their circles. */
+.tova-home-refresh .hero-ctrl .hero-arrows button{
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  line-height:1!important;
+  text-align:center!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:23px!important;
+  font-weight:400!important;
+  box-sizing:border-box!important;
+}
