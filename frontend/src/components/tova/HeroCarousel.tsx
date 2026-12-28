@@ -92,7 +92,7 @@ export function HeroCarousel() {
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {k === 0 ? (
                   <div className="hero-product-cutout hero-product-cutout--reference">
-                    <img src="/images/home/creatine-hero.webp" alt="Tova-Ster Creatine Monohydrate Powder" />
+                    <img src="/images/home/creatine-hero.svg" alt="Tova-Ster Creatine Monohydrate Powder" />
                   </div>
                 ) : s.media?.src ? (
                   <div className="hero-product-cutout hero-product-cutout--admin">
