@@ -1434,3 +1434,47 @@ footer.site { margin-top: 112px; }
   .tova-home-refresh .quiz-visual > div:nth-child(2) { height:132px; }
   .tova-home-refresh .rewards-banner { min-height:230px; }
 }
+
+
+/* Figma hero packshot: isolated, angled product on the right of the blue banner. */
+.tova-home-refresh .hero-slide .hero-media {
+  overflow: visible !important;
+  background: transparent !important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:visible !important;
+  background:transparent !important;
+}
+.tova-home-refresh .hero-slide .hero-product-cutout img {
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:112% !important;
+  max-height:330px !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  mix-blend-mode:normal !important;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.22)) !important;
+  transform:rotate(12deg) scale(1.04) !important;
+  transform-origin:50% 55% !important;
+}
+@media(max-width:860px) {
+ .tova-home-refresh .hero-slide .hero-product-cutout img {
+   max-height:260px !important;
+   transform:rotate(12deg) scale(1.02) !important;
+ }
+}
+@media(max-width:520px) {
+ .tova-home-refresh .hero-slide .hero-product-cutout img {
+   max-height:205px !important;
+   max-width:125% !important;
+   transform:rotate(12deg) scale(1.03) !important;
+ }
+}
