@@ -2255,3 +2255,18 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   max-width:100%!important;max-height:190px!important;transform:rotate(5deg)!important;
  }
 }
+
+
+/* Hero product packshots: no card, no white CSS surface, natural image alpha. */
+.tova-home-refresh .hero-product-cutout--catalogue,
+.tova-home-refresh .hero-product-cutout--catalogue img{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.tova-home-refresh .hero-product-cutout--catalogue img{
+  object-fit:contain!important;
+  mix-blend-mode:normal!important;
+  filter:drop-shadow(0 10px 12px rgba(0,0,0,.13))!important;
+}
