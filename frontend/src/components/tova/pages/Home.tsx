@@ -27,16 +27,12 @@ function DealCard({ p }: { p: Product }) {
       <Link className="deal-image" href={`/products/${p.slug}`} aria-label={`View ${p.name}`}>
         <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt={p.images[0]?.alt ?? undefined} />
       </Link>
-      <div className="deal-meta">
-        <span>{p.badge === "New" ? "NEW IN" : discount ? "SPECIAL OFFER" : "TOVA-STER PICK"}</span>
-        {discount !== null && <b>{discount}% OFF</b>}
+      <div className="deal-price">
+        <strong className="num">NOW {gbp(p.price)}</strong>
+        {discount !== null && <><del className="num">{gbp(p.wasPrice!)}</del><b>{discount}% off</b></>}
       </div>
       <h3><Link href={`/products/${p.slug}`}>{p.name}</Link></h3>
       {p.short_description && <p className="deal-description">{p.short_description}</p>}
-      <div className="deal-price">
-        <strong className="num">{gbp(p.price)}</strong>
-        {p.wasPrice && p.wasPrice > p.price && <del className="num">{gbp(p.wasPrice)}</del>}
-      </div>
       <div className="deal-controls">
         <div className="deal-qty" aria-label={`Quantity for ${p.name}`}>
           <button type="button" aria-label="Reduce quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => Math.max(1, q - 1))}>−</button>
@@ -91,7 +87,7 @@ export function Home() {
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className={`category-image category-art category-${category.label.toLowerCase()}`}>
-                    <img src={`/images/categories/${category.label.toLowerCase()}.svg`} alt="" aria-hidden="true" loading="lazy" />
+                    <img src={`/images/categories/${category.label.toLowerCase()}.${["Training", "Beauty"].includes(category.label) ? "webp" : "svg"}`} alt="" aria-hidden="true" loading="lazy" />
 
                   </span>
                   <b>{category.label}</b>
@@ -111,17 +107,17 @@ export function Home() {
                 {f.multibuy.on && <p>{multibuyTitle(f.multibuy.mode)}</p>}
               </div>
             </div>
-            <div className="deal-rail-controls"><span className="deal-countdown" aria-label="Current offers">Limited-time offers</span><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
+            <span className="deal-countdown">Limited-time offers</span>
           </div>
           <div className="deal-grid" ref={dealsRail} aria-label="Today’s deals products">{dealProducts.map((p) => <DealCard key={p.id} p={p} />)}</div>
+          <div className="deal-rail-controls deal-rail-nav"><button type="button" aria-label="Previous deals" onClick={() => dealsRail.current?.scrollBy({ left: -320, behavior: "smooth" })}>‹</button><button type="button" aria-label="Next deals" onClick={() => dealsRail.current?.scrollBy({ left: 320, behavior: "smooth" })}>›</button></div>
         </div>
       </section>
 
       <section className="home-section home-quiz">
         <div className="wrap home-quiz-inner">
           <div className="quiz-copy">
-            <span className="eyebrow">A little help choosing</span>
-            <h2>Still unsure of what you need?</h2>
+            <h2>Still unsure<br />of what you need?</h2>
             <p>Answer a few quick questions and we'll suggest products suited to your goals, explain why we recommend them, and help you find the right combination.</p>
             <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
@@ -146,14 +142,13 @@ export function Home() {
             <div className="rewards-banner">
               <span className="rewards-gift" aria-hidden="true">🎁</span>
               <div className="rewards-copy">
-                <span className="eyebrow">Tova-Ster rewards</span>
                 <h2>{f.rewards.earn} points for every £1 you spend</h2>
                 <ul>
                   <li>{f.rewards.signup} points when you create an account</li>
-                  <li>{f.rewards.minRedeem} points = {gbp(f.rewards.pointValue)} off at checkout</li>
+                  <li>Spend from {f.rewards.minRedeem} points at checkout</li>
                   <li>{f.subscribe.on ? "Earn points on recurring orders too" : "Earn points every time you shop"}</li>
                 </ul>
-                <Link className="btn sm" href="/account">Claim your rewards</Link>
+                <Link className="btn sm" href="/account">Claim</Link>
               </div>
             </div>
           </div>
