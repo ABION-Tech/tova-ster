@@ -1501,3 +1501,47 @@ footer.site { margin-top: 112px; }
  .tova-home-refresh .deal-rail-controls > button { width:32px; height:32px; }
  .tova-home-refresh .deal-grid > .deal-card { flex-basis: min(72vw, 250px); }
 }
+
+/* Figma match: homepage */
+.tova-home-refresh .home-section-heading h2,.tova-home-refresh .deals-heading h2{font-size:1rem;text-transform:uppercase}
+.tova-home-refresh .category-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center}
+.tova-home-refresh .category-tile{display:flex;flex-direction:column;align-items:center;gap:12px}
+.tova-home-refresh .category-image{width:min(100%,96px);aspect-ratio:1;border-radius:50%;background:#f5f5f5;display:grid;place-items:center;overflow:hidden}
+.tova-home-refresh .category-image img{width:68%;height:68%;object-fit:contain}
+.tova-home-refresh .deal-countdown{background:#fcc419;color:#111;padding:6px 12px;border-radius:6px;font-weight:700}
+.tova-home-refresh .deal-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,250px);grid-template-columns:none;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tova-home-refresh .deal-card{background:#fff;border:1px solid #eee;border-radius:18px;padding:16px;scroll-snap-align:start;box-shadow:none}
+.tova-home-refresh .deal-price{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tova-home-refresh .deal-price strong{color:#2b9a3e;font-size:.9rem}
+.tova-home-refresh .deal-price del{color:#e03131;font-size:.85rem}
+.tova-home-refresh .deal-price b{background:#f03e3e;color:#fff;border-radius:99px;padding:2px 8px;font-size:.65rem}
+.tova-home-refresh .deal-description{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.75rem;color:#999}
+.tova-home-refresh .deal-controls .btn,.tova-home-refresh .quiz-copy .btn,.tova-home-refresh .rewards-copy .btn{background:#404040;border-color:#404040;color:#fff;border-radius:99px}
+.tova-home-refresh .deal-rail-nav{justify-content:center;margin-top:20px}
+.tova-home-refresh .rewards-banner{background:#05796b;color:#fff;border-radius:8px;text-align:center;padding:40px 20px;position:relative;display:block}
+.tova-home-refresh .rewards-banner h2,.tova-home-refresh .rewards-banner li{color:#fff}
+.tova-home-refresh .rewards-copy ul{list-style:none;padding:0;display:grid;gap:12px;justify-content:center}
+.tova-home-refresh .rewards-copy .btn{min-width:110px}
+.tova-home-refresh .rewards-gift{position:absolute;right:12px;bottom:24px;opacity:.9}
+.tova-home-refresh .rewards-gift svg{width:72px;height:72px}
+@media(max-width:600px){.tova-home-refresh .rewards-gift{display:none}}
+
+/* Figma home match: header, hero, trust, combos, Instagram, footer */
+body:has(.tova-home-refresh) .hdr{background:#fff;box-shadow:none;border:0}
+body:has(.tova-home-refresh) .hdr .search{background:#f4f4f4;border:0;border-radius:12px}
+.tova-home-refresh .hero-car{width:min(1180px,calc(100% - 32px));margin:12px auto;border-radius:12px;overflow:hidden}
+.tova-home-refresh .hero-slide{background:#0d55b3;color:#fff}
+.tova-home-refresh .hero-slide .hero-title,.tova-home-refresh .hero-slide .kicker,.tova-home-refresh .hero-slide .hero-price,.tova-home-refresh .hero-slide .who{color:#fff}
+.tova-home-refresh .trust-three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 0}
+.tova-home-refresh .trust-three>div{display:flex;gap:12px;align-items:center;font-size:12px;color:#777}
+.tova-home-refresh .trust-three b{display:block;color:#222;text-transform:uppercase;font-size:11px}
+.tova-home-refresh .combo-grid{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,250px);grid-template-columns:none;gap:24px;overflow-x:auto;scrollbar-width:none}
+.tova-home-refresh .bundle{background:#fff;border:1px solid #eee;border-radius:18px;box-shadow:none;padding:16px}
+.tova-home-refresh .bundle .pics{display:flex;justify-content:center;align-items:center}
+.tova-home-refresh .bundle .btn{width:100%}
+.tova-home-refresh .home-instagram-heading h2{text-transform:uppercase;font-size:16px}
+.tova-home-refresh .home-instagram-heading .btn{background:#000;color:#fff;border-radius:99px}
+.tova-home-refresh .iggal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;overflow:visible}
+.tova-home-refresh .iggal>*{width:auto;min-width:0;aspect-ratio:1;border-radius:8px;overflow:hidden}
+body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
+@media(max-width:600px){.tova-home-refresh .trust-three{grid-template-columns:1fr}}
