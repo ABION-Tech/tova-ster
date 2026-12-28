@@ -92,6 +92,10 @@ export interface HeroSlide {
 }
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
+  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "Get the best deals on vitamins",
+    title: "For your hardest sessions",
+    text: "UP to 80% OFF",
+    ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
   { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For beauty",
     title: "Glow from within",
     text: "Orange gummies with collagen, biotin & selenium for skin, hair and nails.",
