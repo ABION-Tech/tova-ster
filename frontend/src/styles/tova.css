@@ -2103,3 +2103,18 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
  .tova-home-refresh .deal-card .deal-image img,
  .tova-home-refresh .deal-card .deal-image svg{max-height:178px!important}
 }
+
+
+/* Render Flash Sale artwork at native aspect ratio without enlarging the
+   low-resolution embedded raster. Give the vector wrapper crisp scaling. */
+.tova-home-refresh .deal-kicker{
+  width:clamp(180px,22vw,230px)!important;
+  height:auto!important;
+  aspect-ratio:180 / 43!important;
+}
+.tova-home-refresh .deal-kicker img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  image-rendering:auto!important;
+}
