@@ -14,7 +14,7 @@ interface InviteResult { inviteLink: string; expiresAt: string; emailed: boolean
 const ROLE_HELP: Record<AdminRole, string> = {
   Owner: "Everything, including the team and business settings.",
   Manager: "Runs the shop: products, prices, offers, homepage, emails, reports.",
-  Support: "Sees orders, baskets and activity; approves reviews.",
+  Support: "Sees orders, Carts and activity; approves reviews.",
   Packer: "Sees orders to pack; marks them packed, dispatched, delivered; updates stock.",
 };
 const box: React.CSSProperties = { border: "1px solid #E2DFD9", borderRadius: 12, padding: 18, display: "grid", gap: 12, background: "#fff" };
