@@ -2824,3 +2824,11 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important;flex:1 1 auto!important}
 .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{flex:0 0 auto!important;white-space:nowrap!important;margin:0!important}
 @media(max-width:480px){.tova-home-refresh .bundles.combo-grid>.bundle>.foot{gap:6px!important}.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{gap:3px!important}.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{padding-inline:9px!important}}
+
+
+/* Popular combination footer: retain the Add both button's natural width and click target. */
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{width:auto!important;min-width:max-content!important;flex:0 0 auto!important;position:relative!important;z-index:2!important;pointer-events:auto!important}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot{position:relative!important;z-index:1!important}
+/* The hero advances on its own timer; keyboard focus must not leave it frozen. */
+.hero-car:not(.run) .hero-bar.on i,.hero-car.paused .hero-bar.on i{animation-play-state:paused!important}
+.hero-car:has(:focus-visible) .hero-bar.on i{animation-play-state:running!important}
