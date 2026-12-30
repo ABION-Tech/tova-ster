@@ -141,7 +141,7 @@ export function Home() {
               return (
                 <Link className="category-tile" href={category.href} key={category.label}>
                   <span className={`category-image category-art category-${category.label.toLowerCase()}`}>
-                    <img src={`/images/categories/${category.label.toLowerCase()}.${["Training", "Beauty"].includes(category.label) ? "webp" : "png"}`} alt="" aria-hidden="true" loading="lazy" />
+                    <img src={`/images/categories/${category.label.toLowerCase()}.${["Training", "Beauty"].includes(category.label) ? "webp" : "png"}`} alt="" aria-hidden="true" loading="lazy" decoding="async" />
 
                   </span>
                   <b>{category.label}</b>
@@ -156,7 +156,7 @@ export function Home() {
         <div className="wrap">
           <div className="deals-heading">
             <div className="deals-title-art">
-              <img src="/images/home/todays-deals-header.webp" alt="Flash Sale — Today's Deals" />
+              <img src="/images/home/todays-deals-header.webp" alt="Flash Sale — Today's Deals" loading="lazy" decoding="async" />
             </div>
             <DealCountdown endsAt={(store.site as typeof store.site & { dealsEndsAt?: string }).dealsEndsAt} />
           </div>
@@ -173,7 +173,7 @@ export function Home() {
             <Link className="btn sm" href="/quiz">Take the questionnaire</Link>
           </div>
           <div className="quiz-visual quiz-visual-single" aria-hidden="true">
-            <img src="/images/home/quiz-background.webp" alt="" />
+            <img src="/images/home/quiz-background.webp" alt="Tova-Ster product range" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>
