@@ -2640,3 +2640,12 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .deal-loop-group{display:flex;flex:0 0 auto;align-items:stretch;gap:16px;padding-right:16px}
 .tova-home-refresh .deal-loop-group>.deal-card{flex:0 0 min(24vw,260px);scroll-snap-align:none}
 @media(max-width:760px){.tova-home-refresh .deal-loop-group>.deal-card{flex-basis:min(72vw,260px)}}
+
+
+/* Final product/deal price hierarchy: green now, red previous, red offer pill. */
+.tova-home-refresh .price-row,.tova-home-refresh .deal-price{display:flex!important;align-items:baseline!important;gap:8px!important;flex-wrap:wrap!important}
+.tova-home-refresh .price-row .price,.tova-home-refresh .deal-price .deal-current-price{color:#278b43!important;font-size:19px!important;font-weight:750!important;line-height:1.1!important}
+.tova-home-refresh .price-row .was,.tova-home-refresh .deal-price del{color:#df3c3c!important;font-size:13px!important;font-weight:500!important;text-decoration:line-through!important}
+.tova-home-refresh .price-row .price-discount,.tova-home-refresh .deal-price>b{display:inline-flex!important;align-items:center!important;background:#e9363d!important;color:#fff!important;border-radius:999px!important;padding:4px 9px!important;font-size:11px!important;font-weight:650!important;line-height:1.2!important;white-space:nowrap!important}
+.tova-home-refresh .price-row .perday{flex-basis:100%;color:#777!important;font-size:11px!important;font-weight:400!important}
+.tova-home-refresh .deal-price .deal-now-label{color:#777!important;font-size:11px!important;font-weight:500!important}
