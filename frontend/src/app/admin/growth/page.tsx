@@ -191,7 +191,7 @@ export default function GrowthAdmin() {
           </div>
         </Feat>
 
-        <Feat k="multibuy" title="Multi-buy offer" desc="A saving applied in the basket when people buy more than one." on={F.multibuy.on} onToggle={(on) => set("multibuy", { on })}
+        <Feat k="multibuy" title="Multi-buy offer" desc="A saving applied in the Cart when people buy more than one." on={F.multibuy.on} onToggle={(on) => set("multibuy", { on })}
           impact="Applies to one-time items. Subscriptions and bundles keep their own saving, so discounts never stack.">
           <div className="frow"><label htmlFor="mb-mode">Offer</label>
             <select id="mb-mode" className="ain" style={{ width: 210 }} value={F.multibuy.mode} onChange={(e) => set("multibuy", { mode: e.target.value as Features["multibuy"]["mode"] })}>
@@ -247,7 +247,7 @@ export default function GrowthAdmin() {
           <div className="frow"><span>The guide</span><a className="btn ghost sm" href={F.freebie.fileUrl} target="_blank" rel="noopener">Open the PDF</a></div>
         </Feat>
 
-        <Feat k="freeDelivery" title="Free delivery" desc="Free delivery over an amount you choose, with a bar in the basket. Off unless you switch it on: you pay the postage on those orders." on={F.freeDelivery.on} onToggle={(on) => set("freeDelivery", { on })}
+        <Feat k="freeDelivery" title="Free delivery" desc="Free delivery over an amount you choose, with a bar in the Cart. Off unless you switch it on: you pay the postage on those orders." on={F.freeDelivery.on} onToggle={(on) => set("freeDelivery", { on })}
           impact={g?.avgOrder != null ? <>Average order is <b>{gbp(g.avgOrder)}</b> ({g.orders7} orders, 7 days). A threshold a little above it encourages one more item. Prices by area are in <Link href="/admin/delivery">Delivery</Link>.</> : <>No paid orders in the last 7 days yet. Prices by area are in <Link href="/admin/delivery">Delivery</Link>.</>}>
           <Num id="fd-t" label="Free delivery from (£)" value={F.freeDelivery.threshold} max={500} onChange={(threshold) => set("freeDelivery", { threshold })} />
         </Feat>
@@ -273,11 +273,11 @@ export default function GrowthAdmin() {
           <div className="frow"><span>{g ? `${g.bundles.live} of ${g.bundles.total} bundles live` : "Bundles"}</span><Link className="btn ghost sm" href="/admin/offers">Manage bundles</Link></div>
         </Feat>
 
-        <Feat k="codes" title="Discount codes" desc="Codes customers type in the basket." on={F.codes.on} onToggle={(on) => set("codes", { on })}>
+        <Feat k="codes" title="Discount codes" desc="Codes customers type in the Cart." on={F.codes.on} onToggle={(on) => set("codes", { on })}>
           <div className="frow"><span>{g ? `${g.codesLive} active code${g.codesLive === 1 ? "" : "s"}` : "Codes"}</span><Link className="btn ghost sm" href="/admin/offers">Manage codes</Link></div>
         </Feat>
 
-        <Feat k="crossSell" title="Cross-sell suggestions" desc="“Pairs well with” in the basket and “Often bought together” on product pages." on={F.crossSell.on} onToggle={(on) => set("crossSell", { on })} />
+        <Feat k="crossSell" title="Cross-sell suggestions" desc="“Pairs well with” in the Cart and “Often bought together” on product pages." on={F.crossSell.on} onToggle={(on) => set("crossSell", { on })} />
 
         <Feat k="stockUrgency" title="Low-stock messages" desc="Tells shoppers when only a few are left." on={F.stockUrgency.on} onToggle={(on) => set("stockUrgency", { on })}
           impact="Uses real stock levels only.">
