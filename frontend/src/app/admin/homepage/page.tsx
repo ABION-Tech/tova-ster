@@ -105,7 +105,6 @@ export default function HomepageAdmin() {
       const expectedSrc = site.quizMedia?.src ?? null;
       if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image did not persist. Please try saving again.");
       setSite((current) => current ? { ...current, quizMedia: confirmed.settings.site.quizMedia ?? null } : current);
-      setDirty(false);
       setMsg("Still Unsure artwork saved and verified. It appears in the quiz section before Popular combinations.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't save Still Unsure artwork."); }
     finally { setSavingQuizMedia(false); }
