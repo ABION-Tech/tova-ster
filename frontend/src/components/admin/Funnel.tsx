@@ -47,7 +47,7 @@ export function Funnel() {
             })}
           </div>
           <p className="muted" style={{ margin: 0 }}>
-            Overall, {pct(data.steps.at(-1)!.count, data.steps.find((s) => s.key === "baskets")!.count)} of baskets became paid orders
+            Overall, {pct(data.steps.at(-1)!.count, data.steps.find((s) => s.key === "Carts")!.count)} of Carts became paid orders
             {" "}(£{data.sales.toFixed(2)} in sales). The percentage on a row is how many of the step above carried on.
             {" "}<sup>*</sup>Visits and product views only count shoppers who accepted analytics cookies, so they read lower than the real number.
           </p>
