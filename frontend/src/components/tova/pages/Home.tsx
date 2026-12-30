@@ -182,7 +182,7 @@ export function Home() {
         <section className="home-section home-combos">
           <div className="wrap">
             <div className="home-section-heading"><h2>Popular combinations</h2><p>Thoughtful pairings, at a better price together.</p></div>
-            <div className="bundles combo-grid">{store.bundles.slice(0, 4).map((b) => <BundleCard key={b.id} b={b} />)}</div>
+            <div className="bundles combo-grid">{store.bundles.map((b) => <BundleCard key={b.id} b={b} />)}</div>
           </div>
         </section>
       )}
