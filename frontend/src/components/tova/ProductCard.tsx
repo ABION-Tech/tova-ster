@@ -26,7 +26,12 @@ export function ProductCard({ p }: { p: Product }) {
       <h3><Link href={href}>{p.name}</Link></h3>
       <div className="price-row">
         <span className="price num">{gbp(p.price)}</span>
-        {p.wasPrice && <span className="was num">{gbp(p.wasPrice)}</span>}
+        {p.wasPrice !== null && p.wasPrice > p.price && (
+          <>
+            <span className="was num">{gbp(p.wasPrice)}</span>
+            <span className="price-discount num">{Math.round((1 - p.price / p.wasPrice) * 100)}% off</span>
+          </>
+        )}
         <span className="perday num">{gbp(p.price / Math.max(1, p.servings))} a day</span>
       </div>
       {f.subscribe.on && <div className="subprice num">{gbp(subPrice(p, f))} with Subscribe & Save</div>}

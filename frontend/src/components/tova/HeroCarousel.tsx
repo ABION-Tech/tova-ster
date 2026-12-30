@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useShop } from "./ShopProvider";
 import { MediaView, ProductArt } from "./ProductArt";
-import { WHO, gbp, shopHref, subPrice } from "../../lib/tova/shop";
+import { gbp, subPrice } from "../../lib/tova/shop";
 
 /**
  * Homepage carousel built on full-width product banners (product on the
@@ -19,7 +19,7 @@ import { WHO, gbp, shopHref, subPrice } from "../../lib/tova/shop";
  */
 export function HeroCarousel() {
   const { store, bySlug } = useShop();
-  const slides = (store?.site.hero.slides ?? []).filter((s) => s.on);
+  const slides = (store?.site?.hero?.slides ?? []).filter((s) => s.on);
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [still, setStill] = useState(false);
@@ -30,7 +30,7 @@ export function HeroCarousel() {
   const root = useRef<HTMLDivElement>(null);
   const n = slides.length;
 
-  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches || store?.site.hero.autoplay === false); }, [store?.site.hero.autoplay]);
+  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches || store?.site?.hero?.autoplay === false); }, [store?.site?.hero?.autoplay]);
   const go = useCallback((k: number) => { setLead(0); setI(((k % n) + n) % n); }, [n]);
 
   // Start the countdown only when this slide's picture has loaded (or failed, or after 6 s at most),
@@ -48,7 +48,7 @@ export function HeroCarousel() {
       if (t?.responseEnd) ahead = Math.max(0, (performance.now() - t.responseEnd) / 1000);
     }
     first.current = false;
-    setLead(Math.min(ahead, Math.max(0, (store?.site.hero.intervalSec || 3.9) - 1)));
+    setLead(Math.min(ahead, Math.max(0, (store?.site?.hero?.intervalSec || 3.9) - 1)));
     const cap = setTimeout(go2, 6000);
     if (!media) go2();
     else if (media instanceof HTMLImageElement) {
@@ -63,7 +63,7 @@ export function HeroCarousel() {
 
   if (!store || !n) return null;
   const f = store.features;
-  const dur = Math.max(3, store.site.hero.intervalSec || 3.9);
+  const dur = Math.max(3, store.site?.hero?.intervalSec || 3.9);
   const tone = slides[Math.min(i, n - 1)].tone === "dark" ? "dark" : "light";
 
   return (
@@ -87,30 +87,43 @@ export function HeroCarousel() {
           const dark = s.tone === "dark";
           const Title = k === 0 ? "h1" : "h2";
           return (
-            <div key={s.id} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#0E0E0E" : "#F3F2EF") }}
+            <Link key={s.id} href={p ? `/products/${p.slug}` : s.ctaHref} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF"), textDecoration: "none", color: "inherit" }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${s.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
-              <div className="hero-media">
-                {s.media ? <MediaView media={s.media} alt={p ? `Tova-Ster ${p.name}` : ""} eager={k === 0 ? "high" : true} />
-                  : p ? <ProductArt slug={p.slug} name={p.name} image={p.images[0]?.url} alt="" /> : null}
+              <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
+                {s.id === "featured-deals" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Complex Powder" />
+                  </div>
+                ) : s.id === "collagen" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src="/images/home/collagen-hero-cutout.png" alt="Tova-Ster 8 IN 1 Collagen Complex Gummies" />
+                  </div>
+                ) : s.id === "iron" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src="/images/home/iron-hero-cutout.png" alt="Tova-Ster Iron and Vitamin C Gummies" />
+                  </div>
+                ) : s.id === "kids" ? (
+                  <div className="hero-product-cutout hero-product-cutout--catalogue">
+                    <img src={p?.images[0]?.url || "/brand/kids-multivitamin.jpg"} alt="Tova-Ster Kids Multivitamin & Mineral" />
+                  </div>
+                ) : p ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src={p.images[0]?.url || "/images/home/creatine-hero.png"} alt={p.name} />
+                  </div>
+                ) : null}
               </div>
               <div className="hero-copy">
-                {s.kicker && <span className="kicker">{s.kicker}</span>}
-                <Title className="hero-title">{s.title}</Title>
-                <p>{s.text}</p>
+                {s.kicker && <span className="kicker">{s.kicker}</span>}<Title className="hero-title">{s.title}</Title><p>{s.text}</p>
+                {p && <span className="hero-product-name">{p.name}</span>}
                 {p && (
                   <div className="hero-price">
                     <b>{gbp(p.price)}</b>
                     {f.subscribe.on && <span>or {gbp(subPrice(p, f))} with Subscribe & Save</span>}
                   </div>
                 )}
-                <div className="hero-actions">
-                  <Link className={`btn ${dark ? "gold" : ""}`} href={s.ctaHref} tabIndex={on ? 0 : -1}>{s.ctaLabel}</Link>
-                  {f.quiz.on ? <Link className={`btn ${dark ? "light" : "ghost"}`} href="/quiz" tabIndex={on ? 0 : -1}>Take the 60-second quiz</Link>
-                    : <Link className={`btn ${dark ? "light" : "ghost"}`} href="/shop" tabIndex={on ? 0 : -1}>Shop the range</Link>}
-                </div>
-                {k === 0 && <div className="who" aria-label="Shop by who it's for">{WHO.map((w) => <Link key={w.id} href={shopHref({ who: w.id })} tabIndex={on ? 0 : -1}>{w.name}</Link>)}</div>}
+
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
@@ -124,12 +137,7 @@ export function HeroCarousel() {
               </button>
             ))}
           </div>
-          <span className="hero-count" aria-hidden="true">{String(i + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}</span>
-          <div className="hero-arrows">
-            <button onClick={() => go(i - 1)} aria-label="Previous slide">‹</button>
-            {!still && <button onClick={() => setPaused(!paused)} aria-label={paused ? "Play slides" : "Pause slides"}>{paused ? "▶" : "❚❚"}</button>}
-            <button onClick={() => go(i + 1)} aria-label="Next slide">›</button>
-          </div>
+          <div className="hero-arrows"><button onClick={() => go(i - 1)} aria-label="Previous slide">‹</button><button onClick={() => go(i + 1)} aria-label="Next slide">›</button></div>
         </div>
       )}
     </div>

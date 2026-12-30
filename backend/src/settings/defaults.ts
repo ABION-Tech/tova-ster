@@ -92,22 +92,10 @@ export interface HeroSlide {
 }
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
-  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "Iron & Vitamin C gummies",
-    title: "Wellness for your whole self",
-    text: "Iron and vitamin C in a berry gummy. Iron contributes to the reduction of tiredness and fatigue, and vitamin C increases iron absorption.",
-    ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: img("/brand/hero-iron-vitamin-c.jpg"), tone: "light", bg: "#F2EEEA" },
-  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "Skin, hair & nails",
-    title: "Your daily beauty gummy",
-    text: "Collagen Complex: orange-flavour gummies with biotin and selenium, which contribute to the maintenance of normal hair.",
-    ctaLabel: "Shop Collagen Complex", ctaHref: "/products/collagen-complex", media: img("/brand/hero-collagen.jpg"), tone: "light", bg: "#F8E4DF" },
-  { id: "creatine", on: true, productSlug: "creatine-monohydrate", kicker: "For training",
-    title: "Built for your hardest sessions",
-    text: "Creatine increases physical performance in successive bursts of short-term, high-intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine.",
-    ctaLabel: "Shop creatine", ctaHref: "/products/creatine-monohydrate", media: img("/brand/hero-creatine.jpg"), tone: "dark", bg: "#0E0E0E" },
-  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "For children",
-    title: "Little ones, big days",
-    text: "Multivitamin and Mineral for Children: nine nutrients in a berry gummy. Vitamin D is needed for normal growth and development of bone in children.",
-    ctaLabel: "Shop kids' gummies", ctaHref: "/products/kids-multivitamin-mineral", media: img("/brand/hero-kids-multivitamin.jpg"), tone: "light", bg: "#F8E6EA" },
+  { id: "featured-deals", on: true, productSlug: "creatine-monohydrate", kicker: "Get the best deals on vitamins", title: "For your hardest sessions", text: "Up to 80% off", ctaLabel: "Shop Creatine", ctaHref: "/products/creatine-monohydrate", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "collagen", on: true, productSlug: "collagen-complex", kicker: "For your daily beauty routine", title: "Glow from within", text: "Up to 80% off", ctaLabel: "Shop Collagen", ctaHref: "/products/collagen-complex", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "iron", on: true, productSlug: "iron-vitamin-c", kicker: "Everyday wellness, made simple", title: "Feel more like yourself", text: "Up to 80% off", ctaLabel: "Shop Iron & Vitamin C", ctaHref: "/products/iron-vitamin-c", media: null, tone: "dark", bg: "#1768B8" },
+  { id: "kids", on: true, productSlug: "kids-multivitamin-mineral", kicker: "Daily goodness for little ones", title: "Big support for growing kids", text: "Up to 80% off", ctaLabel: "Shop Kids Multivitamins", ctaHref: "/products/kids-multivitamin-mineral", media: null, tone: "dark", bg: "#1768B8" },
 ];
 
 export const DEFAULT_SITE = {
@@ -118,6 +106,8 @@ export const DEFAULT_SITE = {
   },
   needs: {} as Record<string, Media>,
   needsAutoplay: true,
+  // Optional end time for the homepage flash-sale countdown; null means no deadline is configured.
+  dealsEndsAt: null as string | null,
   banner: { on: true, title: "Made for your whole self", text: "From the morning vitamin D to your daily gummies, every Tova-Ster formula is made to fit an ordinary day.", media: img("/brand/creatine.jpg") as Media | null },
   insta: {
     on: true, handle: "tovaster1", url: "https://www.instagram.com/tovaster1",

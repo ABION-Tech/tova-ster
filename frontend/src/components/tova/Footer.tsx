@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useShop } from "./ShopProvider";
 import { NEEDS, shopHref } from "../../lib/tova/shop";
 import { PayMarks } from "./PayMarks";
 
 export function Footer() {
+  const pathname = usePathname();
   const { store } = useShop();
-  if (!store) return null;
+  // The landing, catalogue and product-detail footers are still being designed.
+  if (!store || pathname === "/shop" || pathname === "/products" || pathname.startsWith("/products/")) return null;
   const pay = store.features.payments;
   const b = store.business;
   const insta = store.site.insta;

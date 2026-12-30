@@ -5,7 +5,7 @@ import { adminFetch, adminJson } from "../../../lib/backend";
 
 interface Media { src: string; kind: "image" | "video" }
 interface Slide { id: string; on: boolean; productSlug: string; kicker: string; title: string; text: string; ctaLabel: string; ctaHref: string; media: Media | null; tone: "light" | "dark"; bg: string }
-interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; [k: string]: unknown }
+interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; dealsEndsAt?: string | null; [k: string]: unknown }
 interface Product { slug: string; name: string }
 
 const box: React.CSSProperties = { border: "1px solid #E2DFD9", borderRadius: 12, padding: 18, display: "grid", gap: 10, background: "#fff" };
@@ -78,6 +78,14 @@ export default function HomepageAdmin() {
       </div>
 
       <section style={box}>
+        <b>Today&apos;s Deals countdown</b>
+        <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>The homepage timer counts down to this date and time. Choose the campaign deadline; when it passes, the timer stops. Leave blank to show no active countdown.</p>
+        <label style={lab}>Deals end date and time
+          <input style={inp} type="datetime-local" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt!); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,16); })() : ""} onChange={(e) => put({ ...site, dealsEndsAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
+        </label>
+      </section>
+
+      <section style={box}>
         <b>Hero carousel</b>
         <div style={row}>
           <label style={{ ...lab, gridAutoFlow: "column", justifyContent: "start", alignItems: "center", gap: 8 }}><input type="checkbox" checked={site.hero.autoplay} onChange={(e) => put({ ...site, hero: { ...site.hero, autoplay: e.target.checked } })} /> Slide on its own</label>
@@ -99,21 +107,21 @@ export default function HomepageAdmin() {
           <div className="slidegrid">
             <div style={{ borderRadius: 10, overflow: "hidden", background: s.bg, aspectRatio: "16 / 9", display: "grid", placeItems: "center", fontSize: 12, color: "#6E685E" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {s.media?.src ? (s.media.kind === "video" ? <video src={s.media.src} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : <img src={s.media.src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />) : "No picture"}
+              {s.media?.src ? (s.media.kind === "video" ? <video src={s.media.src} muted style={{ width: "100%", height: "100%", objectFit: "contain", background: "transparent" }} /> : <img src={s.media.src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />) : "No picture"}
             </div>
             <div style={{ display: "grid", gap: 10 }}>
               <div style={row}>
                 <label style={lab}>Product<select style={inp} value={s.productSlug} onChange={(e) => { const p = products.find((x) => x.slug === e.target.value); edit(i, { productSlug: e.target.value, ctaHref: `/products/${e.target.value}`, ctaLabel: p ? `Shop ${p.name}` : s.ctaLabel }); }}>
                   {products.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
                 </select></label>
-                <label style={lab}>Small line above the title<input style={inp} value={s.kicker} maxLength={60} onChange={(e) => edit(i, { kicker: e.target.value })} /></label>
+                <label style={lab}>Small line above the title<input style={inp} value={s.kicker} maxLength={35} onChange={(e) => edit(i, { kicker: e.target.value })} /></label>
               </div>
-              <label style={lab}>Title<input style={inp} value={s.title} maxLength={80} onChange={(e) => edit(i, { title: e.target.value })} /></label>
-              <label style={lab}>Write-up<textarea style={{ ...inp, minHeight: 70 }} value={s.text} maxLength={300} onChange={(e) => edit(i, { text: e.target.value })} /></label>
+              <label style={lab}>Title<input style={inp} value={s.title} maxLength={35} onChange={(e) => edit(i, { title: e.target.value })} /></label>
+              <label style={lab}>Write-up<textarea style={{ ...inp, minHeight: 70 }} value={s.text} maxLength={20} onChange={(e) => edit(i, { text: e.target.value })} /></label>
             </div>
           </div>
           <div style={row}>
-            <label style={lab}>Button text<input style={inp} value={s.ctaLabel} maxLength={40} onChange={(e) => edit(i, { ctaLabel: e.target.value })} /></label>
+            <label style={lab}>Button text<input style={inp} value={s.ctaLabel} maxLength={18} onChange={(e) => edit(i, { ctaLabel: e.target.value })} /></label>
             <label style={lab}>Button goes to<input style={inp} value={s.ctaHref} onChange={(e) => edit(i, { ctaHref: e.target.value })} /></label>
             <label style={lab}>Upload banner image<input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading[s.id]} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadHeroImage(i, f); e.currentTarget.value = ""; }} />{uploading[s.id] ? "Uploading…" : "JPG, PNG, WebP or GIF · up to 5 MB"}</label>
             <label style={lab}>Or use an existing image/video URL<input style={inp} value={s.media?.src ?? ""} placeholder="https://… or /brand/…" onChange={(e) => { const v = e.target.value.trim(); edit(i, { media: v ? { src: v, kind: /\\.(mp4|webm|mov)(\\?|$)/i.test(v) ? "video" : "image" } : null }); }} /></label>
