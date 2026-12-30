@@ -64,6 +64,22 @@ export default function OffersAdmin() {
             ))}
           </tbody>
         </table></div>
+        {editing && may && (
+          <form style={{ display: "grid", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 14, marginTop: 14 }} onSubmit={(e) => { e.preventDefault(); act(async () => { await adminJson(`/admin/bundles/${editing}`, { method: "PATCH", body: JSON.stringify({ name: eb.name, blurb: eb.blurb, productIds: eb.productIds, discountPct: eb.discountPct, sortOrder: eb.sortOrder }) }); setEditing(null); }, "Combination updated."); }}>
+            <b>Edit popular combination</b>
+            <input className="ain wide" required maxLength={80} aria-label="Bundle name" value={eb.name} onChange={(e) => setEb({ ...eb, name: e.target.value })} />
+            <input className="ain wide" maxLength={300} aria-label="Bundle description" placeholder="Short description" value={eb.blurb} onChange={(e) => setEb({ ...eb, blurb: e.target.value })} />
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 10 }}>
+              <label>Discount (%)<input className="ain" type="number" min={0} max={90} value={eb.discountPct} onChange={(e) => setEb({ ...eb, discountPct: Number(e.target.value) })} /></label>
+              <label>Display order<input className="ain" type="number" min={0} step={1} value={eb.sortOrder} onChange={(e) => setEb({ ...eb, sortOrder: Number(e.target.value) })} /></label>
+            </div>
+            <b>Products in this combination (choose 2–6)</b>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 14 }}>
+              {products.map((p) => <label key={p.id} style={{ display: "flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={eb.productIds.includes(p.id)} onChange={(e) => setEb({ ...eb, productIds: e.target.checked ? [...eb.productIds, p.id] : eb.productIds.filter((x) => x !== p.id) })} />{p.name}</label>)}
+            </div>
+            <div style={{ display: "flex", gap: 8 }}><button className="btn sm" disabled={busy || eb.productIds.length < 2 || eb.productIds.length > 6}>Save combination</button><button type="button" className="btn sm ghost" onClick={() => setEditing(null)}>Cancel</button></div>
+          </form>
+        )}
         {may && (
           <form style={{ display: "grid", gap: 10, borderTop: "1px solid var(--line)", paddingTop: 14 }} onSubmit={(e) => { e.preventDefault(); act(async () => {
             await adminJson("/admin/bundles", { method: "POST", body: JSON.stringify({ ...nb, blurb: nb.blurb || undefined, active: true }) }); setNb(blankBundle);
