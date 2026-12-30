@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { adminJson } from "../../../lib/backend";
 import { canEdit, useAdmin } from "../../../lib/admin/AdminContext";
 
-interface Basket { id: string; email: string | null; name: string | null; guest: boolean; postcode: string | null; can_email: boolean; last_activity_at: string; value: number; items: { name: string; qty: number; sub: boolean }[] | null }
-interface Report { hours: number; days: number; count: number; value: number; contactable: number; baskets: Basket[] }
+interface Cart { id: string; email: string | null; name: string | null; guest: boolean; postcode: string | null; can_email: boolean; last_activity_at: string; value: number; items: { name: string; qty: number; sub: boolean }[] | null }
+interface Report { hours: number; days: number; count: number; value: number; contactable: number; Carts: Cart[] }
 
 const box: React.CSSProperties = { border: "1px solid #E2DFD9", borderRadius: 12, padding: 18, display: "grid", gap: 10, background: "#fff" };
 const inp: React.CSSProperties = { padding: 8, border: "1px solid #D5D1CA", borderRadius: 8, font: "inherit", width: 90 };
@@ -14,7 +14,7 @@ const ago = (t: string) => {
   return h < 48 ? `${h} hours ago` : `${Math.floor(h / 24)} days ago`;
 };
 
-export default function BasketsAdmin() {
+export default function CartsAdmin() {
   const { admin } = useAdmin();
   const mayEdit = canEdit(admin?.role, "products");
   const [days, setDays] = useState(30);
@@ -23,7 +23,7 @@ export default function BasketsAdmin() {
   const [msg, setMsg] = useState<string | null>(null);
 
   const load = useCallback(() => {
-    adminJson<Report>(`/admin/baskets?days=${days}`).then((r) => { setRep(r); setHours((h) => h ?? r.hours); }).catch((e) => setMsg(e.message));
+    adminJson<Report>(`/admin/Carts?days=${days}`).then((r) => { setRep(r); setHours((h) => h ?? r.hours); }).catch((e) => setMsg(e.message));
   }, [days]);
   useEffect(() => { load(); }, [load]);
 
@@ -32,7 +32,7 @@ export default function BasketsAdmin() {
     setMsg(null);
     try {
       const s = await adminJson<{ settings: { emails: Record<string, unknown> } }>("/admin/settings");
-      await adminJson("/admin/settings/emails", { method: "PUT", body: JSON.stringify({ value: { ...s.settings.emails, basketAfterHours: hours } }) });
+      await adminJson("/admin/settings/emails", { method: "PUT", body: JSON.stringify({ value: { ...s.settings.emails, CartAfterHours: hours } }) });
       setMsg(`Saved. Carts now count as abandoned after ${hours} hours.`);
       load();
     } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't save."); }
@@ -45,7 +45,7 @@ export default function BasketsAdmin() {
       {msg && <div style={{ padding: 12, borderRadius: 8, background: "#F4EAD3" }} role="status">{msg}</div>}
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
-        {[["Abandoned baskets", rep.count], ["Value at full price", `£${rep.value.toFixed(2)}`], ["We may email", rep.contactable]].map(([k, v]) => (
+        {[["Abandoned Carts", rep.count], ["Value at full price", `£${rep.value.toFixed(2)}`], ["We may email", rep.contactable]].map(([k, v]) => (
           <div key={k as string} style={box}><span style={{ fontSize: 13, color: "#6E685E" }}>{k}</span><b style={{ fontSize: 28 }}>{v}</b></div>
         ))}
       </section>
@@ -60,17 +60,17 @@ export default function BasketsAdmin() {
             <span style={{ display: "flex", gap: 8 }}><input style={inp} type="number" min={1} max={720} value={hours ?? ""} onChange={(e) => setHours(Number(e.target.value))} />
               <button className="btn" onClick={saveHours} disabled={hours === rep.hours}>Save</button></span></label>}
         </div>
-        <span style={{ fontSize: 13, color: "#6E685E" }}>A basket counts as abandoned when it has items, hasn&apos;t been checked out and nobody has touched it for {rep.hours} hours. &ldquo;We may email&rdquo; means the shopper agreed to marketing emails. Reminder emails start once Resend is connected.</span>
+        <span style={{ fontSize: 13, color: "#6E685E" }}>A Cart counts as abandoned when it has items, hasn&apos;t been checked out and nobody has touched it for {rep.hours} hours. &ldquo;We may email&rdquo; means the shopper agreed to marketing emails. Reminder emails start once Resend is connected.</span>
       </section>
 
       <section style={box}>
-        {rep.baskets.length === 0 ? <span style={{ fontSize: 13, color: "#6E685E" }}>No abandoned baskets in the last {rep.days} days.</span> : (
+        {rep.Carts.length === 0 ? <span style={{ fontSize: 13, color: "#6E685E" }}>No abandoned Carts in the last {rep.days} days.</span> : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
               <thead><tr style={{ textAlign: "left", color: "#6E685E" }}>
-                <th style={{ padding: 6 }}>Shopper</th><th style={{ padding: 6 }}>In the basket</th><th style={{ padding: 6 }}>Value</th><th style={{ padding: 6 }}>Last touched</th><th style={{ padding: 6 }}>May email?</th>
+                <th style={{ padding: 6 }}>Shopper</th><th style={{ padding: 6 }}>In the Cart</th><th style={{ padding: 6 }}>Value</th><th style={{ padding: 6 }}>Last touched</th><th style={{ padding: 6 }}>May email?</th>
               </tr></thead>
-              <tbody>{rep.baskets.map((b) => (
+              <tbody>{rep.Carts.map((b) => (
                 <tr key={b.id} style={{ borderTop: "1px solid #EEE", verticalAlign: "top" }}>
                   <td style={{ padding: 6 }}>{b.name ?? (b.guest ? "Guest" : "Customer")}<br /><span style={{ color: "#6E685E" }}>{b.email ?? "No email yet"}{b.postcode ? ` · ${b.postcode}` : ""}</span></td>
                   <td style={{ padding: 6 }}>{(b.items ?? []).map((i) => `${i.qty} × ${i.name}${i.sub ? " (subscription)" : ""}`).join(", ")}</td>
