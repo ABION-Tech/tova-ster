@@ -13,6 +13,19 @@ const row: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat
 const lab: React.CSSProperties = { display: "grid", gap: 4, fontSize: 13 };
 const inp: React.CSSProperties = { padding: 8, border: "1px solid #D5D1CA", borderRadius: 8, font: "inherit" };
 
+function sameDeadline(a: string | null | undefined, b: string | null | undefined) {
+  const left = a ?? null, right = b ?? null;
+  if (left === null || right === null) return left === right;
+  const at = Date.parse(left), bt = Date.parse(right);
+  return Number.isFinite(at) && Number.isFinite(bt) && at === bt;
+}
+function sameMedia(a: Media | null | undefined, b: Media | null | undefined) {
+  const left = a ?? null, right = b ?? null;
+  return left === null || right === null
+    ? left === right
+    : left.src === right.src && left.kind === right.kind;
+}
+
 // Keep the admin editor aligned with the copy and artwork currently rendered by HeroCarousel.
 const LIVE_HERO: Record<string, { kicker: string; title: string; text: string; image: string }> = {
   "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Creatine increases physical performance in successive bursts of short-term, high-intensity exercise.", image: "/images/home/creatine-hero.png" },
@@ -105,12 +118,12 @@ export default function HomepageAdmin() {
       });
       const expectedSrc = site.quizMedia?.src ?? null;
       const returnedSrc = saved.settings.site.quizMedia?.src ?? null;
-      if (returnedSrc !== expectedSrc) {
+      if (!sameMedia(site.quizMedia, saved.settings.site.quizMedia)) {
         throw new Error("The settings API returned a different Still Unsure image than the one selected.");
       }
       const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
       const savedSrc = fresh.settings.site.quizMedia?.src ?? null;
-      if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image was not retained by the settings store. Please upload it again.");
+      if (!sameMedia(site.quizMedia, fresh.settings.site.quizMedia)) throw new Error("The Still Unsure image was not retained by the settings store. Please upload it again.");
       setSite((current) => current ? { ...current, quizMedia: fresh.settings.site.quizMedia ?? null } : current);
       setDirty(false);
       setMsg("Still Unsure artwork saved and confirmed in the settings store.");
@@ -126,9 +139,9 @@ export default function HomepageAdmin() {
       const latest = await adminJson<{ settings: { site: Site } }>("/admin/settings");
       const value = { ...latest.settings.site, dealsEndsAt: expected };
       const saved = await adminJson<{ settings: { site: Site } }>("/admin/settings/site", { method: "PUT", body: JSON.stringify({ value }) });
-      if ((saved.settings.site.dealsEndsAt ?? null) !== expected) throw new Error("The settings API returned a different Deals deadline.");
+      if (!sameDeadline(saved.settings.site.dealsEndsAt, expected)) throw new Error("The settings API returned a different Deals deadline.");
       const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
-      if ((fresh.settings.site.dealsEndsAt ?? null) !== expected) throw new Error("The Deals deadline was not retained. Please try saving again.");
+      if (!sameDeadline(fresh.settings.site.dealsEndsAt, expected)) throw new Error("The Deals deadline was not retained. Please try saving again.");
       setSite((current) => current ? { ...current, dealsEndsAt: expected } : current);
       setMsg(expected ? "Today’s Deals deadline saved and confirmed." : "Today’s Deals countdown removed.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Could not save Today’s Deals deadline."); }
