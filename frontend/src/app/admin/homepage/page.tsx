@@ -20,7 +20,12 @@ const LIVE_HERO: Record<string, { kicker: string; title: string; text: string; i
   iron: { kicker: "For wellness", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity.", image: "/images/home/iron-hero-cutout.png" },
   kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids.", image: "/brand/kids-multivitamin.jpg" },
 };
-const liveSlide = (s: Slide) => ({ ...s, ...(LIVE_HERO[s.id] ?? {}), media: s.media ?? (LIVE_HERO[s.id] ? { src: LIVE_HERO[s.id].image, kind: "image" as const } : null) });
+const liveSlide = (s: Slide) => ({
+  ...s,
+  ...(LIVE_HERO[s.id] ?? {}),
+  // These are the exact assets rendered by the live carousel, not an old saved catalogue/banner image.
+  media: LIVE_HERO[s.id] ? { src: LIVE_HERO[s.id].image, kind: "image" as const } : s.media,
+});
 
 export default function HomepageAdmin() {
   const [site, setSite] = useState<Site | null>(null);
@@ -88,7 +93,7 @@ export default function HomepageAdmin() {
 
       <section style={box}>
         <b>Today&apos;s Deals countdown</b>
-        <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>The homepage timer counts down to this date and time. Choose the campaign deadline; when it passes, the timer stops. Leave blank to show no active countdown.</p>
+        <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>The storefront displays the remaining time as HH : MM : SS (hours, minutes and seconds). Set a campaign deadline below; after it passes, the timer stops. Leave blank for no countdown.</p>
         <label style={lab}>Deals end date and time
           <input style={inp} type="datetime-local" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt!); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,16); })() : ""} onChange={(e) => put({ ...site, dealsEndsAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
         </label>
