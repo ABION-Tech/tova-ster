@@ -176,7 +176,7 @@ export default function HomepageAdmin() {
         <b>Hero carousel</b>
         <div style={row}>
           <label style={{ ...lab, gridAutoFlow: "column", justifyContent: "start", alignItems: "center", gap: 8 }}><input type="checkbox" checked={site.hero.autoplay} onChange={(e) => put({ ...site, hero: { ...site.hero, autoplay: e.target.checked } })} /> Slide on its own</label>
-          <label style={lab}>Seconds per slide<input style={inp} type="number" min={3} max={20} step={0.1} value={site.hero.intervalSec} onChange={(e) => put({ ...site, hero: { ...site.hero, intervalSec: Math.min(20, Math.max(3, Math.round((Number(e.target.value) || 3.9) * 10) / 10)) } })} /></label>
+          <label style={lab}>Seconds per slide<input style={inp} type="number" min={2.5} max={20} step={0.1} value={site.hero.intervalSec} onChange={(e) => put({ ...site, hero: { ...site.hero, intervalSec: Math.min(20, Math.max(2.5, Math.round((Number(e.target.value) || 2.5) * 10) / 10)) } })} /></label>
           <label style={{ ...lab, gridAutoFlow: "column", justifyContent: "start", alignItems: "center", gap: 8 }}><input type="checkbox" checked={site.needsAutoplay} onChange={(e) => put({ ...site, needsAutoplay: e.target.checked })} /> &ldquo;Shop by need&rdquo; row slides on its own</label>
         </div>
         <span style={{ fontSize: 13, color: "#6E685E" }}>{slides.filter((s) => s.on).length} of {slides.length} slides showing. Up to 8.</span>
