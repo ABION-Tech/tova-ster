@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useShop } from "../ShopProvider";
-import { BasketLine, Summary, basketRows } from "../BasketLines";
+import { BasketLine, Summary, CartRows } from "../BasketLines";
 import { Loading } from "../Loading";
 import { api, cartApi, orderApi } from "../../../lib/tova/api";
 import { memory } from "../../../lib/tova/memory";
@@ -46,7 +46,7 @@ export function Checkout({ cancelled }: { cancelled: boolean }) {
 
   if (!store || !cart) return <Loading />;
   const f = store.features;
-  const rows = basketRows(cart);
+  const rows = CartRows(cart);
   if (!rows.length) return (
     <main className="wrap"><div className="empty" style={{ marginTop: 40 }}><b>Your Cart is empty</b><Link className="btn sm" href="/shop">Shop the range</Link></div></main>
   );
