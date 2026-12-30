@@ -84,7 +84,7 @@ export function HeroCarousel() {
         {slides.map((s, k) => {
           const p = s.productSlug ? bySlug.get(s.productSlug) : undefined;
           const approvedCopy: Record<string, { kicker: string; title: string; text: string }> = {
-            "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Supports performance during high-intensity exercise." },
+            "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Creatine increases physical performance in successive bursts of short-term, high-intensity exercise." },
             collagen: { kicker: "For beauty", title: "Glow from within", text: "Nine nutrients for skin, hair, nails and cartilage." },
             iron: { kicker: "For wellness", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity." },
             kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids." },
