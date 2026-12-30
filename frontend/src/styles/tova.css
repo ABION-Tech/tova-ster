@@ -2659,3 +2659,37 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 .tova-home-refresh .quiz-visual-single img{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;max-height:340px!important;object-fit:contain!important;object-position:center!important}
 .tova-home-refresh .quiz-copy{display:block!important;visibility:visible!important;opacity:1!important}
 @media(max-width:600px){.tova-home-refresh .home-quiz-inner{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;gap:8px!important}.tova-home-refresh .quiz-visual-single{min-height:160px!important}.tova-home-refresh .quiz-visual-single img{max-height:230px!important}.tova-home-refresh .quiz-copy h2{font-size:20px!important}.tova-home-refresh .quiz-copy p{font-size:11px!important;line-height:1.4!important}}
+
+
+/* Keep hero copy and carousel controls clear of the card edges at every viewport. */
+.tova-home-refresh .hero-slide .hero-copy{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  padding-left:clamp(24px,4.2vw,64px)!important;
+  padding-right:clamp(24px,3.2vw,48px)!important;
+}
+.tova-home-refresh .hero-slide .hero-copy > *{
+  max-width:100%!important;
+}
+.tova-home-refresh .hero-ctrl{
+  left:clamp(16px,2.4vw,34px)!important;
+  right:clamp(16px,2.4vw,34px)!important;
+  width:auto!important;
+  box-sizing:border-box!important;
+  pointer-events:none;
+}
+.tova-home-refresh .hero-ctrl .hero-bars,
+.tova-home-refresh .hero-ctrl .hero-arrows{
+  pointer-events:auto;
+}
+.tova-home-refresh .hero-ctrl .hero-bars{left:0!important}
+.tova-home-refresh .hero-ctrl .hero-arrows{right:0!important}
+@media(max-width:700px){
+  .tova-home-refresh .hero-slide .hero-copy{
+    padding-left:clamp(18px,5vw,28px)!important;
+    padding-right:clamp(18px,5vw,28px)!important;
+  }
+  .tova-home-refresh .hero-ctrl{
+    left:14px!important;right:14px!important;
+  }
+}
