@@ -135,7 +135,7 @@ function SignIn({ next }: { next: string | null }) {
         {err && <p className="formerr" role="alert">{err}</p>}
         <button className="btn" type="submit" disabled={busy}>{up ? "Create my account" : "Sign in"}</button>
         <p style={{ fontSize: 14 }}>{up ? "Already have an account? " : "New here? "}<button type="button" className="link" onClick={() => { setMode(up ? "in" : "up"); setErr(null); }}>{up ? "Sign in" : "Create an account"}</button></p>
-        <p style={{ fontSize: 13, color: "var(--ink-3)" }}>Your basket comes with you when you sign in.</p>
+        <p style={{ fontSize: 13, color: "var(--ink-3)" }}>Your Cart comes with you when you sign in.</p>
       </form>
       <div className="panel" style={{ background: "var(--surface)", border: 0 }}>
         <h2>Why join?</h2>
@@ -143,7 +143,7 @@ function SignIn({ next }: { next: string | null }) {
         <ul className="benefits">
           <li><Icon.check /><span>Track orders and download receipts</span></li>
           {f.subscribe.on && <li><Icon.check /><span>Skip, pause or cancel subscriptions</span></li>}
-          <li><Icon.check /><span>Your basket, quiz result and recently viewed on every device</span></li>
+          <li><Icon.check /><span>Your Cart, quiz result and recently viewed on every device</span></li>
           <li><Icon.check /><span>Faster checkout</span></li>
         </ul>
         {!up && <button className="btn ghost" onClick={() => setMode("up")}>Create an account</button>}
