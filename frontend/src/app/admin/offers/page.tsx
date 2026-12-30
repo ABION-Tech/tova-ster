@@ -8,7 +8,7 @@ interface Bundle { id: string; name: string; blurb: string | null; product_ids: 
 interface Code { code: string; pct: number; active: boolean; uses: number; max_uses: number | null; note: string | null; expires_at: string | null; first_order_only: boolean }
 interface Product { id: string; name: string; status: string }
 
-const blankBundle = { name: "", blurb: "", productIds: [] as string[], discountPct: 15 };
+const blankBundle = { name: "", blurb: "", productIds: [] as string[], discountPct: 15 };\nconst emptyEdit = { name: "", blurb: "", productIds: [] as string[], discountPct: 15, sortOrder: 0 };
 const blankCode = { code: "", pct: 10, note: "", maxUses: "", expiresAt: "", firstOrderOnly: false };
 
 export default function OffersAdmin() {
@@ -16,7 +16,7 @@ export default function OffersAdmin() {
   const may = canEdit(admin?.role, "products");
   const [data, setData] = useState<{ bundles: Bundle[]; codes: Code[] } | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
-  const [nb, setNb] = useState(blankBundle);
+  const [nb, setNb] = useState(blankBundle);\n  const [editing, setEditing] = useState<string | null>(null);\n  const [eb, setEb] = useState(emptyEdit);
   const [nc, setNc] = useState(blankCode);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -26,7 +26,7 @@ export default function OffersAdmin() {
     load();
     adminJson<{ products: Product[] }>("/admin/products").then((d) => setProducts(d.products.filter((p) => p.status !== "archived"))).catch(() => {});
   }, [load]);
-  const name = (id: string) => products.find((p) => p.id === id)?.name ?? "Removed product";
+  const name = (id: string) => products.find((p) => p.id === id)?.name ?? "Removed product";\n  const beginEdit = (b: Bundle) => { setEditing(b.id); setEb({ name: b.name, blurb: b.blurb ?? "", productIds: [...b.product_ids], discountPct: b.pct, sortOrder: b.sort_order }); };
 
   async function act(fn: () => Promise<unknown>, done: string) {
     setBusy(true); setMsg(null);
@@ -36,7 +36,7 @@ export default function OffersAdmin() {
   if (!data) return <p className="muted">{msg ?? "Loading…"}</p>;
   return (
     <>
-      <div className="ahead"><div><h1>Bundles & codes</h1><p>Bundles take a percentage off a set of products bought together. Codes are typed at checkout.</p></div></div>
+      <div className="ahead"><div><h1>Bundles & codes</h1><p>Choose which product combinations appear on the homepage, edit their products and discounts, and set their display order. Codes are typed at checkout.</p></div></div>
       {!may && <p className="note">View only for your role ({admin?.role}).</p>}
       {msg && <p className="note" role="status">{msg}</p>}
 
@@ -59,7 +59,7 @@ export default function OffersAdmin() {
                     <span />
                   </label>
                 </td>
-                {may && <td className="r"><button className="btn sm ghost" disabled={busy} onClick={() => confirm(`Delete the bundle "${b.name}"?`) && act(() => adminJson(`/admin/bundles/${b.id}`, { method: "DELETE" }), "Bundle deleted.")}>Delete</button></td>}
+                {may && <td className="r"><button className="btn sm ghost" disabled={busy} onClick={() => beginEdit(b)}>Edit</button> <button className="btn sm ghost" disabled={busy} onClick={() => confirm(`Delete the bundle "${b.name}"?`) && act(() => adminJson(`/admin/bundles/${b.id}`, { method: "DELETE" }), "Bundle deleted.")}>Delete</button></td>}
               </tr>
             ))}
           </tbody>
