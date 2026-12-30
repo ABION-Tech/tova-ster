@@ -97,20 +97,18 @@ export default function HomepageAdmin() {
     if (!site) return;
     setSavingQuizMedia(true); setMsg(null);
     try {
-      const response = await adminFetch("/admin/settings/site", {
+      // Use the same JSON helper and response contract as the working homepage Save changes action.
+      const saved = await adminJson<{ settings: { site: Site } }>("/admin/settings/site", {
         method: "PUT",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ value: { ...site, quizMedia: site.quizMedia ?? null } }),
       });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(body.error ?? `Save failed (${response.status})`);
-      const returned = body?.settings?.site as Site | undefined;
-      if (returned?.quizMedia?.src !== (site.quizMedia?.src ?? null)) {
-        throw new Error("The server did not confirm the selected Still Unsure image. Nothing has been marked as saved.");
+      const expectedSrc = site.quizMedia?.src ?? null;
+      const returnedSrc = saved.settings.site.quizMedia?.src ?? null;
+      if (returnedSrc !== expectedSrc) {
+        throw new Error("The settings API returned a different Still Unsure image than the one selected.");
       }
       const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
       const savedSrc = fresh.settings.site.quizMedia?.src ?? null;
-      const expectedSrc = site.quizMedia?.src ?? null;
       if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image was not retained by the settings store. Please upload it again.");
       setSite((current) => current ? { ...current, quizMedia: fresh.settings.site.quizMedia ?? null } : current);
       setDirty(false);
