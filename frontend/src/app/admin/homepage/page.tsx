@@ -13,6 +13,15 @@ const row: React.CSSProperties = { display: "grid", gridTemplateColumns: "repeat
 const lab: React.CSSProperties = { display: "grid", gap: 4, fontSize: 13 };
 const inp: React.CSSProperties = { padding: 8, border: "1px solid #D5D1CA", borderRadius: 8, font: "inherit" };
 
+// Keep the admin editor aligned with the copy and artwork currently rendered by HeroCarousel.
+const LIVE_HERO: Record<string, { kicker: string; title: string; text: string; image: string }> = {
+  "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Supports performance during high-intensity exercise.", image: "/images/home/creatine-hero.png" },
+  collagen: { kicker: "For beauty", title: "Glow from within", text: "Nine nutrients for skin, hair, nails and cartilage.", image: "/images/home/collagen-hero-cutout.png" },
+  iron: { kicker: "For wellness", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity.", image: "/images/home/iron-hero-cutout.png" },
+  kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids.", image: "/brand/kids-multivitamin.jpg" },
+};
+const liveSlide = (s: Slide) => ({ ...s, ...(LIVE_HERO[s.id] ?? {}), media: s.media ?? (LIVE_HERO[s.id] ? { src: LIVE_HERO[s.id].image, kind: "image" as const } : null) });
+
 export default function HomepageAdmin() {
   const [site, setSite] = useState<Site | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
@@ -22,7 +31,7 @@ export default function HomepageAdmin() {
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    adminJson<{ settings: { site: Site } }>("/admin/settings").then((d) => setSite(d.settings.site)).catch((e) => setMsg(e.message));
+    adminJson<{ settings: { site: Site } }>("/admin/settings").then((d) => setSite({ ...d.settings.site, hero: { ...d.settings.site.hero, slides: d.settings.site.hero.slides.map(liveSlide) } })).catch((e) => setMsg(e.message));
     // All products, including sold-out ones (the public catalogue hides those, which would mislabel their slides).
     adminJson<{ products: (Product & { status: string })[] }>("/admin/products").then((d) => setProducts(d.products.filter((p) => p.status !== "archived"))).catch(() => {});
   }, []);
