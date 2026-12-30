@@ -72,8 +72,8 @@ export function Quiz({ showResult }: { showResult: boolean }) {
             <p className="num"><span className="price" style={{ fontSize: 22 }}>{gbp(top.length > 1 ? price : base)}</span> {f.quiz.discount > 0 && top.length > 1 && <span className="was">{gbp(base)}</span>}</p></div>
           <div className="actions" style={{ justifyContent: "flex-end" }}>
             <button className="btn" disabled={cartBusy} onClick={async () => {
-              if (await addQuizSet(top.map((r) => r.p.id))) track("quiz", "Added the suggested set to basket", { slugs: top.map((r) => r.p.slug) });
-            }}>Add the set to basket</button>
+              if (await addQuizSet(top.map((r) => r.p.id))) track("quiz", "Added the suggested set to Cart", { slugs: top.map((r) => r.p.slug) });
+            }}>Add the set to Cart</button>
             <button className="btn ghost" onClick={reset}>Start again</button>
           </div>
         </div>
