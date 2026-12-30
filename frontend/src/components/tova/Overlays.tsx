@@ -61,8 +61,8 @@ function BasketDrawer() {
   return (
     <>
       <div className="scrim" onClick={close} />
-      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Your basket" ref={ref}>
-        <header><h2>Your basket{p?.itemCount ? ` (${p.itemCount})` : ""}</h2><button className="icon-btn" onClick={close} aria-label="Close basket"><Icon.x /></button></header>
+      <aside className="drawer" role="dialog" aria-modal="true" aria-label="Your Cart" ref={ref}>
+        <header><h2>Your Cart{p?.itemCount ? ` (${p.itemCount})` : ""}</h2><button className="icon-btn" onClick={close} aria-label="Close Cart"><Icon.x /></button></header>
         <div className="body">
           {has ? (
             <>
@@ -104,7 +104,7 @@ function BasketDrawer() {
               )}
             </>
           ) : (
-            <div className="empty"><b>Your basket is empty</b><p>Not sure where to start?</p>
+            <div className="empty"><b>Your Cart is empty</b><p>Not sure where to start?</p>
               {f.quiz.on && <Link className="btn sm" href="/quiz" onClick={close}>Take the quiz</Link>}
               <Link className="btn ghost sm" href="/shop" onClick={close}>Shop all</Link>
             </div>
@@ -168,7 +168,7 @@ function CookieBar() {
   if (consent) return null;
   return (
     <aside className="cookiebar" role="region" aria-label="Cookie choices">
-      <p><b>Cookies on Tova-Ster.</b> We use essential cookies to run the shop and remember your basket. With your OK we&apos;ll also use analytics cookies to see how the shop is used, so we can improve it. <Link className="link" href="/help#privacy">Read more</Link></p>
+      <p><b>Cookies on Tova-Ster.</b> We use essential cookies to run the shop and remember your Cart. With your OK we&apos;ll also use analytics cookies to see how the shop is used, so we can improve it. <Link className="link" href="/help#privacy">Read more</Link></p>
       <div className="cbtns"><button className="btn ghost sm" onClick={() => setConsent("essential")}>Essential only</button><button className="btn sm" onClick={() => setConsent("all")}>Accept all</button></div>
     </aside>
   );
