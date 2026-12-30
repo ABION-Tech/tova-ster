@@ -1085,7 +1085,7 @@ footer.site { margin-top: 112px; }
 .tova-home-refresh .category-image video,
 .tova-home-refresh .category-image svg { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
 .tova-home-refresh .category-tile b { font-size: 13px; font-weight: 600; text-align: center; }
-.tova-home-refresh .category-tile:hover .category-image { box-shadow: 0 0 0 2px #0C59B6; }
+.tova-home-refresh .category-tile:hover .category-image { box-shadow: 0 0 0 2px var(--gold); }
 
 .tova-home-refresh .home-deals { padding-top: 72px; }
 .tova-home-refresh .deals-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 18px; }
