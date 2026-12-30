@@ -8,6 +8,7 @@ import { Icon } from "./Icons";
 import { ProductArt } from "./ProductArt";
 import { FORMATS, NEEDS, WHO, announcementLines, gbp, shopHref } from "../../lib/tova/shop";
 import { memory } from "../../lib/tova/memory";
+import { api } from "../../lib/tova/api";
 
 function Announcement({ messages }: { messages: string[] }) {
   const [i, setI] = useState(0);
@@ -80,6 +81,14 @@ function Search() {
 
 export function Header() {
   const { store, cart, user, setDrawer, setMenu } = useShop();
+  const [destination, setDestination] = useState("…");
+  useEffect(() => {
+    if (cart?.postcode) { setDestination(cart.postcode); return; }
+    if (!user) { setDestination("…"); return; }
+    api<{ addresses: { postal_code: string | null; is_default: boolean }[] }>("/addresses")
+      .then(({ addresses }) => { const a = addresses.find((x) => x.is_default) ?? addresses[0]; setDestination(a?.postal_code || "…"); })
+      .catch(() => setDestination("…"));
+  }, [cart?.postcode, user]);
   if (!store) return null;
   const f = store.features;
   const count = cart?.pricing.itemCount ?? 0;
@@ -94,7 +103,7 @@ export function Header() {
           <img src="/brand/monogram.png" alt="" />
         </Link>
         <div className="header-fulfilment">
-          <Link href="/account?next=/checkout" className="delivery-location" aria-label="Choose your delivery address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>Deliver to {cart?.postcode || "…"}</Link>
+          <Link href="/account?next=/checkout" className="delivery-location" aria-label="Choose your delivery address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg>Deliver to {destination}</Link>
           <Link href="/account/orders" className="track-order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/></svg>Track your order</Link>
         </div>
         <nav className="mainnav" aria-label="Main">
