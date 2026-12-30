@@ -7,7 +7,7 @@ import { adminJson } from "../../../lib/backend";
 interface Ev { id: string; type: string; message: string; created_at: string; user_id: string | null; admin_name: string | null; user_email: string | null }
 
 const TYPES: [string, string][] = [
-  ["", "Everything"], ["order", "Orders"], ["payment", "Payments"], ["dispatch", "Dispatch"], ["basket", "Basket"], ["checkout", "Checkout"],
+  ["", "Everything"], ["order", "Orders"], ["payment", "Payments"], ["dispatch", "Dispatch"], ["Cart", "Cart"], ["checkout", "Checkout"],
   ["signup", "Sign-ups"], ["points", "Points"], ["review", "Reviews"], ["email", "Emails"], ["newsletter", "Newsletter"], ["birthday", "Birthdays"],
   ["subscription", "Subscriptions"], ["search", "Searches"], ["view", "Page views"], ["visit", "Visits"], ["quiz", "Quiz"], ["profile", "Profile"], ["admin", "Team"],
 ];
