@@ -3005,3 +3005,10 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
     flex-wrap:wrap!important;
   }
 }
+
+
+/* Slightly indent only bundle title, description and price text. */
+.tova-home-refresh .bundles.combo-grid>.bundle>div:nth-child(2),
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{
+  padding-left:8px!important;
+}
