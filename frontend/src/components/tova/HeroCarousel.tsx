@@ -97,7 +97,15 @@ export function HeroCarousel() {
             <Link key={s.id} href={p ? `/products/${p.slug}` : s.ctaHref} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF"), textDecoration: "none", color: "inherit" }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${copy.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
-                {s.id === "featured-deals" ? (
+                {s.media?.src && s.media.kind === "image" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src={s.media.src} alt={p ? `Tova-Ster ${p.name}` : copy.title} loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on && k === 0 ? "high" : "auto"} />
+                  </div>
+                ) : s.media?.src && s.media.kind === "video" ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <video src={s.media.src} muted autoPlay loop playsInline preload={on ? "metadata" : "none"} />
+                  </div>
+                ) : s.id === "featured-deals" ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
                     <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Complex Powder" loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on && k === 0 ? "high" : "auto"} />
                   </div>
