@@ -135,7 +135,7 @@ export function ProductPage({ slug }: { slug: string }) {
               <span className="num" aria-live="polite">{qty}</span>
               <button onClick={() => setQty(Math.min(20, qty + 1))} aria-label="More">+</button>
             </div>
-            <button className="btn" disabled={s === "out" || cartBusy} onClick={buy}>{s === "out" ? "Out of stock" : `Add to basket, ${gbp(unit * qty)}`}</button>
+            <button className="btn" disabled={s === "out" || cartBusy} onClick={buy}>{s === "out" ? "Out of stock" : `Add to Cart, ${gbp(unit * qty)}`}</button>
           </div>
           {s === "out" && <BackInStock slug={p.slug} name={p.name} />}
           <div className="assure">
@@ -178,7 +178,7 @@ export function ProductPage({ slug }: { slug: string }) {
       <section className="sec"><div className="sec-head"><h2>{recent.length > 1 ? "You may also like, and recently viewed" : "You may also like"}</h2></div><div className="grid">{also.map((x) => <ProductCard key={x.id} p={x} />)}</div></section>
       <div className="sticky-buy"><div><b>{p.name}</b><div className="num">{gbp(unit)}</div></div>{s === "out"
         ? <button className="btn ghost" onClick={() => document.querySelector<HTMLInputElement>('form[aria-label="Tell me when it\'s back"] input')?.focus()}>Email me when back</button>
-        : <button className="btn" disabled={cartBusy} onClick={buy}>Add to basket</button>}</div>
+        : <button className="btn" disabled={cartBusy} onClick={buy}>Add to Cart</button>}</div>
     </main>
   );
 }
