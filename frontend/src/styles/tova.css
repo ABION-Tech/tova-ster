@@ -2815,3 +2815,12 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   width:19px;height:19px;padding:4px;margin-left:8px;
   border-radius:6px;cursor:pointer;background-color:#f1eee7;
 }
+
+
+/* Popular combinations: equal-height cards and a shared bottom action row. */
+.tova-home-refresh .bundles.combo-grid{align-items:stretch!important}
+.tova-home-refresh .bundles.combo-grid>.bundle{height:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot{margin-top:auto!important;padding-top:14px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;gap:5px!important;min-width:0!important;flex:1 1 auto!important}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{flex:0 0 auto!important;white-space:nowrap!important;margin:0!important}
+@media(max-width:480px){.tova-home-refresh .bundles.combo-grid>.bundle>.foot{gap:6px!important}.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{gap:3px!important}.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{padding-inline:9px!important}}
