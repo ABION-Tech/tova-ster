@@ -3037,3 +3037,10 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
   .tova-home-refresh .bundles.combo-grid>.bundle{padding:14px!important}
   .tova-home-refresh .bundles.combo-grid>.bundle>.pics{max-width:340px!important;align-self:center!important}
 }
+
+
+/* On wide screens, anchor the quiz artwork to the right edge of its column. */
+@media (min-width: 900px){
+  .tova-home-refresh .quiz-visual-single{justify-content:flex-end!important;}
+  .tova-home-refresh .quiz-visual-single img{object-position:right center!important;}
+}
