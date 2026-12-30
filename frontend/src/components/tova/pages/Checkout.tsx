@@ -48,7 +48,7 @@ export function Checkout({ cancelled }: { cancelled: boolean }) {
   const f = store.features;
   const rows = basketRows(cart);
   if (!rows.length) return (
-    <main className="wrap"><div className="empty" style={{ marginTop: 40 }}><b>Your basket is empty</b><Link className="btn sm" href="/shop">Shop the range</Link></div></main>
+    <main className="wrap"><div className="empty" style={{ marginTop: 40 }}><b>Your Cart is empty</b><Link className="btn sm" href="/shop">Shop the range</Link></div></main>
   );
 
   const set = (k: keyof Draft) => (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -90,7 +90,7 @@ export function Checkout({ cancelled }: { cancelled: boolean }) {
   const methods = [f.payments.card && "card", f.payments.applePay && "Apple Pay", f.payments.googlePay && "Google Pay", f.payments.paypal && "PayPal", f.payments.klarna && "Klarna"].filter(Boolean) as string[];
   return (
     <main className="wrap"><h1 className="page-title">Checkout</h1>
-      {cancelled && <div className="notice gold" style={{ marginBottom: 16 }}>Payment wasn&apos;t completed, so you haven&apos;t been charged. Your basket is still here.</div>}
+      {cancelled && <div className="notice gold" style={{ marginBottom: 16 }}>Payment wasn&apos;t completed, so you haven&apos;t been charged. Your Cart is still here.</div>}
       <div className="co">
         <form className={`panel${busy ? " busy" : ""}`} onSubmit={submit} style={{ gap: 18 }}>
           <h2>Your details</h2>
