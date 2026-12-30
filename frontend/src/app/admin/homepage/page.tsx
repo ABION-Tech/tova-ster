@@ -81,7 +81,7 @@ export default function HomepageAdmin() {
       const res = await adminFetch("/admin/media", { method: "POST", body: form });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status})`);
-      put({ ...site, hero: site.hero, needsAutoplay: site.needsAutoplay ?? false, quizMedia: { src: body.media.url, kind: "image" } });
+      put({ ...site, hero: site.hero, needsAutoplay: site?.needsAutoplay ?? false, quizMedia: { src: body.media.url, kind: "image" } });
       setMsg("Still unsure image uploaded. Select Save changes to publish it.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }
     finally { setUploading((v) => ({ ...v, quizMedia: false })); }
