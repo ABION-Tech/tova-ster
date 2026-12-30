@@ -87,25 +87,34 @@ export default function HomepageAdmin() {
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status})`);
       setSite((current) => current ? { ...current, needsAutoplay: current.needsAutoplay ?? false, quizMedia: { src: body.media.url, kind: "image" } } : current); setDirty(true);
-      setMsg("Still unsure image uploaded. Select Save changes to publish it.");
+      setMsg("Still Unsure image uploaded. Save it below to publish.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }
     finally { setUploading((v) => ({ ...v, quizMedia: false })); }
   }
 
-  // Save Still Unsure independently so other homepage edits are not overwritten.
+  // Save only this field, then verify it through a fresh settings read.
   async function saveQuizMedia() {
     if (!site) return;
     setSavingQuizMedia(true); setMsg(null);
     try {
-      const latest = await adminJson<{ settings: { site: Site } }>("/admin/settings");
-      const value = { ...latest.settings.site, quizMedia: site.quizMedia ?? null };
-      await adminJson("/admin/settings/site", { method: "PUT", body: JSON.stringify({ value }) });
-      const confirmed = await adminJson<{ settings: { site: Site } }>("/admin/settings");
-      const savedSrc = confirmed.settings.site.quizMedia?.src ?? null;
+      const response = await adminFetch("/admin/settings/site", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ value: { ...site, quizMedia: site.quizMedia ?? null } }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error ?? `Save failed (${response.status})`);
+      const returned = body?.settings?.site as Site | undefined;
+      if (returned?.quizMedia?.src !== (site.quizMedia?.src ?? null)) {
+        throw new Error("The server did not confirm the selected Still Unsure image. Nothing has been marked as saved.");
+      }
+      const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
+      const savedSrc = fresh.settings.site.quizMedia?.src ?? null;
       const expectedSrc = site.quizMedia?.src ?? null;
-      if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image did not persist. Please try saving again.");
-      setSite((current) => current ? { ...current, quizMedia: confirmed.settings.site.quizMedia ?? null } : current);
-      setMsg("Still Unsure artwork saved and verified. It appears in the quiz section before Popular combinations.");
+      if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image was not retained by the settings store. Please upload it again.");
+      setSite((current) => current ? { ...current, quizMedia: fresh.settings.site.quizMedia ?? null } : current);
+      setDirty(false);
+      setMsg("Still Unsure artwork saved and confirmed in the settings store.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't save Still Unsure artwork."); }
     finally { setSavingQuizMedia(false); }
   }
@@ -162,7 +171,7 @@ export default function HomepageAdmin() {
                 {uploading.quizMedia ? "Uploading…" : "PNG, WebP, JPG or GIF · up to 5 MB"}
               </label>
               {site.quizMedia?.src && <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingQuizMedia || !!uploading.quizMedia} onClick={() => put({ ...site, quizMedia: null })}>Remove selected image</button>}
-              <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingQuizMedia || !!uploading.quizMedia || !dirty} onClick={() => void saveQuizMedia()}>{savingQuizMedia ? "Saving and verifying…" : "Save Still Unsure artwork"}</button>
+              <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingQuizMedia || !!uploading.quizMedia} onClick={() => void saveQuizMedia()}>{savingQuizMedia ? "Saving and verifying…" : "Save Still Unsure artwork"}</button>
             </div>
           </div>
         </section>
