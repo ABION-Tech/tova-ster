@@ -44,9 +44,16 @@ app.addHook("onRoute", (r) => {
 });
 app.decorate("routeList", routeList);
 
+const configuredCorsOrigins = (process.env.CORS_ORIGIN ?? "http://localhost:3000")
+  .split(",").map((o) => o.trim()).filter(Boolean);
+const allowedCorsOrigins = new Set([
+  ...configuredCorsOrigins,
+  "https://tova-ster.co.uk",
+  "https://www.tova-ster.co.uk",
+]);
 await app.register(cors, {
-  // Comma-separated: e.g. "https://tova-ster.com,https://www.tova-ster.com".
-  origin: (process.env.CORS_ORIGIN ?? "http://localhost:3000").split(",").map((o) => o.trim()),
+  // Keep configured admin/preview origins and always allow the canonical production storefront.
+  origin: [...allowedCorsOrigins],
   // Cookies (session + guest cart) cross the Vercel/Railway origin split,
   // so this can't be the default false — and origin above must stay an
   // explicit value, never "*", for credentialed requests to be allowed.
