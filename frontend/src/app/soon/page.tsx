@@ -29,7 +29,7 @@ export default async function Soon({ searchParams }: { searchParams: Promise<{ f
           <p className="soon-kicker">{checkout ? "Orders open soon" : "Launching soon in the UK"}</p>
           <h1>{checkout ? "We\u2019re nearly ready to take orders." : "Everyday vitamins, minerals and gummies, delivered across the UK."}</h1>
           <p className="soon-lede">{checkout
-            ? "Online ordering opens very soon. Leave your email and we\u2019ll tell you the moment it does, with news of launch offers. Your basket is saved for when you come back."
+            ? "Online ordering opens very soon. Leave your email and we\u2019ll tell you the moment it does, with news of launch offers. Your cart is saved for when you come back."
             : "Our shop opens soon. Join the list and we\u2019ll email you the day it opens, with news of launch offers."}</p>
           <SoonSignup />
           {checkout && <p className="soon-back"><a className="btn ghost" href="/shop">Back to the shop</a></p>}
