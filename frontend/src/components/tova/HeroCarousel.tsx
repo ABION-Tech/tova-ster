@@ -90,6 +90,12 @@ export function HeroCarousel() {
             kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids." },
           };
           const copy = approvedCopy[s.id] ?? { kicker: s.kicker, title: s.title, text: s.text };
+          const approvedHeroAsset: Record<string, string> = {
+            "featured-deals": "/images/home/creatine-hero.png",
+            collagen: "/images/home/collagen-hero-cutout.png",
+            iron: "/images/home/iron-hero-cutout.png",
+          };
+          const heroAsset = approvedHeroAsset[s.id];
           const on = k === i;
           const dark = s.tone === "dark";
           const Title = k === 0 ? "h1" : "h2";
@@ -97,7 +103,11 @@ export function HeroCarousel() {
             <Link key={s.id} href={p ? `/products/${p.slug}` : s.ctaHref} className={`hero-slide ${dark ? "dark" : "light"}${on ? " on" : ""}`} style={{ ["--slide-bg" as string]: s.bg || (dark ? "#1768B8" : "#F3F2EF"), textDecoration: "none", color: "inherit" }}
               role="group" aria-roledescription="slide" aria-label={`${k + 1} of ${n}: ${copy.title}`} aria-hidden={!on} {...(!on ? ({ inert: "" } as Record<string, string>) : {})}>
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
-                {s.media?.src && s.media.kind === "image" ? (
+                {heroAsset ? (
+                  <div className="hero-product-cutout hero-product-cutout--transparent">
+                    <img src={heroAsset} alt={p ? `Tova-Ster ${p.name}` : copy.title} loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on && k === 0 ? "high" : "auto"} />
+                  </div>
+                ) : s.media?.src && s.media.kind === "image" ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
                     <img src={s.media.src} alt={p ? `Tova-Ster ${p.name}` : copy.title} loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on && k === 0 ? "high" : "auto"} />
                   </div>
