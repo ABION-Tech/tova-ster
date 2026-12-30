@@ -35,7 +35,7 @@ export function ProductCard({ p }: { p: Product }) {
         <span className="perday num">{gbp(p.price / Math.max(1, p.servings))} a day</span>
       </div>
       {f.subscribe.on && <div className="subprice num">{gbp(subPrice(p, f))} with Subscribe & Save</div>}
-      <button className="btn ghost sm add" disabled={s === "out" || cartBusy} onClick={() => addItem(p)}>{s === "out" ? "Out of stock" : "Add to basket"}</button>
+      <button className="btn ghost sm add" disabled={s === "out" || cartBusy} onClick={() => addItem(p)}>{s === "out" ? "Out of stock" : "Add to Cart"}</button>
     </article>
   );
 }
