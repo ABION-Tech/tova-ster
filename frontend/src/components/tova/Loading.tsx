@@ -10,7 +10,7 @@ export function Loading() {
     <main className="wrap">
       <div className="empty" style={{ marginTop: 40 }} role="status">
         <b>{slow ? "The shop is taking longer than usual" : "Loading the shop…"}</b>
-        {slow && <p>Please check your connection and refresh the page. Your basket is saved.</p>}
+        {slow && <p>Please check your connection and refresh the page. Your Cart is saved.</p>}
       </div>
     </main>
   );
