@@ -117,12 +117,10 @@ export default function HomepageAdmin() {
         body: JSON.stringify({ value: { ...site, quizMedia: site.quizMedia ?? null } }),
       });
       const expectedSrc = site.quizMedia?.src ?? null;
-      const returnedSrc = saved.settings.site.quizMedia?.src ?? null;
       if (!sameMedia(site.quizMedia, saved.settings.site.quizMedia)) {
         throw new Error("The settings API returned a different Still Unsure image than the one selected.");
       }
       const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
-      const savedSrc = fresh.settings.site.quizMedia?.src ?? null;
       if (!sameMedia(site.quizMedia, fresh.settings.site.quizMedia)) throw new Error("The Still Unsure image was not retained by the settings store. Please upload it again.");
       setSite((current) => current ? { ...current, quizMedia: fresh.settings.site.quizMedia ?? null } : current);
       setDirty(false);
