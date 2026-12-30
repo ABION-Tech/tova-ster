@@ -5,7 +5,7 @@ import { adminFetch, adminJson } from "../../../lib/backend";
 
 interface Media { src: string; kind: "image" | "video" }
 interface Slide { id: string; on: boolean; productSlug: string; kicker: string; title: string; text: string; ctaLabel: string; ctaHref: string; media: Media | null; tone: "light" | "dark"; bg: string }
-interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; dealsEndsAt?: string | null; [k: string]: unknown }
+interface Site { hero: { slides: Slide[]; autoplay: boolean; intervalSec: number }; needsAutoplay: boolean; quizMedia?: Media | null; dealsEndsAt?: string | null; [k: string]: unknown }
 interface Product { slug: string; name: string }
 
 const box: React.CSSProperties = { border: "1px solid #E2DFD9", borderRadius: 12, padding: 18, display: "grid", gap: 10, background: "#fff" };
@@ -71,6 +71,22 @@ export default function HomepageAdmin() {
     finally { setUploading((v) => ({ ...v, [key]: false })); }
   }
 
+  async function uploadPageMedia(file: File) {
+    if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) { setMsg("Please choose a JPG, PNG, WebP or GIF image."); return; }
+    if (file.size > 5 * 1024 * 1024) { setMsg("That image is over 5 MB."); return; }
+    setUploading((v) => ({ ...v, quizMedia: true })); setMsg(null);
+    try {
+      const form = new FormData(); form.append("file", file);
+      const res = await adminFetch("/admin/media", { method: "POST", body: form });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error ?? `Upload failed (${res.status})`);
+      put({ ...site, quizMedia: { src: body.media.url, kind: "image" } });
+      setMsg("Still unsure image uploaded. Select Save changes to publish it.");
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }
+    finally { setUploading((v) => ({ ...v, quizMedia: false })); }
+  }
+
   async function save() {
     setBusy(true); setMsg(null);
     try {
@@ -97,6 +113,27 @@ export default function HomepageAdmin() {
         <label style={lab}>Deals end date and time
           <input style={inp} type="datetime-local" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt!); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,16); })() : ""} onChange={(e) => put({ ...site, dealsEndsAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
         </label>
+      </section>
+
+      <section style={box}>
+        <b>Homepage media library</b>
+        <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>Manage artwork used across the homepage. Hero images remain in the Hero carousel below.</p>
+        <details open>
+          <summary style={{ cursor: "pointer", fontWeight: 600 }}>Still unsure section</summary>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(160px, 240px) 1fr", gap: 16, alignItems: "center", marginTop: 12 }}>
+            <div style={{ background: "#F4F3F0", borderRadius: 10, minHeight: 130, display: "grid", placeItems: "center", padding: 8 }}>
+              {site.quizMedia?.src ? <img src={site.quizMedia.src} alt="Still unsure section artwork preview" style={{ width: "100%", maxHeight: 180, objectFit: "contain" }} /> : <span>No image selected</span>}
+            </div>
+            <label style={lab}>Replace Still unsure image
+              <input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading.quizMedia} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadPageMedia(file); e.currentTarget.value = ""; }} />
+              {uploading.quizMedia ? "Uploading…" : "PNG, WebP, JPG or GIF · up to 5 MB"}
+            </label>
+          </div>
+        </details>
+        <details>
+          <summary style={{ cursor: "pointer", fontWeight: 600 }}>Other homepage media</summary>
+          <p style={{ fontSize: 13, color: "#6E685E" }}>Category illustrations, Deals heading, rewards artwork and Instagram media will be organised here as separate editable groups.</p>
+        </details>
       </section>
 
       <section style={box}>
