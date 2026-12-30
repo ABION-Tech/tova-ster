@@ -2755,3 +2755,63 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
     padding-right:clamp(48px,10vw,64px)!important;
   }
 }
+
+
+/* Hero descriptions: keep short supporting copy on one line on desktop.
+   Allow wrapping naturally on narrower screens to avoid clipping. */
+.tova-home-refresh .hero-slide .hero-copy p{
+  max-width:none!important;
+  width:max-content!important;
+  max-width:calc(100% - 1px)!important;
+  white-space:nowrap!important;
+  text-wrap:nowrap!important;
+}
+@media(max-width:760px){
+  .tova-home-refresh .hero-slide .hero-copy p{
+    width:auto!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    text-wrap:pretty!important;
+  }
+}
+
+/* Polished date/time controls in Homepage admin: soft neutral surface,
+   generous sizing, custom calendar/clock affordances and clear focus state. */
+.admin input[type="date"],
+.admin input[type="time"],
+.admin input[type="datetime-local"]{
+  min-height:46px!important;
+  padding:0 14px!important;
+  border:1px solid #dedbd4!important;
+  border-radius:12px!important;
+  background:linear-gradient(180deg,#fff 0%,#faf9f6 100%)!important;
+  color:#262522!important;
+  font:500 14px/1.2 inherit!important;
+  box-shadow:0 2px 7px rgba(35,31,24,.035),inset 0 1px 0 #fff!important;
+  color-scheme:light;
+  cursor:pointer!important;
+  transition:border-color .18s ease,box-shadow .18s ease,background .18s ease!important;
+}
+.admin input[type="date"]:hover,
+.admin input[type="time"]:hover,
+.admin input[type="datetime-local"]:hover{
+  border-color:#b9a36d!important;
+  background:#fff!important;
+}
+.admin input[type="date"]:focus-visible,
+.admin input[type="time"]:focus-visible,
+.admin input[type="datetime-local"]:focus-visible{
+  outline:none!important;
+  border-color:#a8873e!important;
+  box-shadow:0 0 0 3px rgba(190,157,83,.16)!important;
+}
+.admin input[type="date"]::-webkit-calendar-picker-indicator,
+.admin input[type="datetime-local"]::-webkit-calendar-picker-indicator{
+  width:19px;height:19px;padding:4px;margin-left:8px;
+  border-radius:6px;cursor:pointer;
+  background-color:#f1eee7;
+}
+.admin input[type="time"]::-webkit-calendar-picker-indicator{
+  width:19px;height:19px;padding:4px;margin-left:8px;
+  border-radius:6px;cursor:pointer;background-color:#f1eee7;
+}
