@@ -152,6 +152,55 @@ function SignIn({ next }: { next: string | null }) {
   );
 }
 
+interface SavedAddress { id: string; label: string | null; full_name: string; phone: string; line1: string; line2: string | null; city: string; postal_code: string | null; is_default: boolean }
+function AddressBook() {
+  const { say } = useShop();
+  const [addresses, setAddresses] = useState<SavedAddress[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const blank = { label: "Home", fullName: "", phone: "", line1: "", line2: "", city: "", postalCode: "", isDefault: true };
+  const [form, setForm] = useState(blank);
+  const load = useCallback(async () => {
+    try { const r = await api<{ addresses: SavedAddress[] }>("/addresses"); setAddresses(r.addresses); }
+    catch (e) { say(e instanceof Error ? e.message : "Couldn't load saved addresses."); }
+    finally { setLoaded(true); }
+  }, [say]);
+  useEffect(() => { void load(); }, [load]);
+  function start(a?: SavedAddress) {
+    setEditing(a?.id ?? "new");
+    setForm(a ? { label: a.label ?? "", fullName: a.full_name, phone: a.phone, line1: a.line1, line2: a.line2 ?? "", city: a.city, postalCode: a.postal_code ?? "", isDefault: a.is_default } : { ...blank, isDefault: addresses.length === 0 });
+  }
+  async function save(e: FormEvent) {
+    e.preventDefault(); setBusy(true);
+    try {
+      const body = { ...form, country: "GB" };
+      if (editing === "new") await api("/addresses", { method: "POST", json: body });
+      else if (editing) await api(`/addresses/${editing}`, { method: "PATCH", json: body });
+      await load(); setEditing(null); say("Delivery address saved.");
+    } catch (e) { say(e instanceof Error ? e.message : "Couldn't save this address."); }
+    finally { setBusy(false); }
+  }
+  async function remove(id: string) {
+    if (!confirm("Delete this saved address?")) return;
+    try { await api(`/addresses/${id}`, { method: "DELETE" }); await load(); say("Address deleted."); }
+    catch (e) { say(e instanceof Error ? e.message : "Couldn't delete this address."); }
+  }
+  return <section className="panel"><div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}><h2>Delivery addresses</h2><button className="btn sm" onClick={() => start()}>Add address</button></div>
+    {!loaded ? <p>Loading addresses…</p> : addresses.length ? <div style={{ display: "grid", gap: 12 }}>{addresses.map((a) => <div key={a.id} style={{ border: "1px solid var(--line)", borderRadius: 12, padding: 14 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}><b>{a.label || "Delivery address"} {a.is_default ? "· Default" : ""}</b><div style={{ display: "flex", gap: 8 }}><button className="link" onClick={() => start(a)}>Edit</button><button className="link" onClick={() => remove(a.id)}>Delete</button></div></div>
+      <p style={{ margin: "6px 0 0", fontSize: 14 }}>{a.full_name}<br />{[a.line1, a.line2, a.city, a.postal_code].filter(Boolean).join(", ")}<br />{a.phone}</p>
+      {!a.is_default && <button className="btn ghost sm" style={{ marginTop: 10 }} onClick={async () => { try { await api(`/addresses/${a.id}`, { method: "PATCH", json: { isDefault: true } }); await load(); say("Default delivery address updated."); } catch (e) { say(e instanceof Error ? e.message : "Couldn't update the default address."); } }}>Set as default</button>}
+    </div>)}</div> : <p>No saved addresses yet. Add one to make checkout quicker.</p>}
+    {editing && <form onSubmit={save} className="panel" style={{ marginTop: 14, display: "grid", gap: 10 }}>
+      <h3>{editing === "new" ? "New delivery address" : "Edit delivery address"}</h3>
+      {([["label","Label"],["fullName","Full name"],["phone","Phone"],["line1","Address"],["line2","Flat / building"],["city","Town or city"],["postalCode","Postcode"]] as const).map(([k, label]) => <label key={k} className="field"><span>{label}{k === "line2" ? " (optional)" : ""}</span><input required={k !== "line2"} value={form[k]} onChange={(e) => setForm((v) => ({ ...v, [k]: e.target.value }))} autoComplete={k === "line1" ? "address-line1" : k === "postalCode" ? "postal-code" : undefined} /></label>)}
+      <label className="consent"><input type="checkbox" checked={form.isDefault} onChange={(e) => setForm((v) => ({ ...v, isDefault: e.target.checked }))} /> Make this my default delivery address</label>
+      <div style={{ display: "flex", gap: 8 }}><button className="btn sm" disabled={busy}>{busy ? "Saving…" : "Save address"}</button><button type="button" className="btn ghost sm" onClick={() => setEditing(null)}>Cancel</button></div>
+    </form>}
+  </section>;
+}
+
 export function Account({ next }: { next: string | null }) {
   const { store, user, userReady, cart, signOut, refreshCart, say } = useShop();
   const [subs, setSubs] = useState<Sub[] | null>(null);
@@ -257,6 +306,7 @@ export function Account({ next }: { next: string | null }) {
             })}</tbody></table></div>
         ) : <p style={{ color: "var(--ink-2)" }}>Orders you place appear here. <Link href="/shop">Start shopping</Link></p>}
       </div>
+      <AddressBook />
       <div className="panel"><h2>Details</h2>
         <p>{user.firstName} {user.lastName}<br />{user.email}</p>
         {store.features.birthday?.on && <BirthdayPanel />}
