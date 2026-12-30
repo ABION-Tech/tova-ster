@@ -20,6 +20,12 @@ const bad = (msg: string): never => { throw new Invalid(msg); };
 
 function check(def: unknown, val: unknown, path: string): unknown {
   if (val === undefined) return def;
+  if (path === "site.quizMedia" && val === null) return null;
+  if (path === "site.dealsEndsAt") {
+    if (val === null) return null;
+    if (typeof val !== "string" || !Number.isFinite(Date.parse(val))) return bad("site.dealsEndsAt must be a valid date and time.");
+    return new Date(val).toISOString();
+  }
   if (def === null) return val; // optional media slots etc.
   if (Array.isArray(def)) {
     if (!Array.isArray(val)) return bad(`${path} must be a list.`);
