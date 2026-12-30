@@ -23,9 +23,9 @@ function DealCountdown({ endsAt }: { endsAt?: string }) {
   const end = endsAt ? new Date(endsAt).getTime() : NaN;
   if (!Number.isFinite(end) || end <= now) return <div className="deal-countdown-wrap"><span className="deal-countdown-label">Deals end in</span><span className="deal-countdown num">—</span></div>;
   const total = Math.floor((end - now) / 1000);
-  const days = Math.floor(total / 86400), hours = Math.floor((total % 86400) / 3600);
+  const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60), seconds = total % 60;
-  return <div className="deal-countdown-wrap"><span className="deal-countdown-label">Deals end in</span><span className="deal-countdown num">{days}d : {String(hours).padStart(2,"0")}h : {String(minutes).padStart(2,"0")}m : {String(seconds).padStart(2,"0")}s</span></div>;
+  return <div className="deal-countdown-wrap"><span className="deal-countdown-label">Deals end in</span><span className="deal-countdown num" aria-label={`${hours} hours, ${minutes} minutes, ${seconds} seconds`}>{String(hours).padStart(2,"0")} : {String(minutes).padStart(2,"0")} : {String(seconds).padStart(2,"0")}</span><span className="deal-countdown-units" aria-hidden="true">HH&nbsp;&nbsp;&nbsp; MM&nbsp;&nbsp;&nbsp; SS</span></div>;
 }
 
 function DealCard({ p }: { p: Product }) {
