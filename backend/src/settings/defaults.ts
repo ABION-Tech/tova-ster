@@ -106,6 +106,7 @@ export const DEFAULT_SITE = {
   },
   needs: {} as Record<string, Media>,
   needsAutoplay: true,
+  quizMedia: img("/images/home/quiz-background.webp") as Media | null,
   // Optional end time for the homepage flash-sale countdown; null means no deadline is configured.
   dealsEndsAt: null as string | null,
   banner: { on: true, title: "Made for your whole self", text: "From the morning vitamin D to your daily gummies, every Tova-Ster formula is made to fit an ordinary day.", media: img("/brand/creatine.jpg") as Media | null },
