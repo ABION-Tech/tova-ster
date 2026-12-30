@@ -8,7 +8,8 @@ interface Bundle { id: string; name: string; blurb: string | null; product_ids: 
 interface Code { code: string; pct: number; active: boolean; uses: number; max_uses: number | null; note: string | null; expires_at: string | null; first_order_only: boolean }
 interface Product { id: string; name: string; status: string }
 
-const blankBundle = { name: "", blurb: "", productIds: [] as string[], discountPct: 15 };\nconst emptyEdit = { name: "", blurb: "", productIds: [] as string[], discountPct: 15, sortOrder: 0 };
+const blankBundle = { name: "", blurb: "", productIds: [] as string[], discountPct: 15 };
+const emptyEdit = { name: "", blurb: "", productIds: [] as string[], discountPct: 15, sortOrder: 0 };
 const blankCode = { code: "", pct: 10, note: "", maxUses: "", expiresAt: "", firstOrderOnly: false };
 
 export default function OffersAdmin() {
