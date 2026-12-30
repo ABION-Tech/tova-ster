@@ -39,6 +39,7 @@ export default function HomepageAdmin() {
   const [dirty, setDirty] = useState(false);
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
   const [savingQuizMedia, setSavingQuizMedia] = useState(false);
+  const [savingDealsTimer, setSavingDealsTimer] = useState(false);
 
   useEffect(() => {
     adminJson<{ settings: { site: Site } }>("/admin/settings").then((d) => setSite({ ...d.settings.site, hero: { ...d.settings.site.hero, slides: d.settings.site.hero.slides.map(liveSlide) } })).catch((e) => setMsg(e.message));
@@ -117,6 +118,22 @@ export default function HomepageAdmin() {
     finally { setSavingQuizMedia(false); }
   }
 
+  async function saveDealsTimer() {
+    if (!site) return;
+    setSavingDealsTimer(true); setMsg(null);
+    try {
+      const expected = site.dealsEndsAt ?? null;
+      const latest = await adminJson<{ settings: { site: Site } }>("/admin/settings");
+      const value = { ...latest.settings.site, dealsEndsAt: expected };
+      const saved = await adminJson<{ settings: { site: Site } }>("/admin/settings/site", { method: "PUT", body: JSON.stringify({ value }) });
+      if ((saved.settings.site.dealsEndsAt ?? null) !== expected) throw new Error("The settings API returned a different Deals deadline.");
+      const fresh = await adminJson<{ settings: { site: Site } }>("/admin/settings");
+      if ((fresh.settings.site.dealsEndsAt ?? null) !== expected) throw new Error("The Deals deadline was not retained. Please try saving again.");
+      setSite((current) => current ? { ...current, dealsEndsAt: expected } : current);
+      setMsg(expected ? "Today’s Deals deadline saved and confirmed." : "Today’s Deals countdown removed.");
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Could not save Today’s Deals deadline."); }
+    finally { setSavingDealsTimer(false); }
+  }
   async function save() {
     setBusy(true); setMsg(null);
     try {
@@ -149,6 +166,7 @@ export default function HomepageAdmin() {
           </label>
         </div>
         <p style={{ margin: 0, fontSize: 12, color: "#6E685E" }}>Choose the date from the calendar and the exact time from the clock. Times are saved in your local time zone.</p>
+        <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingDealsTimer} onClick={() => void saveDealsTimer()}>{savingDealsTimer ? "Saving deadline…" : "Save Today’s Deals timer"}</button>
       </section>
 
       <section style={box}>
