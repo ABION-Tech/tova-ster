@@ -2832,3 +2832,100 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
 /* The hero advances on its own timer; keyboard focus must not leave it frozen. */
 .hero-car:not(.run) .hero-bar.on i,.hero-car.paused .hero-bar.on i{animation-play-state:paused!important}
 .hero-car:has(:focus-visible) .hero-bar.on i{animation-play-state:running!important}
+
+
+/* Popular combinations — consistent card geometry and one shared action baseline. */
+.tova-home-refresh .bundles.combo-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:20px!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  height:100%!important;
+  min-height:390px!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  padding:16px!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.pics{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:8px!important;
+  width:100%!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.pics>div{
+  width:100%!important;
+  aspect-ratio:1/1!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.pics img,
+.tova-home-refresh .bundles.combo-grid>.bundle>.pics svg{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:nowrap!important;
+  gap:10px!important;
+  width:100%!important;
+  min-width:0!important;
+  margin-top:auto!important;
+  padding-top:16px!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{
+  display:flex!important;
+  align-items:baseline!important;
+  flex:1 1 auto!important;
+  min-width:0!important;
+  gap:5px!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:94px!important;
+  min-height:36px!important;
+  margin:0!important;
+  padding:0 12px!important;
+  white-space:nowrap!important;
+  line-height:1!important;
+}
+@media(max-width:760px){
+  .tova-home-refresh .bundles.combo-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+  }
+  .tova-home-refresh .bundles.combo-grid>.bundle{
+    min-height:350px!important;
+    padding:12px!important;
+  }
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot{
+    gap:6px!important;
+  }
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{
+    flex-wrap:wrap!important;
+    gap:3px!important;
+  }
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{
+    min-width:82px!important;
+    padding-inline:8px!important;
+    font-size:11px!important;
+  }
+}
+@media(max-width:420px){
+  .tova-home-refresh .bundles.combo-grid>.bundle{min-height:330px!important;padding:9px!important}
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot{align-items:center!important;gap:4px!important}
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{font-size:11px!important}
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{min-width:76px!important;padding-inline:6px!important;font-size:10px!important}
+}
