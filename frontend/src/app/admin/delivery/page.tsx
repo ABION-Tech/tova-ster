@@ -65,7 +65,7 @@ export default function DeliveryAdmin() {
       {freeOn && (
         <div className={`notice ${freeOn.on ? "warn" : "gold"}`}>
           <span>{freeOn.on
-            ? <>Free delivery is <b>on</b> for baskets over £{freeOn.threshold}. You pay the postage on those orders.&nbsp;<Link href="/admin/growth">Change it in Growth tools</Link></>
+            ? <>Free delivery is <b>on</b> for Carts over £{freeOn.threshold}. You pay the postage on those orders.&nbsp;<Link href="/admin/growth">Change it in Growth tools</Link></>
             : <>Free delivery is <b>off</b>. Every order pays the price below. You can switch it on in <Link href="/admin/growth">Growth tools</Link> if you ever want to.</>}</span>
         </div>
       )}
