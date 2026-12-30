@@ -33,7 +33,7 @@ export default function BasketsAdmin() {
     try {
       const s = await adminJson<{ settings: { emails: Record<string, unknown> } }>("/admin/settings");
       await adminJson("/admin/settings/emails", { method: "PUT", body: JSON.stringify({ value: { ...s.settings.emails, basketAfterHours: hours } }) });
-      setMsg(`Saved. Baskets now count as abandoned after ${hours} hours.`);
+      setMsg(`Saved. Carts now count as abandoned after ${hours} hours.`);
       load();
     } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't save."); }
   }
@@ -41,7 +41,7 @@ export default function BasketsAdmin() {
   if (!rep) return <p>{msg ?? "Loading…"}</p>;
   return (
     <div style={{ display: "grid", gap: 20, maxWidth: 1100 }}>
-      <h1 style={{ margin: 0 }}>Abandoned baskets</h1>
+      <h1 style={{ margin: 0 }}>Abandoned carts</h1>
       {msg && <div style={{ padding: 12, borderRadius: 8, background: "#F4EAD3" }} role="status">{msg}</div>}
 
       <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
