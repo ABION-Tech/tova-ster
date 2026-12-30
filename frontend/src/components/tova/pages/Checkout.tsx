@@ -39,7 +39,7 @@ export function Checkout({ cancelled }: { cancelled: boolean }) {
     api<{ addresses: { full_name: string; phone: string; line1: string; line2: string | null; city: string; postal_code: string; is_default: boolean }[] }>("/addresses")
       .then(({ addresses }) => {
         const a = addresses.find((x) => x.is_default) ?? addresses[0];
-        if (a) setD((x) => (x.line1 ? x : { ...x, line1: a.line1, line2: a.line2 ?? "", city: a.city, postcode: a.postal_code, phone: x.phone || a.phone }));
+        if (a) setD((x) => ({ ...x, first: a.full_name.split(" ")[0] || x.first, last: a.full_name.split(" ").slice(1).join(" ") || x.last, line1: a.line1, line2: a.line2 ?? "", city: a.city, postcode: a.postal_code, phone: a.phone || x.phone }));
       }).catch(() => {});
   }, [user]);
   useEffect(() => { if (cart?.postcode && !d.postcode) setD((x) => ({ ...x, postcode: cart.postcode! })); }, [cart?.postcode]); // eslint-disable-line react-hooks/exhaustive-deps
