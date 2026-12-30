@@ -20,12 +20,16 @@ const LIVE_HERO: Record<string, { kicker: string; title: string; text: string; i
   iron: { kicker: "For wellness", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity.", image: "/images/home/iron-hero-cutout.png" },
   kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids.", image: "/brand/kids-multivitamin.jpg" },
 };
-const liveSlide = (s: Slide) => ({
-  ...s,
-  ...(LIVE_HERO[s.id] ?? {}),
-  // These are the exact assets rendered by the live carousel, not an old saved catalogue/banner image.
-  media: LIVE_HERO[s.id] ? { src: LIVE_HERO[s.id].image, kind: "image" as const } : s.media,
-});
+const liveSlide = (s: Slide) => {
+  const fallback = LIVE_HERO[s.id];
+  return {
+    ...(fallback ?? {}),
+    ...s,
+    // Admin-selected media must win. Use the built-in campaign artwork only
+    // when no custom image has been saved for this slide.
+    media: s.media ?? (fallback ? { src: fallback.image, kind: "image" as const } : null),
+  };
+};
 
 export default function HomepageAdmin() {
   const [site, setSite] = useState<Site | null>(null);
@@ -110,9 +114,15 @@ export default function HomepageAdmin() {
       <section style={box}>
         <b>Today&apos;s Deals countdown</b>
         <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>The storefront displays the remaining time as HH : MM : SS (hours, minutes and seconds). Set a campaign deadline below; after it passes, the timer stops. Leave blank for no countdown.</p>
-        <label style={lab}>Deals end date and time
-          <input style={inp} type="datetime-local" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt!); const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000); return local.toISOString().slice(0,16); })() : ""} onChange={(e) => put({ ...site, dealsEndsAt: e.target.value ? new Date(e.target.value).toISOString() : null })} />
-        </label>
+        <div style={row}>
+          <label style={lab}>Campaign end date
+            <input style={inp} type="date" value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt); return Number.isNaN(d.getTime()) ? "" : [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); })() : ""} onChange={(e) => { const date = e.target.value; const current = site.dealsEndsAt ? new Date(site.dealsEndsAt) : new Date(); const hh = String(current.getHours()).padStart(2,"0"); const mm = String(current.getMinutes()).padStart(2,"0"); put({ ...site, dealsEndsAt: date ? new Date(`${date}T${hh}:${mm}:00`).toISOString() : null }); }} />
+          </label>
+          <label style={lab}>Campaign end time
+            <input style={inp} type="time" step={60} value={site.dealsEndsAt ? (() => { const d = new Date(site.dealsEndsAt); return Number.isNaN(d.getTime()) ? "" : `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; })() : "23:59"} onChange={(e) => { const time = e.target.value; if (!time) return; const current = site.dealsEndsAt ? new Date(site.dealsEndsAt) : new Date(); const date = `${current.getFullYear()}-${String(current.getMonth()+1).padStart(2,"0")}-${String(current.getDate()).padStart(2,"0")}`; put({ ...site, dealsEndsAt: new Date(`${date}T${time}:00`).toISOString() }); }} />
+          </label>
+        </div>
+        <p style={{ margin: 0, fontSize: 12, color: "#6E685E" }}>Choose the date from the calendar and the exact time from the clock. Times are saved in your local time zone.</p>
       </section>
 
       <section style={box}>
