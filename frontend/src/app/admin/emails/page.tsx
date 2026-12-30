@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { adminJson } from "../../../lib/backend";
 
 type Emails = Record<string, unknown> & {
-  welcome: boolean; dispatched: boolean; delivered: boolean; basket: boolean; basketSteps: number[]; basketCodeOn: boolean; basketCode: number;
+  welcome: boolean; dispatched: boolean; delivered: boolean; Cart: boolean; CartSteps: number[]; CartCodeOn: boolean; CartCode: number;
   subReminder: boolean; points: boolean; review: boolean; backInStock: boolean; winback: boolean; winbackDays: number;
-  basketAfterHours: number; adminNewOrder: boolean; adminLowStock: boolean;
+  CartAfterHours: number; adminNewOrder: boolean; adminLowStock: boolean;
 };
 
 // "live" = sends today when the event happens; "soon" = the timed sender is still being built (tracker T-073).
@@ -16,7 +16,7 @@ const ROWS: { key: keyof Emails; title: string; text: string; when: "live" | "so
   { key: "adminNewOrder", title: "Team: new order", text: "Emails the team when an order is paid.", when: "live" },
   { key: "adminLowStock", title: "Team: low stock", text: "Emails the team when a sale takes a product down to its alert level.", when: "live" },
   { key: "welcome", title: "Welcome", text: "Straight after someone creates an account, with their sign-up points and the vitamin finder.", when: "live" },
-  { key: "basket", title: "Cart reminders", text: "To shoppers who agreed to emails and left items in their Cart. Stops once they buy. The code goes in the last reminder and is one-use, for 7 days.", when: "live" },
+  { key: "Cart", title: "Cart reminders", text: "To shoppers who agreed to emails and left items in their Cart. Stops once they buy. The code goes in the last reminder and is one-use, for 7 days.", when: "live" },
   { key: "subReminder", title: "Subscription reminder", text: "A few days before each subscription charge and delivery (the days are set under Dispatch), with a link to skip or change it.", when: "live" },
   { key: "points", title: "Points update", text: "At most once a month, to customers who agreed to emails and have enough points to spend.", when: "live" },
   { key: "review", title: "Review request", text: "Three days after delivery, for products the customer hasn't reviewed yet.", when: "live" },
@@ -59,14 +59,14 @@ export default function EmailsAdmin() {
               <div className="grow">
                 <h3>{r.title} {r.when === "soon" && <span className="pill paused" style={{ marginLeft: 6 }}>Coming soon</span>}</h3>
                 <p>{r.text}</p>
-                {r.key === "basket" && e.basket && (
+                {r.key === "Cart" && e.Cart && (
                   <div style={{ display: "grid", gap: 8, marginTop: 10, fontSize: 14 }}>
                     <label>Send after (days, comma separated)
-                      <input className="ain wide" value={e.basketSteps.join(", ")} onChange={(x) => set({ basketSteps: x.target.value.split(",").map((n) => Math.round(Number(n.trim()))).filter((n) => n > 0 && n <= 30).slice(0, 3) })} />
+                      <input className="ain wide" value={e.CartSteps.join(", ")} onChange={(x) => set({ CartSteps: x.target.value.split(",").map((n) => Math.round(Number(n.trim()))).filter((n) => n > 0 && n <= 30).slice(0, 3) })} />
                     </label>
                     <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                      <input type="checkbox" checked={e.basketCodeOn} onChange={(x) => set({ basketCodeOn: x.target.checked })} /> Include a code for
-                      <input className="ain" type="number" min={1} max={50} value={e.basketCode} onChange={(x) => set({ basketCode: Number(x.target.value) })} />% off
+                      <input type="checkbox" checked={e.CartCodeOn} onChange={(x) => set({ CartCodeOn: x.target.checked })} /> Include a code for
+                      <input className="ain" type="number" min={1} max={50} value={e.CartCode} onChange={(x) => set({ CartCode: Number(x.target.value) })} />% off
                     </label>
                   </div>
                 )}
