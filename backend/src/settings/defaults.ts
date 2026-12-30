@@ -102,7 +102,7 @@ export const DEFAULT_SITE = {
   hero: {
     slides: DEFAULT_HERO_SLIDES,
     autoplay: true,
-    intervalSec: 3.9,
+    intervalSec: 2.5,
   },
   needs: {} as Record<string, Media>,
   needsAutoplay: true,
