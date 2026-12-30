@@ -107,7 +107,7 @@ export default function HomepageAdmin() {
           <div className="slidegrid">
             <div style={{ borderRadius: 10, overflow: "hidden", background: s.bg, aspectRatio: "16 / 9", display: "grid", placeItems: "center", fontSize: 12, color: "#6E685E" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {s.media?.src ? (s.media.kind === "video" ? <video src={s.media.src} muted style={{ width: "100%", height: "100%", objectFit: "contain", background: "transparent" }} /> : <img src={s.media.src} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />) : "No picture"}
+              {s.media?.src ? (s.media.kind === "video" ? <video src={s.media.src} muted style={{ width: "100%", height: "100%", objectFit: "contain", background: "transparent" }} /> : <img src={s.media.src} alt="" style={{ width: "100%", height: "100%", objectFit: "contain", background: "transparent" }} />) : "No picture"}
             </div>
             <div style={{ display: "grid", gap: 10 }}>
               <div style={row}>
@@ -116,15 +116,15 @@ export default function HomepageAdmin() {
                 </select></label>
                 <label style={lab}>Small line above the title<input style={inp} value={s.kicker} maxLength={35} onChange={(e) => edit(i, { kicker: e.target.value })} /></label>
               </div>
-              <label style={lab}>Title<input style={inp} value={s.title} maxLength={35} onChange={(e) => edit(i, { title: e.target.value })} /></label>
-              <label style={lab}>Write-up<textarea style={{ ...inp, minHeight: 70 }} value={s.text} maxLength={20} onChange={(e) => edit(i, { text: e.target.value })} /></label>
+              <label style={lab}>Title<input style={inp} value={s.title} maxLength={60} onChange={(e) => edit(i, { title: e.target.value })} /></label>
+              <label style={lab}>Write-up<textarea style={{ ...inp, minHeight: 70 }} value={s.text} maxLength={160} onChange={(e) => edit(i, { text: e.target.value })} /></label>
             </div>
           </div>
           <div style={row}>
             <label style={lab}>Button text<input style={inp} value={s.ctaLabel} maxLength={18} onChange={(e) => edit(i, { ctaLabel: e.target.value })} /></label>
             <label style={lab}>Button goes to<input style={inp} value={s.ctaHref} onChange={(e) => edit(i, { ctaHref: e.target.value })} /></label>
-            <label style={lab}>Upload banner image<input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading[s.id]} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadHeroImage(i, f); e.currentTarget.value = ""; }} />{uploading[s.id] ? "Uploading…" : "JPG, PNG, WebP or GIF · up to 5 MB"}</label>
-            <label style={lab}>Or use an existing image/video URL<input style={inp} value={s.media?.src ?? ""} placeholder="https://… or /brand/…" onChange={(e) => { const v = e.target.value.trim(); edit(i, { media: v ? { src: v, kind: /\\.(mp4|webm|mov)(\\?|$)/i.test(v) ? "video" : "image" } : null }); }} /></label>
+            <label style={lab}>Upload hero product cutout<input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading[s.id]} onChange={(e) => { const f = e.target.files?.[0]; if (f) void uploadHeroImage(i, f); e.currentTarget.value = ""; }} />{uploading[s.id] ? "Uploading…" : "Transparent PNG/WebP recommended · JPG also supported · up to 5 MB"}</label>
+            <label style={lab}>Or use an existing cutout image/video URL<input style={inp} value={s.media?.src ?? ""} placeholder="https://… or /brand/…" onChange={(e) => { const v = e.target.value.trim(); edit(i, { media: v ? { src: v, kind: /\\.(mp4|webm|mov)(\\?|$)/i.test(v) ? "video" : "image" } : null }); }} /></label>
             <label style={lab}>Picture is<select style={inp} value={s.tone} onChange={(e) => edit(i, { tone: e.target.value as "light" | "dark" })}><option value="light">Light (dark words)</option><option value="dark">Dark (white words)</option></select></label>
             <label style={lab}>Colour behind words on phones<input style={{ ...inp, padding: 2, height: 38 }} type="color" value={s.bg} onChange={(e) => edit(i, { bg: e.target.value.toUpperCase() })} /></label>
           </div>
