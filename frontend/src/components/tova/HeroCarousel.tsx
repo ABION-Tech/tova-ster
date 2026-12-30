@@ -92,23 +92,23 @@ export function HeroCarousel() {
               <div className="hero-media" aria-label={p ? `Featured product: ${p.name}` : "Featured campaign image"}>
                 {s.id === "featured-deals" ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
-                    <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Complex Powder" />
+                    <img src="/images/home/creatine-hero.png" alt="Tova-Ster Creatine Monohydrate Complex Powder" loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on && k === 0 ? "high" : "auto"} />
                   </div>
                 ) : s.id === "collagen" ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
-                    <img src="/images/home/collagen-hero-cutout.png" alt="Tova-Ster 8 IN 1 Collagen Complex Gummies" />
+                    <img src="/images/home/collagen-hero-cutout.png" alt="Tova-Ster 8 IN 1 Collagen Complex Gummies" loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on ? "high" : "auto"} />
                   </div>
                 ) : s.id === "iron" ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
-                    <img src="/images/home/iron-hero-cutout.png" alt="Tova-Ster Iron and Vitamin C Gummies" />
+                    <img src="/images/home/iron-hero-cutout.png" alt="Tova-Ster Iron and Vitamin C Gummies" loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on ? "high" : "auto"} />
                   </div>
                 ) : s.id === "kids" ? (
                   <div className="hero-product-cutout hero-product-cutout--catalogue">
-                    <img src={p?.images[0]?.url || "/brand/kids-multivitamin.jpg"} alt="Tova-Ster Kids Multivitamin & Mineral" />
+                    <img src={p?.images[0]?.url || "/brand/kids-multivitamin.jpg"} alt="Tova-Ster Kids Multivitamin & Mineral" loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on ? "high" : "auto"} />
                   </div>
                 ) : p ? (
                   <div className="hero-product-cutout hero-product-cutout--transparent">
-                    <img src={p.images[0]?.url || "/images/home/creatine-hero.png"} alt={p.name} />
+                    <img src={p.images[0]?.url || "/images/home/creatine-hero.png"} alt={p.name} loading={on ? "eager" : "lazy"} decoding="async" fetchPriority={on ? "high" : "auto"} />
                   </div>
                 ) : null}
               </div>
