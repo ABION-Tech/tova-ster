@@ -20,7 +20,7 @@ const NAV: { group: string; links: { href: string; label: string; area: string }
     { href: "/admin", label: "Dashboard", area: "dashboard" },
     { href: "/admin/orders", label: "Orders", area: "orders" },
     { href: "/admin/customers", label: "Customers", area: "customers" },
-    { href: "/admin/baskets", label: "Baskets", area: "baskets" },
+    { href: "/admin/baskets", label: "Cart", area: "baskets" },
     { href: "/admin/activity", label: "Activity", area: "activity" },
   ] },
   { group: "Catalogue", links: [
