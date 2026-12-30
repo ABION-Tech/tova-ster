@@ -65,9 +65,6 @@ function DealCard({ p }: { p: Product }) {
 export function Home() {
   const { store, live, bySlug, quiz } = useShop();
   const dealsRail = useRef<HTMLDivElement>(null);
-  if (!store) return <Loading />;
-  const f = store.features, d = store.delivery;
-
   const saleProducts = live.filter((p) => p.wasPrice !== null && p.wasPrice > p.price);
   const dealProducts = saleProducts.length ? saleProducts : live;
   useEffect(() => {
@@ -109,6 +106,8 @@ export function Home() {
       rail.removeEventListener("focusout", resume);
     };
   }, [dealProducts.length]);
+  if (!store) return <Loading />;
+  const f = store.features, d = store.delivery;
   const quizSet = (quiz.productSlugs ?? []).map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => !!p && !p.hidden);
   const quizPreview = (quizSet.length ? quizSet : live).slice(0, 3);
 
