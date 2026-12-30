@@ -82,6 +82,7 @@ export interface Storefront {
     hero: { slides: HeroSlide[]; autoplay: boolean; intervalSec: number };
     needs: Record<string, Media>;
     needsAutoplay: boolean;
+    quizMedia?: Media | null;
     banner: { on: boolean; title: string; text: string; media: Media | null };
     insta: { on: boolean; handle: string; url: string; source: "instagram" | "manual"; homeCount: number; posts: (Media | null)[] };
   };
