@@ -169,12 +169,12 @@ export function ShopProvider({ initialProducts, initialStore, children }: { init
   }, [say]);
 
   const addItem = useCallback(async (p: Product, qty = 1, months: number | null = null) => {
-    const ok = await run(() => cartApi.add(p.id, qty, months), `${p.name} added to your basket`);
+    const ok = await run(() => cartApi.add(p.id, qty, months), `${p.name} added to your cart`);
     if (ok) track("basket", `Added ${p.name} to basket${months ? " (Subscribe & Save)" : ""}`, { slug: p.slug });
     return ok;
   }, [run, track]);
-  const addBundle = useCallback((id: string, name: string) => run(() => cartApi.addBundle(id), `${name} added to your basket`), [run]);
-  const addQuizSet = useCallback((ids: string[]) => run(() => cartApi.addQuizSet(ids), "Your set is in your basket", true), [run]);
+  const addBundle = useCallback((id: string, name: string) => run(() => cartApi.addBundle(id), `${name} added to your cart`), [run]);
+  const addQuizSet = useCallback((ids: string[]) => run(() => cartApi.addQuizSet(ids), "Your set is in your cart", true), [run]);
   const setQty = useCallback(async (id: string, q: number) => { await run(() => cartApi.setQty(id, q)); }, [run]);
   const setSub = useCallback(async (id: string, m: number | null) => { await run(() => cartApi.setSub(id, m)); }, [run]);
   const removeLine = useCallback(async (id: string) => { await run(() => cartApi.remove(id)); }, [run]);
