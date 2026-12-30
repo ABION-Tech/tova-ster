@@ -17,7 +17,8 @@ export default function OffersAdmin() {
   const may = canEdit(admin?.role, "products");
   const [data, setData] = useState<{ bundles: Bundle[]; codes: Code[] } | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
-  const [nb, setNb] = useState(blankBundle);\n  const [editing, setEditing] = useState<string | null>(null);\n  const [eb, setEb] = useState(emptyEdit);
+  const [nb, setNb] = useState(blankBundle);
+  const [editing, setEditing] = useState<string | null>(null);\n  const [eb, setEb] = useState(emptyEdit);
   const [nc, setNc] = useState(blankCode);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -27,7 +28,8 @@ export default function OffersAdmin() {
     load();
     adminJson<{ products: Product[] }>("/admin/products").then((d) => setProducts(d.products.filter((p) => p.status !== "archived"))).catch(() => {});
   }, [load]);
-  const name = (id: string) => products.find((p) => p.id === id)?.name ?? "Removed product";\n  const beginEdit = (b: Bundle) => { setEditing(b.id); setEb({ name: b.name, blurb: b.blurb ?? "", productIds: [...b.product_ids], discountPct: b.pct, sortOrder: b.sort_order }); };
+  const name = (id: string) => products.find((p) => p.id === id)?.name ?? "Removed product";
+  const beginEdit = (b: Bundle) => { setEditing(b.id); setEb({ name: b.name, blurb: b.blurb ?? "", productIds: [...b.product_ids], discountPct: b.pct, sortOrder: b.sort_order }); };
 
   async function act(fn: () => Promise<unknown>, done: string) {
     setBusy(true); setMsg(null);
