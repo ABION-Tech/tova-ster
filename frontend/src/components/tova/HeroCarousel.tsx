@@ -48,7 +48,7 @@ export function HeroCarousel() {
       if (t?.responseEnd) ahead = Math.max(0, (performance.now() - t.responseEnd) / 1000);
     }
     first.current = false;
-    setLead(Math.min(ahead, Math.max(0, (store?.site?.hero?.intervalSec || 3.9) - 1)));
+    setLead(Math.min(ahead, Math.max(0, 2.5 - 1)));
     const cap = setTimeout(go2, 6000);
     if (!media) go2();
     else if (media instanceof HTMLImageElement) {
@@ -63,7 +63,7 @@ export function HeroCarousel() {
 
   if (!store || !n) return null;
   const f = store.features;
-  const dur = Math.max(2.5, store.site?.hero?.intervalSec || 2.5);
+  const dur = 2.5;
   const tone = slides[Math.min(i, n - 1)].tone === "dark" ? "dark" : "light";
 
   return (
