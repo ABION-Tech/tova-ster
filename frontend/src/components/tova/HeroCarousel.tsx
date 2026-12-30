@@ -30,7 +30,7 @@ export function HeroCarousel() {
   const root = useRef<HTMLDivElement>(null);
   const n = slides.length;
 
-  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches || store?.site?.hero?.autoplay === false); }, [store?.site?.hero?.autoplay]);
+  useEffect(() => { setStill(matchMedia("(prefers-reduced-motion: reduce)").matches); }, []);
   const go = useCallback((k: number) => { setLead(0); setI(((k % n) + n) % n); }, [n]);
 
   // Start the countdown only when this slide's picture has loaded (or failed, or after 6 s at most),
@@ -60,6 +60,12 @@ export function HeroCarousel() {
     if (next?.kind === "image" && next.src) { const im = new Image(); im.src = next.src; }
     return () => { done = true; clearTimeout(cap); media?.removeEventListener("load", go2); media?.removeEventListener("error", go2); media?.removeEventListener("loadeddata", go2); };
   }, [i, n]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!ready || still || paused || n < 2) return;
+    const timer = window.setTimeout(() => go(i + 1), 2500);
+    return () => window.clearTimeout(timer);
+  }, [ready, still, paused, i, n, go]);
 
   if (!store || !n) return null;
   const f = store.features;
@@ -158,7 +164,7 @@ export function HeroCarousel() {
             {slides.map((s, k) => (
               <button key={s.id} className={`hero-bar${k === i ? " on" : ""}${k < i ? " done" : ""}`} aria-label={`Show slide ${k + 1}: ${s.title}`} aria-current={k === i}
                 onClick={() => go(k)}>
-                <i key={k === i ? `a${i}` : "x"} onAnimationEnd={() => { if (k === i && !still) go(i + 1); }} />
+                <i key={k === i ? `a${i}` : "x"}  />
               </button>
             ))}
           </div>
