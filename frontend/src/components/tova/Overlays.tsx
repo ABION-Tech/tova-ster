@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useShop } from "./ShopProvider";
 import { Icon } from "./Icons";
 import { ProductArt } from "./ProductArt";
-import { BasketLine, Summary, basketRows } from "./BasketLines";
+import { BasketLine, Summary, CartRows } from "./BasketLines";
 import { NEEDS, WHO, gbp, shopHref } from "../../lib/tova/shop";
 import { FreebiePopup } from "./Freebie";
 
@@ -45,7 +45,7 @@ function BasketDrawer() {
   if (!drawer || !store) return null;
   const f = store.features;
   const p = cart?.pricing;
-  const rows = cart ? basketRows(cart) : [];
+  const rows = cart ? CartRows(cart) : [];
   const has = rows.length > 0 && p;
 
   const oneTimeUnits = cart?.items.filter((l) => !l.bundleId && !l.isSubscription).reduce((s, l) => s + l.quantity, 0) ?? 0;
@@ -176,11 +176,11 @@ function CookieBar() {
 
 function Toast() {
   const { toast, setDrawer, drawer } = useShop();
-  if (!toast || (drawer && toast.basket)) return null; // the open basket already shows it
+  if (!toast || (drawer && toast.Cart)) return null; // the open Cart already shows it
   return (
     <div className="toast" role="status">
       <span>{toast.msg}</span>
-      {toast.basket && <button onClick={() => setDrawer(true)}>View basket</button>}
+      {toast.Cart && <button onClick={() => setDrawer(true)}>View Cart</button>}
     </div>
   );
 }
