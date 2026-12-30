@@ -2967,3 +2967,41 @@ body:has(.tova-home-refresh) footer.site{background:#222;color:#bbb}
     min-height:0!important;
   }
 }
+
+
+/* Keep bundle price, original price and saving badge on one desktop line. */
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  white-space:nowrap!important;
+  min-width:0!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row .price{
+  flex:0 0 auto!important;
+  font-size:clamp(16px,1.25vw,20px)!important;
+  white-space:nowrap!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row .was{
+  flex:0 0 auto!important;
+  font-size:12px!important;
+  white-space:nowrap!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row .tag{
+  flex:0 0 auto!important;
+  padding:5px 8px!important;
+  font-size:10px!important;
+  line-height:1.1!important;
+  white-space:nowrap!important;
+}
+.tova-home-refresh .bundles.combo-grid>.bundle>.foot>.btn{
+  border-radius:10px!important;
+}
+@media(max-width:1200px){
+  .tova-home-refresh .bundles.combo-grid>.bundle>.foot>.price-row{
+    flex-wrap:wrap!important;
+  }
+}
