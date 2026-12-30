@@ -47,7 +47,7 @@ export default function DeliveryAdmin() {
       await adminJson("/admin/settings/delivery", { method: "PUT", body: JSON.stringify({ value: d }) });
       await adminJson("/admin/settings/dispatch", { method: "PUT", body: JSON.stringify({ value: dispatch }) });
       setDirty(false);
-      setMsg({ ok: true, text: "Saved. New baskets use these prices straight away; the shop's wording updates within a minute." });
+      setMsg({ ok: true, text: "Saved. New Carts use these prices straight away; the shop's wording updates within a minute." });
     } catch (e) { setMsg({ ok: false, text: e instanceof Error ? e.message : "Couldn't save." }); } finally { setBusy(false); }
   }
 
@@ -72,7 +72,7 @@ export default function DeliveryAdmin() {
 
       <div className="acard">
         <h2>Prices by area</h2>
-        <p className="sub">Prices include VAT. The area is worked out from the customer&apos;s postcode at checkout. Rename an area to change how it reads in the basket, checkout, product pages and Help page.</p>
+        <p className="sub">Prices include VAT. The area is worked out from the customer&apos;s postcode at checkout. Rename an area to change how it reads in the Cart, checkout, product pages and Help page.</p>
         <div className="tscroll">
           <table className="t zones">
             <thead><tr><th>Area name in the shop</th><th>Covers</th><th className="r">Price (£)</th><th>Courier</th></tr></thead>
