@@ -18,7 +18,8 @@ export default function OffersAdmin() {
   const [data, setData] = useState<{ bundles: Bundle[]; codes: Code[] } | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
   const [nb, setNb] = useState(blankBundle);
-  const [editing, setEditing] = useState<string | null>(null);\n  const [eb, setEb] = useState(emptyEdit);
+  const [editing, setEditing] = useState<string | null>(null);
+  const [eb, setEb] = useState(emptyEdit);
   const [nc, setNc] = useState(blankCode);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
