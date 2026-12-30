@@ -15,7 +15,7 @@ const inp: React.CSSProperties = { padding: 8, border: "1px solid #D5D1CA", bord
 
 // Keep the admin editor aligned with the copy and artwork currently rendered by HeroCarousel.
 const LIVE_HERO: Record<string, { kicker: string; title: string; text: string; image: string }> = {
-  "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Supports performance during high-intensity exercise.", image: "/images/home/creatine-hero.png" },
+  "featured-deals": { kicker: "For training", title: "Built for your hardest sessions", text: "Creatine increases physical performance in successive bursts of short-term, high-intensity exercise.", image: "/images/home/creatine-hero.png" },
   collagen: { kicker: "For beauty", title: "Glow from within", text: "Nine nutrients for skin, hair, nails and cartilage.", image: "/images/home/collagen-hero-cutout.png" },
   iron: { kicker: "For wellness", title: "Wellness for your whole self", text: "Gentle iron and vitamin C for energy and immunity.", image: "/images/home/iron-hero-cutout.png" },
   kids: { kicker: "For kids", title: "Little ones, big days", text: "Everyday nutrients for growing kids.", image: "/brand/kids-multivitamin.jpg" },
