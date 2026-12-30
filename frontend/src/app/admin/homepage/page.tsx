@@ -38,6 +38,7 @@ export default function HomepageAdmin() {
   const [busy, setBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [uploading, setUploading] = useState<Record<string, boolean>>({});
+  const [savingQuizMedia, setSavingQuizMedia] = useState(false);
 
   useEffect(() => {
     adminJson<{ settings: { site: Site } }>("/admin/settings").then((d) => setSite({ ...d.settings.site, hero: { ...d.settings.site.hero, slides: d.settings.site.hero.slides.map(liveSlide) } })).catch((e) => setMsg(e.message));
@@ -75,7 +76,7 @@ export default function HomepageAdmin() {
     finally { setUploading((v) => ({ ...v, [key]: false })); }
   }
 
-  async function uploadPageMedia(file: File) {
+  async function uploadQuizMedia(file: File) {
     if (!file) return;
     if (!["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type)) { setMsg("Please choose a JPG, PNG, WebP or GIF image."); return; }
     if (file.size > 5 * 1024 * 1024) { setMsg("That image is over 5 MB."); return; }
@@ -89,6 +90,25 @@ export default function HomepageAdmin() {
       setMsg("Still unsure image uploaded. Select Save changes to publish it.");
     } catch (e) { setMsg(e instanceof Error ? e.message : "Image upload failed."); }
     finally { setUploading((v) => ({ ...v, quizMedia: false })); }
+  }
+
+  // Save Still Unsure independently so other homepage edits are not overwritten.
+  async function saveQuizMedia() {
+    if (!site) return;
+    setSavingQuizMedia(true); setMsg(null);
+    try {
+      const latest = await adminJson<{ settings: { site: Site } }>("/admin/settings");
+      const value = { ...latest.settings.site, quizMedia: site.quizMedia ?? null };
+      await adminJson("/admin/settings/site", { method: "PUT", body: JSON.stringify({ value }) });
+      const confirmed = await adminJson<{ settings: { site: Site } }>("/admin/settings");
+      const savedSrc = confirmed.settings.site.quizMedia?.src ?? null;
+      const expectedSrc = site.quizMedia?.src ?? null;
+      if (savedSrc !== expectedSrc) throw new Error("The Still Unsure image did not persist. Please try saving again.");
+      setSite((current) => current ? { ...current, quizMedia: confirmed.settings.site.quizMedia ?? null } : current);
+      setDirty(false);
+      setMsg("Still Unsure artwork saved and verified. It appears in the quiz section before Popular combinations.");
+    } catch (e) { setMsg(e instanceof Error ? e.message : "Couldn't save Still Unsure artwork."); }
+    finally { setSavingQuizMedia(false); }
   }
 
   async function save() {
@@ -128,18 +148,25 @@ export default function HomepageAdmin() {
       <section style={box}>
         <b>Homepage media library</b>
         <p style={{ margin: 0, fontSize: 13, color: "#6E685E" }}>Manage artwork used across the homepage. Hero images remain in the Hero carousel below.</p>
-        <details open>
-          <summary style={{ cursor: "pointer", fontWeight: 600 }}>Still unsure section</summary>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(160px, 240px) 1fr", gap: 16, alignItems: "center", marginTop: 12 }}>
-            <div style={{ background: "#F4F3F0", borderRadius: 10, minHeight: 130, display: "grid", placeItems: "center", padding: 8 }}>
-              {site.quizMedia?.src ? <img src={site.quizMedia.src} alt="Still unsure section artwork preview" style={{ width: "100%", maxHeight: 180, objectFit: "contain" }} /> : <span>No image selected</span>}
-            </div>
-            <label style={lab}>Replace Still unsure image
-              <input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading.quizMedia} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadPageMedia(file); e.currentTarget.value = ""; }} />
-              {uploading.quizMedia ? "Uploading…" : "PNG, WebP, JPG or GIF · up to 5 MB"}
-            </label>
+        <section style={{ border: "1px solid #E9E5DC", borderRadius: 10, padding: 14, display: "grid", gap: 12 }}>
+          <div>
+            <b>Still Unsure — quiz section artwork</b>
+            <p style={{ margin: "4px 0 0", fontSize: 13, color: "#6E685E" }}>This image appears in the “Still unsure what you need?” section immediately before Popular combinations. It is separate from the hero carousel.</p>
           </div>
-        </details>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(160px, 260px) 1fr", gap: 16, alignItems: "center" }}>
+            <div style={{ background: "#F4F3F0", borderRadius: 10, minHeight: 150, display: "grid", placeItems: "center", padding: 10, overflow: "hidden" }}>
+              {site.quizMedia?.src ? <img key={site.quizMedia.src} src={site.quizMedia.src} alt="Still Unsure quiz section artwork preview" style={{ width: "100%", maxHeight: 210, objectFit: "contain" }} /> : <span>No image selected</span>}
+            </div>
+            <div style={{ display: "grid", gap: 10 }}>
+              <label style={lab}>Upload Still Unsure artwork
+                <input style={inp} type="file" accept="image/jpeg,image/png,image/webp,image/gif" disabled={!!uploading.quizMedia || savingQuizMedia} onChange={(e) => { const file = e.target.files?.[0]; if (file) void uploadQuizMedia(file); e.currentTarget.value = ""; }} />
+                {uploading.quizMedia ? "Uploading…" : "PNG, WebP, JPG or GIF · up to 5 MB"}
+              </label>
+              {site.quizMedia?.src && <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingQuizMedia || !!uploading.quizMedia} onClick={() => put({ ...site, quizMedia: null })}>Remove selected image</button>}
+              <button type="button" className="btn" style={{ justifySelf: "start" }} disabled={savingQuizMedia || !!uploading.quizMedia || !dirty} onClick={() => void saveQuizMedia()}>{savingQuizMedia ? "Saving and verifying…" : "Save Still Unsure artwork"}</button>
+            </div>
+          </div>
+        </section>
         <details>
           <summary style={{ cursor: "pointer", fontWeight: 600 }}>Other homepage media</summary>
           <p style={{ fontSize: 13, color: "#6E685E" }}>Category illustrations, Deals heading, rewards artwork and Instagram media will be organised here as separate editable groups.</p>
